@@ -1,0 +1,66 @@
+# 需求入口：PWC 浏览器扩展（bridge 模式）
+
+本文件是需求的唯一入口。新需求先写在这里，再同步到 `docs/`。
+
+## 1. 目标
+
+浏览器扩展 **PWC Bridge**，让网页通过它使用 PurityWallet 等 PWC 钱包：网页 → 扩展 → 钱包。
+
+- 扩展工作在 PWC-TRANSPORT-BROWSER v0.2.0 的 **bridge 模式**：扩展不持有钱包，作为 REMOTE Client 以委托方（delegator）身份与钱包配对，把每个网站的请求作为委托请求转给钱包。
+- 同一台电脑上的钱包经钱包的本机中继 `ws://127.0.0.1:27180` 连接（端口可改），其他设备上的钱包经公共 Nostr 中继连接。
+- 只做 bridge 模式，不做 extension 模式。
+
+## 2. 范围
+
+- 所有浏览器共用一个仓库、一套代码，按浏览器分别打包到 `dist/<浏览器>`。
+- 阶段：一、Chrome/Edge（Manifest V3）；二、Firefox；三、Safari（Xcode 外壳，证书不进仓库）；四、Edge。前一阶段通过验收后才开始下一阶段。
+- 不改 pwc-spec，不改 `pwc-client-js`。规范或库缺接口、有缺陷时停下报告，不在扩展里绕过。
+- 不做需求之外的功能（自己的钱包、资产展示、交易构造界面等）。
+
+## 3. 依据
+
+规范：<https://github.com/BitcoinPurity/pwc-spec> 的 `specs/`，锁定提交 `015a81eae7f5eceaa33ff14b133d5ce16f65d5b2`（子模块 `vendor/pwc-spec`）。
+
+| 文档 | 章节 |
+|---|---|
+| PWC-Transport-Browser v0.2.0 | §3 origin 即身份；§4 页面接口；§5 会话与消息路径；§6 弹窗；§7 bridge 模式；§10 一致性测试 B-01 至 B-21（B-16 废弃） |
+| PWC-Transport-Remote v0.2.0 | §4.4 SAS；§4.6 委托方配对；§5.7 本机中继；§6.2 委托主体；§8 超时 |
+| PWC-Client-Guide v0.2.0 | §5.2 浏览器扩展示例 |
+| PWC-UX-Guidelines v0.1.1 | §7 配对界面 |
+
+REMOTE 协议用 pwc-spec 的 `pwc-client-js` 实现，不自己重写。
+
+## 4. 必须满足的要求
+
+规范里的 MUST 全部满足。重点：
+
+1. **页面接口（§4）**：响应 `pwc:requestProvider`，派发 `pwc:announceProvider`，`detail` 先 `Object.freeze`；每个已配对并确认的钱包一个 Provider，各有新的 `uuid`，无配对时不公告；不定义全局变量；`request({ method, params })` 把 `params` 转成 JSON，含函数或循环引用时以 `INVALID_ARGUMENT` 失败；出错时 reject 一个 `name` 为 `"PwcError"`、带 Core `code` 的 `Error`；持有 `events:read` 的页面以 `pwcevent` 接收通知。
+2. **只服务合格文档（§3.2）**：顶层文档、安全上下文、origin 为 `https` 或主机为 `localhost`/回环地址的 `http`；不服务 iframe、`file:`、不透明 origin；不合格文档的请求以 `UNAUTHENTICATED` 失败。
+3. **origin 只取自浏览器 API**：用 `MessageSender.origin` 和 `frameId === 0` 判断，不使用页面提供的任何值；私密窗口以 `private: true` 打开委托会话。
+4. **消息路径（§5.3）**：页面接口在主世界、不持有秘密；内容脚本只接受本文档的消息，回复只发回发起请求的文档；文档导航、刷新、关闭时关闭其委托会话，不再投递响应和事件。
+5. **配对（§7.2）**：只能从扩展界面发起；显示带 `delegator=1` 的 `pwc-remote:` 链接（可复制）和二维码；中继默认 `ws://127.0.0.1:27180`，端口可改，可加公共中继；收到 `remote.paired` 后显示六位 SAS 并询问是否一致，确认前不转发任何请求；不带 `delegator: true` 的配对不用；列出已配对钱包，可逐个解除配对。
+6. **密钥存储（§7.3）**：传输私钥和配对状态只存在扩展自己 origin 的 IndexedDB；不用 `storage.local`、`storage.sync`；不写日志，不传给页面；解除配对时删除。
+7. **不可用（§7.5）**：中继连不上或钱包 30 秒内无回应时以 `PROVIDER_UNAVAILABLE` 失败，并在扩展界面提示打开钱包。
+8. **弹窗（§6）**：批准都在钱包里完成；扩展不在页面里渲染弹窗，不把转发表现成“已批准”。
+9. **用户激活（§5.2）**：**启用**（2026-12-10 决定）。`session.requestPermissions`、`psbt.sign`、`message.sign` 须在页面有瞬时用户激活时调用，否则以 `POLICY_VIOLATION` 拒绝。
+10. **MV3 Service Worker 随时可能被停止**：每次唤醒用 `resume(storage)` 恢复；委托会话丢失时按 §7.4 第 5 步重开会话后重试一次。
+
+## 5. 测试
+
+- 单元测试：origin 判定、文档资格、JSON 转换、错误形状、文档与委托会话的对应、存储位置。
+- 端到端测试：Playwright 加载未打包扩展（Chromium），对端为 pwc-spec 的演示钱包（`--approve auto --delegation --loopback-relay-port <端口>`），覆盖 §10 所有可自动化项；不可自动化的列为手工测试并写清步骤。
+- 手工测试网页 `examples/test-page/`：发现 Provider；申请 `wallets:read`、`balances:read`、`addresses:read`、`messages:sign`；列出钱包和账户，查余额和收款地址，签一条消息；显示 `pwcevent`；在 `http://localhost` 上运行。
+
+## 6. 与 PurityWallet 联调（手工验收）
+
+步骤见 `docs/manual-tests.md`。只用测试网或 regtest 的测试钱包，不签名、不广播任何真实交易。
+
+## 7. 已作出的决定
+
+| 日期 | 决定 |
+|---|---|
+| 2026-12-10 | 扩展名称为 **PWC Bridge**（也是配对时向钱包声明的名称） |
+| 2026-12-10 | 启用用户激活检查（上文第 4 节第 9 条） |
+| 2026-12-10 | 使用本仓库；pwc-spec 以 git 子模块锁定在 `015a81e` |
+| 2026-12-10 | 界面为英文；不内置公共中继，由用户自行填写 |
+| 2026-12-10 | pwc-spec 的两个缺口（见 `docs/requirements/product-spec.md` 第 7 节）记为未决，第一阶段继续，不在扩展里绕过 |

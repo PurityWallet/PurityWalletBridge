@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PWC test page</title>
+    <style>
+      body { font: 15px/1.5 system-ui, sans-serif; max-width: 52rem; margin: 2rem auto; padding: 0 1rem; }
+      h2 { font-size: 1.1rem; margin-top: 2rem; }
+      button { font: inherit; padding: 0.3rem 0.8rem; margin: 0.2rem 0.4rem 0.2rem 0; }
+      input[type="text"] { font: inherit; padding: 0.3rem 0.5rem; width: 24rem; max-width: 100%; }
+      label { margin-right: 1rem; white-space: nowrap; }
+      .provider { display: flex; align-items: center; gap: 0.6rem; margin: 0.3rem 0; }
+      .provider img { width: 28px; height: 28px; }
+      pre { background: color-mix(in srgb, currentColor 8%, transparent); padding: 0.8rem; overflow: auto; max-height: 22rem; white-space: pre-wrap; word-break: break-all; }
+      .hint { color: GrayText; }
+    </style>
+  </head>
+  <body>
+    <h1>PWC test page</h1>
+    <p class="hint">
+      For manual tests of a PWC browser extension. Use a test wallet on testnet, signet or regtest only. This page
+      signs messages; it creates no transaction.
+    </p>
+
+    <h2>1. Providers</h2>
+    <button id="discover">Find Providers</button>
+    <div id="providers"><span class="hint">None found.</span></div>
+
+    <h2>2. Permissions</h2>
+    <div id="scopes">
+      <label><input type="checkbox" value="wallets:read" checked /> wallets:read</label>
+      <label><input type="checkbox" value="balances:read" checked /> balances:read</label>
+      <label><input type="checkbox" value="addresses:read" checked /> addresses:read</label>
+      <label><input type="checkbox" value="messages:sign" checked /> messages:sign</label>
+      <label><input type="checkbox" value="events:read" checked /> events:read</label>
+    </div>
+    <button id="request-permissions">Request permissions</button>
+    <button id="get-permissions">Show grants</button>
+
+    <h2>3. Wallets and accounts</h2>
+    <button id="list">List wallets and accounts</button>
+    <div id="accounts"><span class="hint">Not listed yet.</span></div>
+
+    <h2>4. Selected account</h2>
+    <button id="balance">Balance</button>
+    <button id="address">Receive address</button>
+    <p>
+      <input type="text" id="message" value="Hello from the PWC test page" aria-label="Message to sign" />
+      <button id="sign">Sign message</button>
+    </p>
+
+    <h2>Events (pwcevent)</h2>
+    <pre id="events"></pre>
+
+    <h2>Log</h2>
+    <pre id="log"></pre>
+
+    <script type="module" src="page.js"></script>
+  </body>
+</html>

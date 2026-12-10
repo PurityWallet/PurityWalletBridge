@@ -1,0 +1,3 @@
+[submodule "vendor/pwc-spec"]
+	path = vendor/pwc-spec
+	url = https://github.com/BitcoinPurity/pwc-spec.git

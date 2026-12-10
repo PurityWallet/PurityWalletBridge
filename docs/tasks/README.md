@@ -1,0 +1,18 @@
+# 任务索引
+
+| 任务 | 内容 | 阶段 | 状态 |
+|---|---|---|---|
+| [TASK-001](TASK-001.md) | 工程骨架与协议库的锁定 | 1 | 完成 |
+| [TASK-002](TASK-002.md) | 核心逻辑：origin 判定、JSON 转换、错误、存储、文档与委托会话 | 1 | 完成 |
+| [TASK-003](TASK-003.md) | 页面接口与内容脚本 | 1 | 完成 |
+| [TASK-004](TASK-004.md) | service worker | 1 | 完成 |
+| [TASK-005](TASK-005.md) | 扩展页面：配对与钱包列表 | 1 | 完成 |
+| [TASK-006](TASK-006.md) | 端到端测试 | 1 | 完成 |
+| [TASK-007](TASK-007.md) | 手工测试网页 | 1 | 完成 |
+| [TASK-008](TASK-008.md) | 文档 | 1 | 完成 |
+| [TASK-009](TASK-009.md) | 与 PurityWallet 的手工验收 | 1 | 待用户执行 |
+| [TASK-010](TASK-010.md) | Firefox 打包 | 2 | 未开始（等第一阶段验收） |
+| [TASK-011](TASK-011.md) | Safari 打包 | 3 | 未开始 |
+| [TASK-012](TASK-012.md) | Edge 打包与上架 | 4 | 未开始 |
+
+未决事项（需要 pwc-spec 或钱包配合）见 `docs/requirements/product-spec.md` 第 7 节。

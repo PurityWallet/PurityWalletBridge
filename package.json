@@ -1,0 +1,28 @@
+{
+  "name": "pwc-browser-extension",
+  "version": "0.1.0",
+  "description": "PWC Bridge: a browser extension that lets web pages use PWC wallets (PWC-TRANSPORT-BROWSER bridge mode)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs chrome",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run test:unit",
+    "test:unit": "node --test \"test/unit/*.test.ts\"",
+    "build:wallet": "cargo build --manifest-path vendor/pwc-spec/pwc-provider/Cargo.toml --bin pwc-provider",
+    "test:e2e": "npm run build && playwright test --trace off",
+    "test-page": "node examples/test-page/serve.mjs"
+  },
+  "dependencies": {
+    "pwc-client-js": "file:vendor/pwc-spec/pwc-client-js",
+    "qrcode-generator": "2.0.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/chrome": "0.3.10",
+    "@types/node": "22.20.7",
+    "esbuild": "0.28.2",
+    "fake-indexeddb": "6.2.9",
+    "typescript": "6.0.3"
+  }
+}
