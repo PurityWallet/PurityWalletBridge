@@ -61,6 +61,22 @@ npm run test:e2e
 
 `npm test` 是单元测试。端到端测试用 Playwright 在 Chromium 里加载 `dist/chrome`，对接 pwc-spec 的演示钱包；`npm run build:wallet` 用 cargo 构建它。各项的状态和手工测试步骤见 [docs/manual-tests.md](docs/manual-tests.md)。
 
+## CI 与发布
+
+GitHub Actions（`.github/workflows/ci.yml`）在 PR、`main` 的推送和 `v*` 标签上运行类型检查、单元测试和端到端测试。
+
+发布一个版本：把 `platform/chrome/manifest.json` 和 `package.json` 的 `version` 改成新版本并合入 `main`，然后推送同名标签：
+
+```bash
+git tag v0.1.0
+```
+
+```bash
+git push origin v0.1.0
+```
+
+测试通过后，`pwc-bridge-chrome-v0.1.0.zip` 会出现在 GitHub Release 里。不上架浏览器商店。
+
 ## 文档
 
 - [input/requirements.md](input/requirements.md)：需求入口

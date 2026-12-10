@@ -54,6 +54,8 @@ PWC Bridge 是一个浏览器扩展。它本身不是钱包：它与用户的 PW
 | 三 | Safari（Xcode 外壳） | 未开始 |
 | 四 | Edge（单独打包 `dist/edge`） | 未开始 |
 
+发布：推送 `v<版本>` 标签后，CI 测试通过即把 `dist/chrome` 打成 `pwc-bridge-chrome-v<版本>.zip`，发布为 GitHub Release，供“加载已解压的扩展程序”使用。不上架浏览器商店。
+
 ## 4. 安全与隐私要求
 
 - origin 只取自 `MessageSender.origin`，顶层判定只取自 `frameId === 0`；消息里的任何字段都不参与这两项判定。

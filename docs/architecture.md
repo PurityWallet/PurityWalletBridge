@@ -91,3 +91,12 @@
 | 单元 | `test/unit/`（`node:test`，`fake-indexeddb`） | `npm test` |
 | 端到端 | `test/e2e/`（Playwright + Chromium + 演示钱包） | `npm run build:wallet` 后 `npm run test:e2e` |
 | 手工 | `docs/manual-tests.md`，`examples/test-page/` | — |
+
+## 9. CI/CD
+
+`.github/workflows/ci.yml`（GitHub Actions）：
+
+- `test`：在 PR、`main` 的推送和 `v*` 标签上运行。检出（含子模块）→ `npm ci` → 类型检查 → 单元测试 → 构建演示钱包 → 安装 Playwright 的 Chromium → 端到端测试。
+- `release`：只在 `v*` 标签上、`test` 通过后运行。把 `test` 构建并测过的 `dist/chrome` 打成 `pwc-bridge-chrome-<标签>.zip`，创建 GitHub Release。标签与 `platform/chrome/manifest.json` 的 `version` 不一致时 `test` 失败。
+
+工作流默认只有 `contents: read`；只有 `release` 有 `contents: write`。不使用任何额外的 secret。

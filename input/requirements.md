@@ -51,11 +51,16 @@ REMOTE 协议用 pwc-spec 的 `pwc-client-js` 实现，不自己重写。
 - 端到端测试：Playwright 加载未打包扩展（Chromium），对端为 pwc-spec 的演示钱包（`--approve auto --delegation --loopback-relay-port <端口>`），覆盖 §10 所有可自动化项；不可自动化的列为手工测试并写清步骤。
 - 手工测试网页 `examples/test-page/`：发现 Provider；申请 `wallets:read`、`balances:read`、`addresses:read`、`messages:sign`；列出钱包和账户，查余额和收款地址，签一条消息；显示 `pwcevent`；在 `http://localhost` 上运行。
 
-## 6. 与 PurityWallet 联调（手工验收）
+## 6. CI/CD
+
+- CI：GitHub Actions，在 PR、`main` 的推送和 `v*` 标签上运行类型检查、单元测试、构建和端到端测试。
+- CD：推送 `v<版本>` 标签时，测试通过后把 `dist/chrome` 打成 zip，发布为 GitHub Release。标签须与 manifest 的 `version` 一致。不上架浏览器商店。
+
+## 7. 与 PurityWallet 联调（手工验收）
 
 步骤见 `docs/manual-tests.md`。只用测试网或 regtest 的测试钱包，不签名、不广播任何真实交易。
 
-## 7. 已作出的决定
+## 8. 已作出的决定
 
 | 日期 | 决定 |
 |---|---|
@@ -64,3 +69,4 @@ REMOTE 协议用 pwc-spec 的 `pwc-client-js` 实现，不自己重写。
 | 2026-12-10 | 使用本仓库；pwc-spec 以 git 子模块锁定在 `015a81e` |
 | 2026-12-10 | 界面为英文；不内置公共中继，由用户自行填写 |
 | 2026-12-10 | pwc-spec 的两个缺口（见 `docs/requirements/product-spec.md` 第 7 节）记为未决，第一阶段继续，不在扩展里绕过 |
+| 2026-12-10 | CI/CD 用 GitHub Actions；发布只做到 GitHub Release，不上架商店 |
