@@ -53,7 +53,7 @@ REMOTE 协议用 pwc-spec 的 `pwc-client-js` 实现，不自己重写。
 
 ## 6. CI/CD
 
-- CI：GitHub Actions，在 PR、`main` 的推送和 `v*` 标签上运行类型检查、单元测试、构建和端到端测试。
+- CI：GitHub Actions，在 PR、`main` 的推送和 `v*` 标签上运行类型检查、单元测试、构建和端到端测试；也可以手动触发。
 - CD：推送 `v<版本>` 标签时，测试通过后把 `dist/chrome` 打成 zip，发布为 GitHub Release。标签须与 manifest 的 `version` 一致。不上架浏览器商店。
 
 ## 7. 与 PurityWallet 联调（手工验收）
