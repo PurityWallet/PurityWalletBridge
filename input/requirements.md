@@ -79,3 +79,4 @@ REMOTE 协议用 pwc-spec 的 `pwc-client-js` 实现，不自己重写。
 | 2026-12-11 | 第一阶段验收通过（M-5 仍受未决事项 O-1、O-2 限制）；Firefox、Safari、Edge 同时进行 |
 | 2026-12-11 | 最低版本按 `MessageSender.documentId` 定：Firefox 153（当前 ESR），Safari 18.4；Edge 与 Chrome 的构建逐字节相同，不另行打包 |
 | 2026-12-11 | Firefox 的扩展页面 CSP 显式写成 `script-src 'self'`，去掉 Firefox MV3 默认的 `upgrade-insecure-requests`；否则连接本机中继的 `ws://127.0.0.1` 被升级成 `wss://` 而失败 |
+| 2026-12-11 | Safari 只做 macOS；外壳应用的 bundle identifier 为 `com.puritywallet.bridge` |

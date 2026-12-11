@@ -10,8 +10,7 @@ npm run build
 ```
 
 ```bash
-xcrun safari-web-extension-converter dist/safari --project-location safari --app-name "PWC Bridge" --bundle-identifier <待定> --macos-only --no-open
+xcrun safari-web-extension-converter dist/safari --project-location safari --app-name "PWC Bridge" --bundle-identifier com.puritywallet.bridge --macos-only --no-open
 ```
 
-- 待定：bundle identifier。
 - 待实测：Safari 扩展的后台能否连接 `ws://127.0.0.1`；`chrome.*` 接口的 Promise 形式；切回前台（M-12）。
