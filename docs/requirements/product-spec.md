@@ -53,7 +53,7 @@ PWC Bridge 是一个浏览器扩展。它本身不是钱包：它与用户的 PW
 | 一 | Chrome / Edge（Manifest V3，Chromium 116 及以上） | 已验收 |
 | 二 | Firefox 153 及以上（`dist/firefox`） | 已实现，自动化测试通过，待手工验收 |
 | 三 | Safari 18.4 及以上，macOS（`dist/safari`，Xcode 外壳工程 `safari/`） | 扩展已构建；外壳工程须在 Mac 上生成，未开始 |
-| 四 | Edge（使用 `dist/chrome`） | 待手工验收 |
+| 四 | Edge（使用 `dist/chrome`） | 已验收（2026-12-11，Windows，经公共中继与另一台电脑上的钱包） |
 
 发布：推送 `v<版本>` 标签后，CI 测试通过即把 `dist/chrome`、`dist/firefox` 分别打成 `pwc-bridge-chrome-v<版本>.zip`、`pwc-bridge-firefox-v<版本>.zip`，发布为 GitHub Release。Chrome、Edge 用“加载已解压的扩展程序”加载；Firefox 的 zip 未经 Mozilla 签名，正式版 Firefox 只能作为临时附加组件加载。Safari 版由用户在 Mac 上用 Xcode 构建。不上架浏览器商店。
 
