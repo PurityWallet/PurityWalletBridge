@@ -64,11 +64,15 @@ test("the test page creates, signs and broadcasts a transaction, after the User 
     await page.check(`#scopes input[value="${scope}"]`);
   }
   await selectAccount(page);
+  await page.click("#discover");
+  await expect(page.locator("#providers label")).toHaveCount(1);
   await page.fill("#amount", "10000");
   await page.fill("#fee-rate", "2000");
   await page.click("#use-own-address");
   await page.click("#create");
   await expect(tx).toContainText("Network: regtest");
+  const log = (await page.locator("#log").textContent())!;
+  expect(log.match(/ {2}psbt\.create\n/g)).toHaveLength(1);
   await expect(tx).toContainText("Fee:");
   await expect(page.locator("#sign-psbt")).toBeEnabled();
 
@@ -110,4 +114,43 @@ test("a signed transaction is not broadcast when the User declines on the page, 
 
   await page.click("#release");
   await expect(page.locator("#log")).toContainText('"released": true');
+});
+
+test("a step that does not complete shows its error in the transaction box", async ({ ui, wallet, context }) => {
+  await pair(ui, wallet);
+  const page = await testPage(context);
+  const tx = page.locator("#tx");
+  await page.check('#scopes input[value="psbt:create"]');
+  await selectAccount(page);
+  await page.click("#use-own-address");
+  await page.fill("#amount", "2100000000000000");
+  await page.click("#create");
+  await expect(tx).toContainText("Create failed");
+  await expect(tx).toContainText("INSUFFICIENT_FUNDS");
+  await expect(page.locator("#sign-psbt")).toBeDisabled();
+
+  await page.fill("#amount", "10000");
+  await page.click("#create");
+  await expect(tx).toContainText("Fee:");
+  await page.click("#sign-psbt");
+  await expect(tx).toContainText("Sign failed");
+  await expect(tx).toContainText("PERMISSION_REQUIRED");
+  await expect(tx).toContainText("Fee:");
+});
+
+test("declining the broadcast on the page shows in the transaction box", async ({ ui, wallet, context }) => {
+  await pair(ui, wallet);
+  const page = await testPage(context);
+  for (const scope of ["psbt:create", "psbt:sign", "transactions:broadcast"]) {
+    await page.check(`#scopes input[value="${scope}"]`);
+  }
+  await selectAccount(page);
+  await page.click("#use-own-address");
+  await page.fill("#amount", "10000");
+  await page.click("#create");
+  await page.click("#sign-psbt");
+  await expect(page.locator("#tx")).toContainText("Signing: complete");
+  page.once("dialog", (dialog) => void dialog.dismiss());
+  await page.click("#broadcast");
+  await expect(page.locator("#tx")).toContainText("Not broadcast: declined on the page");
 });
