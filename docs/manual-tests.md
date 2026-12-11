@@ -2,7 +2,9 @@
 
 ## 1. BROWSER §10 各项的状态
 
-自动化测试在 `test/e2e/`，用 Playwright 在 Chromium 里加载 `dist/chrome`，对接 pwc-spec 的演示钱包 `pwc-provider`。
+自动化测试在 `test/e2e/`，用 Playwright 在 Chromium 里加载 `dist/chrome`，对接 pwc-spec 的演示钱包 `pwc-provider`。下表是 Chromium 的结果。
+
+`test/firefox/` 在 Firefox ESR 153 里安装 `dist/firefox`，覆盖与浏览器实现有关的部分：顶层页面得到冻结的公告、请求以浏览器报告的 origin 到达钱包（B-01、B-05、B-09 的一部分）；frame 无公告、强行发请求得 `UNAUTHENTICATED`（B-02）；后台空闲被挂起再启动后，文档继续使用原来的会话。Safari 没有自动化测试。
 
 | 项 | 状态 | 测试 | 说明 |
 |---|---|---|---|
@@ -28,7 +30,7 @@
 | B-20 | 自动化通过 | `bridge.spec.ts`、`test/unit/store.test.ts` | |
 | B-21 | 自动化通过 | `bridge.spec.ts` | |
 
-另有不对应 §10 编号的自动化测试：SAS 不一致时丢弃配对；取消的邀请不再显示、端口不通时报告；网页不能发起配对；service worker 被停止后文档继续使用原会话并收到事件；手工测试网页的完整流程（`test-page.spec.ts`）。
+另有不对应 §10 编号的自动化测试：处理完钱包弹窗后发起请求的标签页回到前台（`requests.spec.ts`）；SAS 不一致时丢弃配对；取消的邀请不再显示、端口不通时报告；网页不能发起配对；service worker 被停止后文档继续使用原会话并收到事件；手工测试网页的完整流程（`test-page.spec.ts`）。
 
 ## 2. 运行自动化测试
 
@@ -104,7 +106,7 @@ npm run test:e2e         # 构建扩展并运行端到端测试
 
 ### M-8 Edge
 
-在 `edge://extensions` 加载 `dist/chrome`，重复 M-1、M-2。
+在 `edge://extensions` 加载 `dist/chrome`，重复 M-1、M-2、M-10。（2026-12-11 已在 Windows 上通过，钱包在另一台 Mac 上，经公共中继连接，即同时完成了 M-7 的公共中继部分。钱包须在它监听的中继里包含公共中继：只声明本机中继 `ws://127.0.0.1:27180` 时，另一台设备上的扩展收不到应答，请求以 `PROVIDER_UNAVAILABLE` 失败。）
 
 ### M-9 service worker 自然停止
 
@@ -112,3 +114,29 @@ npm run test:e2e         # 构建扩展并运行端到端测试
 2. 打开测试网页，点 Find Providers、List wallets and accounts。
 
 预期：不需要重新配对，请求正常。
+
+### M-10 处理完钱包弹窗后回到浏览器
+
+1. 测试网页点 Request permissions；钱包弹窗出现后，先在浏览器里切到另一个标签页，再到钱包里批准。
+2. 重复一次，这次在钱包里拒绝。
+3. 在测试网页上签一笔交易（2. Sign），在钱包里批准。
+
+预期：每次处理完后约 1 秒内，浏览器回到前台，测试网页的标签页成为当前标签页。（2026-12-11 已在 macOS 上用 PurityWallet 验证。）Windows 上可能只是任务栏图标闪烁。
+
+### M-11 Firefox
+
+1. `npm run build`。Firefox 153 以上打开 `about:debugging#/runtime/this-firefox`，点“临时载入附加组件”，选 `dist/firefox/manifest.json`。临时附加组件在 Firefox 重启后被移除，须重新载入。
+2. 在 `about:addons` 里打开 PWC Bridge 的“权限”，确认允许访问所有网站。
+3. 点工具栏的 PWC Bridge 图标打开扩展页面，重复 M-1、M-2、M-10。
+4. 在 `about:addons` 允许它在隐私窗口中运行，重复 M-3。
+5. 配对后关闭扩展页面和网页，等一分钟以上，再重复 M-2 的读取（同 M-9）。
+
+预期：与 Chrome 相同。
+
+### M-12 Safari（macOS）
+
+1. 按 `docs/tasks/TASK-011.md` 生成并在 Xcode 里运行外壳工程（本地构建可不签名：Safari 设置 → 开发者 → 允许未签名的扩展）。
+2. Safari 设置 → 扩展里启用 PWC Bridge，允许它访问所有网站。
+3. 重复 M-1、M-2、M-10。
+
+预期：与 Chrome 相同。尤其确认扩展能连上 `ws://127.0.0.1` 的本机中继（M-1），以及处理完钱包弹窗后 Safari 回到前台（M-10）。

@@ -43,18 +43,19 @@ PWC Bridge 是一个浏览器扩展。它本身不是钱包：它与用户的 PW
 | `INTERNAL_ERROR` | 扩展内部故障（不带细节） |
 
 - 持有 `events:read` 的文档以 `pwcevent` 收到钱包的事件。
+- 用户在钱包里处理完一个网页请求（批准、拒绝或超时）后，网页查询到这个操作结束时，扩展把发起请求的标签页和它的窗口切回前台。依赖网页查询操作状态（`operation.get` 或重发同一请求）；只用事件、不查询的网页不会触发。在 macOS 上会把 Chrome 带回前台；在 Windows 上，系统的防抢焦点机制可能只让任务栏图标闪烁。
 - 文档导航、刷新、关闭后，它的委托会话被关闭；授权属于 origin，新文档仍可使用。私密窗口的文档是独立主体，其授权随委托会话结束而消失。
 
 ## 3. 目标浏览器
 
 | 阶段 | 浏览器 | 状态 |
 |---|---|---|
-| 一 | Chrome / Edge（Manifest V3，Chromium 116 及以上） | 已实现 |
-| 二 | Firefox | 未开始 |
-| 三 | Safari（Xcode 外壳） | 未开始 |
-| 四 | Edge（单独打包 `dist/edge`） | 未开始 |
+| 一 | Chrome / Edge（Manifest V3，Chromium 116 及以上） | 已验收 |
+| 二 | Firefox 153 及以上（`dist/firefox`） | 已实现，自动化测试通过，待手工验收 |
+| 三 | Safari 18.4 及以上，macOS（`dist/safari`，Xcode 外壳工程 `safari/`） | 扩展已构建；外壳工程须在 Mac 上生成，未开始 |
+| 四 | Edge（使用 `dist/chrome`） | 已验收（2026-12-11，Windows，经公共中继与另一台电脑上的钱包） |
 
-发布：推送 `v<版本>` 标签后，CI 测试通过即把 `dist/chrome` 打成 `pwc-bridge-chrome-v<版本>.zip`，发布为 GitHub Release，供“加载已解压的扩展程序”使用。不上架浏览器商店。
+发布：推送 `v<版本>` 标签后，CI 测试通过即把 `dist/chrome`、`dist/firefox` 分别打成 `pwc-bridge-chrome-v<版本>.zip`、`pwc-bridge-firefox-v<版本>.zip`，发布为 GitHub Release。Chrome、Edge 用“加载已解压的扩展程序”加载；Firefox 的 zip 未经 Mozilla 签名，正式版 Firefox 只能作为临时附加组件加载。Safari 版由用户在 Mac 上用 Xcode 构建。不上架浏览器商店。
 
 ## 4. 安全与隐私要求
 

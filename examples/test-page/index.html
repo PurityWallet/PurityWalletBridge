@@ -19,8 +19,8 @@
   <body>
     <h1>PWC test page</h1>
     <p class="hint">
-      For manual tests of a PWC browser extension. Use a test wallet on testnet, signet or regtest only. This page
-      signs messages; it creates no transaction.
+      For manual tests of a PWC browser extension. The page does not restrict the network: on a mainnet account, a
+      transaction you sign and broadcast here spends real bitcoin.
     </p>
 
     <h2>1. Providers</h2>
@@ -34,6 +34,9 @@
       <label><input type="checkbox" value="addresses:read" checked /> addresses:read</label>
       <label><input type="checkbox" value="messages:sign" checked /> messages:sign</label>
       <label><input type="checkbox" value="events:read" checked /> events:read</label>
+      <label><input type="checkbox" value="psbt:create" /> psbt:create</label>
+      <label><input type="checkbox" value="psbt:sign" /> psbt:sign</label>
+      <label><input type="checkbox" value="transactions:broadcast" /> transactions:broadcast</label>
     </div>
     <button id="request-permissions">Request permissions</button>
     <button id="get-permissions">Show grants</button>
@@ -49,6 +52,21 @@
       <input type="text" id="message" value="Hello from the PWC test page" aria-label="Message to sign" />
       <button id="sign">Sign message</button>
     </p>
+
+    <h2>5. Transaction from the selected account</h2>
+    <p>
+      <input type="text" id="to" placeholder="Recipient address" aria-label="Recipient address" />
+      <button id="use-own-address">Use my receive address</button>
+    </p>
+    <p>
+      <input type="text" id="amount" inputmode="numeric" placeholder="Amount in sat" aria-label="Amount in sat" />
+      <input type="text" id="fee-rate" inputmode="numeric" placeholder="Fee rate in sat/kvB; empty: wallet estimate for 6 blocks" aria-label="Fee rate in sat/kvB" />
+    </p>
+    <button id="create">1. Create</button>
+    <button id="sign-psbt" disabled>2. Sign</button>
+    <button id="broadcast" disabled>3. Broadcast</button>
+    <button id="release" disabled>Release the reserved coins</button>
+    <pre id="tx">No transaction yet.</pre>
 
     <h2>Events (pwcevent)</h2>
     <pre id="events"></pre>

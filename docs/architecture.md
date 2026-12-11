@@ -46,6 +46,7 @@
    4. 三个会弹窗的方法没有用户激活 → `POLICY_VIOLATION`；
    5. 转发：`Documents.forward()`。
 4. 其余检查（Core §8）由钱包完成，结果或错误原样返回。
+5. 回到前台：`served()` 为每个文档记下响应里处于 `awaiting_*` 状态的 Operation；之后该文档的某个响应报告同一 Operation 到了终态时，`refocus()` 调用 `chrome.tabs.update(…, { active: true })` 和 `chrome.windows.update(…, { focused: true })`。不需要额外权限。
 
 ## 4. 文档与委托会话
 
@@ -59,7 +60,7 @@
 
 ## 5. Service worker 的生命周期
 
-- 浏览器随时可能停止 service worker；内存里的东西都可以从 IndexedDB 重建。
+- 浏览器随时可能停止 service worker；内存里的东西都可以从 IndexedDB 重建。Firefox 不支持后台 service worker，同一份 `background.js` 作为非持久后台脚本（event page）运行，空闲后被挂起，同样按下面的方式恢复。
 - **延迟连接**：`resume(storage)` 只在文档第一次发请求或扩展页面打开时调用一次（`started()`）。网页加载时的 Provider 查询只读 `bridge/providers` 这份缓存，不连接中继。
 - **保活**：有会话的文档和打开着的扩展页面每 20 秒经 Port 发一条消息，使 service worker 不因空闲被停止，事件不致丢失。
 - **恢复**：service worker 被停止后，内容脚本在 1 秒后重新连接，这会启动 service worker；`resume()` 找回配对，`bridge/sessions` 找回会话，文档继续使用原来的委托会话。
@@ -80,7 +81,15 @@
 
 ## 7. 构建
 
-- `scripts/build.mjs <浏览器>` 用 esbuild 打包到 `dist/<浏览器>`：后台与扩展页面为 ES 模块，内容脚本与页面接口为 IIFE（不产生全局变量），再复制 `platform/<浏览器>/` 下的 manifest 和图标。
+- `scripts/build.mjs <浏览器>…` 用 esbuild 打包到 `dist/<浏览器>`（`npm run build` 构建 `chrome`、`firefox`、`safari`）：后台与扩展页面为 ES 模块，内容脚本与页面接口为 IIFE（不产生全局变量），语法目标为该浏览器的最低版本；再复制 `platform/<浏览器>/manifest.json` 和共用的 `platform/icons/`。
+- Edge 使用 `dist/chrome`：按 Edge 116 构建的结果与 Chrome 逐字节相同。
+- manifest 的差异：
+
+| | Chrome / Edge | Firefox | Safari |
+|---|---|---|---|
+| 后台 | `service_worker`（模块） | `scripts`（模块，event page） | `service_worker`（模块） |
+| 最低版本 | `minimum_chrome_version: 116` | `gecko.strict_min_version: 153.0` | `safari.strict_min_version: 18.4` |
+| 其他 | — | 固定扩展 ID `pwc-bridge@puritywallet`（IndexedDB 随 ID 保留）；`data_collection_permissions: none`；扩展页面 CSP 为 `script-src 'self'`，不带默认的 `upgrade-insecure-requests`，以便连接 `ws://127.0.0.1` 的本机中继 | Xcode 外壳工程 `safari/` 包装 `dist/safari`，签名证书不进仓库 |
 - `pwc-client-js` 通过 `package.json` 的 `file:vendor/pwc-spec/pwc-client-js` 引用子模块里的源码，其 `@noble/*` 依赖按库自己的版本安装。
 - 浏览器差异只放在 `platform/<浏览器>/`；`src/` 共用。
 
@@ -89,14 +98,14 @@
 | 层 | 位置 | 运行 |
 |---|---|---|
 | 单元 | `test/unit/`（`node:test`，`fake-indexeddb`） | `npm test` |
-| 端到端 | `test/e2e/`（Playwright + Chromium + 演示钱包） | `npm run build:wallet` 后 `npm run test:e2e` |
+| 端到端 | `test/e2e/`（Playwright + Chromium + 演示钱包）；`test/firefox/`（Playwright 测试运行器 + Puppeteer 经 WebDriver BiDi 驱动 Firefox ESR 153，扩展作为临时附加组件安装） | `npm run build:wallet` 后 `npm run test:e2e`（自动下载 Firefox 到 `.cache/browsers`） |
 | 手工 | `docs/manual-tests.md`，`examples/test-page/` | — |
 
 ## 9. CI/CD
 
 `.github/workflows/ci.yaml`（GitHub Actions 格式），由 Buildkite 流水线通过 `github-actions` 插件执行。插件把每次构建当作推送事件，按 `on.push` 的分支和标签规则决定运行哪些任务。
 
-- `test`：每个分支的推送和 `v*` 标签上运行。用 `git` 从公开地址检出（含子模块）→ 下载 Node.js 22.23.5 并校验 SHA-256 → `npm ci` → 类型检查 → 单元测试 → 构建演示钱包 → 安装 Playwright 的 Chromium → 端到端测试。
-- `release`：只在 `v*` 标签上、`test` 通过后运行。把 `test` 构建并测过的 `dist/chrome` 打成 `pwc-bridge-chrome-<标签>.zip`，创建 GitHub Release。标签与 `platform/chrome/manifest.json` 的 `version` 不一致时 `test` 失败。
+- `test`：每个分支的推送和 `v*` 标签上运行。用 `git` 从公开地址检出（含子模块）→ 下载 Node.js 22.23.5 并校验 SHA-256 → `npm ci` → 类型检查 → 单元测试 → 构建演示钱包 → 安装 Playwright 的 Chromium 和 Firefox 所需的系统库 → 端到端测试（Chromium 与 Firefox）。
+- `release`：只在 `v*` 标签上、`test` 通过后运行。把 `test` 构建并测过的 `dist/chrome`、`dist/firefox` 打成 `pwc-bridge-chrome-<标签>.zip`、`pwc-bridge-firefox-<标签>.zip`，创建 GitHub Release。标签与任一 `platform/*/manifest.json` 的 `version` 不一致时 `test` 失败。
 
 工作流顶层声明 `permissions: {}`，`test` 不使用读取 `github.token` 的 action，因此不需要 Buildkite 签发 GitHub 令牌。只有 `release` 申请 `contents: write` 的令牌。不使用任何额外的 secret。发布需要 Buildkite 流水线开启 Build tags 和 “Allow workflow-authorized GitHub access tokens”；尚未实际验证。

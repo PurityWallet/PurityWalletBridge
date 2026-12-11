@@ -13,7 +13,8 @@
 ## 2. 范围
 
 - 所有浏览器共用一个仓库、一套代码，按浏览器分别打包到 `dist/<浏览器>`。
-- 阶段：一、Chrome/Edge（Manifest V3）；二、Firefox；三、Safari（Xcode 外壳，证书不进仓库）；四、Edge。前一阶段通过验收后才开始下一阶段。
+- 阶段：一、Chrome/Edge（Manifest V3）；二、Firefox；三、Safari（Xcode 外壳，证书不进仓库）；四、Edge。第一阶段已通过验收，二、三、四阶段同时进行。
+- 最低版本：Chrome / Edge 116，Firefox 153，Safari 18.4（macOS）。Edge 直接使用 Chrome 的构建。
 - 不改 pwc-spec，不改 `pwc-client-js`。规范或库缺接口、有缺陷时停下报告，不在扩展里绕过。
 - 不做需求之外的功能（自己的钱包、资产展示、交易构造界面等）。
 
@@ -44,17 +45,18 @@ REMOTE 协议用 pwc-spec 的 `pwc-client-js` 实现，不自己重写。
 8. **弹窗（§6）**：批准都在钱包里完成；扩展不在页面里渲染弹窗，不把转发表现成“已批准”。
 9. **用户激活（§5.2）**：**启用**（2026-12-10 决定）。`session.requestPermissions`、`psbt.sign`、`message.sign` 须在页面有瞬时用户激活时调用，否则以 `POLICY_VIOLATION` 拒绝。
 10. **MV3 Service Worker 随时可能被停止**：每次唤醒用 `resume(storage)` 恢复；委托会话丢失时按 §7.4 第 5 步重开会话后重试一次。
+11. **处理完钱包弹窗后回到浏览器**：网页的一个请求在钱包里等待用户（Operation 处于 `awaiting_*` 状态）之后，该文档得知这个 Operation 已到终态时，扩展把发起请求的标签页切成当前标签页并把它的窗口切到前台。钱包没让用户等待的请求不切换。
 
 ## 5. 测试
 
 - 单元测试：origin 判定、文档资格、JSON 转换、错误形状、文档与委托会话的对应、存储位置。
 - 端到端测试：Playwright 加载未打包扩展（Chromium），对端为 pwc-spec 的演示钱包（`--approve auto --delegation --loopback-relay-port <端口>`），覆盖 §10 所有可自动化项；不可自动化的列为手工测试并写清步骤。
-- 手工测试网页 `examples/test-page/`：发现 Provider；申请 `wallets:read`、`balances:read`、`addresses:read`、`messages:sign`；列出钱包和账户，查余额和收款地址，签一条消息；显示 `pwcevent`；在 `http://localhost` 上运行。
+- 手工测试网页 `examples/test-page/`：发现 Provider；申请 `wallets:read`、`balances:read`、`addresses:read`、`messages:sign`，以及可选的 `psbt:create`、`psbt:sign`、`transactions:broadcast`；列出钱包和账户，查余额和收款地址，签一条消息；分步构造（`psbt.create`）、签名（`psbt.sign`）、完成并广播（`psbt.finalize`、`transaction.broadcast`）一笔交易，广播前在页面上再确认一次，签名后可不广播并释放预留的 UTXO，任何一步没有成功完成时在交易框里显示状态和错误；显示 `pwcevent`；在 `http://localhost` 上运行。测试网页不限制网络，用于验证扩展在主网上的真实可用性；手工验收仍只用测试网或 regtest 钱包。
 
 ## 6. CI/CD
 
 - CI：工作流写成 GitHub Actions 格式（`.github/workflows/ci.yaml`），由 Buildkite 流水线通过 `github-actions` 插件执行。每个分支的推送和 `v*` 标签都运行类型检查、单元测试、构建和端到端测试。
-- CD：推送 `v<版本>` 标签时，测试通过后把 `dist/chrome` 打成 zip，发布为 GitHub Release。标签须与 manifest 的 `version` 一致。不上架浏览器商店。
+- CD：推送 `v<版本>` 标签时，测试通过后把 `dist/chrome`（Chrome、Edge 用）和 `dist/firefox` 各打成 zip，发布为 GitHub Release。Safari 版须在 Mac 上用 Xcode 构建，不在 CI 里发布。标签须与每个 manifest 的 `version` 一致。不上架浏览器商店。
 
 ## 7. 与 PurityWallet 联调（手工验收）
 
@@ -72,3 +74,10 @@ REMOTE 协议用 pwc-spec 的 `pwc-client-js` 实现，不自己重写。
 | 2026-12-10 | CI/CD 用 GitHub Actions 格式的工作流；发布只做到 GitHub Release，不上架商店 |
 | 2026-12-11 | 工作流由 Buildkite 执行；插件把构建当作推送事件，所以改为每个分支的推送都运行测试 |
 | 2026-12-11 | 仓库公开，测试不向 Buildkite 申请 GitHub 令牌：自行检出代码、下载并校验 Node.js，不用 `actions/checkout`、`actions/setup-node`；只有发布需要令牌 |
+| 2026-12-11 | 测试网页加入交易的构造、签名、广播（分步按钮，广播前页面确认，不加金额上限），用于测试扩展在主网上的真实可用性 |
+| 2026-12-11 | 钱包弹窗处理完后由扩展把浏览器切回前台（第 4 节第 11 条）；已在 macOS 上用 PurityWallet 实测可行 |
+| 2026-12-11 | 第一阶段验收通过（M-5 仍受未决事项 O-1、O-2 限制）；Firefox、Safari、Edge 同时进行 |
+| 2026-12-11 | 最低版本按 `MessageSender.documentId` 定：Firefox 153（当前 ESR），Safari 18.4；Edge 与 Chrome 的构建逐字节相同，不另行打包 |
+| 2026-12-11 | Firefox 的扩展页面 CSP 显式写成 `script-src 'self'`，去掉 Firefox MV3 默认的 `upgrade-insecure-requests`；否则连接本机中继的 `ws://127.0.0.1` 被升级成 `wss://` 而失败 |
+| 2026-12-11 | Safari 只做 macOS；外壳应用的 bundle identifier 为 `com.puritywallet.bridge` |
+| 2026-12-11 | Edge 验收通过：Windows 上的 Edge 经公共中继与 macOS 上的 PurityWallet 联调完成 |

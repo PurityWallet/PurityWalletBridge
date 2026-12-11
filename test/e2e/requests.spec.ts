@@ -140,6 +140,36 @@ test("B-18: the extension defines no global variable", async ({ ui, wallet, open
 test.describe("with a wallet that takes 3 seconds to approve", () => {
   test.use({ walletOptions: ["--approve-delay-ms", "3000"] });
 
+  test("when the User has answered the wallet's prompt, the tab that asked comes back to the front", async ({ ui, wallet, open, context }) => {
+    const [worker] = context.serviceWorkers();
+    const active = () => worker!.evaluate(async () => (await chrome.tabs.query({ active: true, lastFocusedWindow: true }))[0]?.id);
+    await pair(ui, wallet);
+    const page = await open("https://shop.example/");
+    await discover(page);
+    await page.bringToFront();
+    const asker = await active();
+    const first = await request(page, "session.requestPermissions", { scopes: ["wallets:read"], idempotency_key: "refocus" }, { click: true });
+    expect(first.value.state).toBe("awaiting_approval");
+
+    const other = await open("https://news.example/");
+    await other.bringToFront();
+    await expect.poll(active).not.toBe(asker);
+
+    let op = first.value;
+    while (op.state === "awaiting_approval") {
+      await page.waitForTimeout(200);
+      op = (await request(page, "operation.get", { operation_id: op.operation_id })).value;
+    }
+    expect(op.state).toBe("completed");
+    await expect.poll(active).toBe(asker);
+
+    await other.bringToFront();
+    const elsewhere = await active();
+    expect((await request(page, "wallet.list")).value.wallets.length).toBeGreaterThan(0);
+    expect((await request(page, "operation.get", { operation_id: op.operation_id })).value.state).toBe("completed");
+    expect(await active()).toBe(elsewhere);
+  });
+
   test("B-11: after a reload while psbt.sign is pending, a retry with the same key gives the same Operation", async ({ ui, wallet, open }) => {
     await pair(ui, wallet);
     const page = await open("https://shop.example/");

@@ -21,9 +21,12 @@ jobs:
           git fetch -q --depth 1 origin "$GITHUB_SHA"
           git checkout -q FETCH_HEAD
           git submodule update -q --init --depth 1
-      - name: The tag is the manifest's version
+      - name: The tag is the version of every manifest
         if: github.ref_type == 'tag'
-        run: test "v$(jq -r .version platform/chrome/manifest.json)" = "$GITHUB_REF_NAME"
+        run: |
+          for manifest in platform/*/manifest.json; do
+            test "v$(jq -r .version "$manifest")" = "$GITHUB_REF_NAME"
+          done
       - name: Install Node.js
         env:
           NODE: node-v22.23.5-linux-x64
@@ -37,13 +40,20 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build:wallet
+      # The agents' downloads from cdn.playwright.dev often stall for longer than the default 30 seconds.
       - run: npx playwright install --with-deps chromium
+        env:
+          PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: "300000"
+      - run: npx playwright install-deps firefox
       - run: npm run test:e2e
+      # Safari takes the extension only inside its app, built in Xcode on a Mac.
       - uses: actions/upload-artifact@v7
         if: github.ref_type == 'tag'
         with:
-          name: chrome
-          path: dist/chrome
+          name: dist
+          path: |
+            dist/chrome
+            dist/firefox
 
   release:
     if: github.ref_type == 'tag'
@@ -54,9 +64,12 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: chrome
-          path: chrome
-      - run: cd chrome && zip -r "../pwc-bridge-chrome-$GITHUB_REF_NAME.zip" .
-      - run: gh release create "$GITHUB_REF_NAME" "pwc-bridge-chrome-$GITHUB_REF_NAME.zip" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
+          name: dist
+          path: dist
+      - run: |
+          for browser in chrome firefox; do
+            (cd "dist/$browser" && zip -r "../../pwc-bridge-$browser-$GITHUB_REF_NAME.zip" .)
+          done
+      - run: gh release create "$GITHUB_REF_NAME" pwc-bridge-*.zip --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
