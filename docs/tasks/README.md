@@ -12,6 +12,7 @@
 | [TASK-008](TASK-008.md) | 文档 | 1 | 完成 |
 | [TASK-009](TASK-009.md) | 与 PurityWallet 的手工验收 | 1 | 待用户执行 |
 | [TASK-013](TASK-013.md) | CI/CD：Buildkite 执行的工作流与 GitHub Release | 1 | 完成（发布流程待第一次打标签时验证） |
+| [TASK-014](TASK-014.md) | 处理完钱包弹窗后回到浏览器 | 1 | 完成 |
 | [TASK-010](TASK-010.md) | Firefox 打包 | 2 | 未开始（等第一阶段验收） |
 | [TASK-011](TASK-011.md) | Safari 打包 | 3 | 未开始 |
 | [TASK-012](TASK-012.md) | Edge 打包与上架 | 4 | 未开始 |

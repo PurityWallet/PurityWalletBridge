@@ -46,6 +46,7 @@
    4. 三个会弹窗的方法没有用户激活 → `POLICY_VIOLATION`；
    5. 转发：`Documents.forward()`。
 4. 其余检查（Core §8）由钱包完成，结果或错误原样返回。
+5. 回到前台：`served()` 为每个文档记下响应里处于 `awaiting_*` 状态的 Operation；之后该文档的某个响应报告同一 Operation 到了终态时，`refocus()` 调用 `chrome.tabs.update(…, { active: true })` 和 `chrome.windows.update(…, { focused: true })`。不需要额外权限。
 
 ## 4. 文档与委托会话
 
