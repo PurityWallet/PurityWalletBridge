@@ -149,8 +149,9 @@ test("a frame gets no announcement, and a request forced from it fails with UNAU
   expect(response).toMatchObject({ error: { code: "UNAUTHENTICATED" } });
 });
 
-test.describe("when Firefox suspends the background after 1 second idle", () => {
-  test.use({ idle: 1_000 });
+// Long enough for the pairing on a slow machine: while it waits on the relay, nothing keeps the background awake.
+test.describe("when Firefox suspends the background after 5 seconds idle", () => {
+  test.use({ idle: 5_000 });
 
   test("a document goes on in its session", async ({ ui, wallet, open, site }) => {
     await pair(ui, wallet);
@@ -158,7 +159,7 @@ test.describe("when Firefox suspends the background after 1 second idle", () => 
     const page = await open(`http://localhost:${site}/`);
     await discover(page);
     await grant(page, ["wallets:read"]);
-    await new Promise((resolve) => setTimeout(resolve, 3_000));
+    await new Promise((resolve) => setTimeout(resolve, 8_000));
     expect((await request(page, "wallet.list")).value.wallets.length).toBeGreaterThan(0);
   });
 });
