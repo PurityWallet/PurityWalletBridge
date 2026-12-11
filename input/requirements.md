@@ -71,3 +71,4 @@ REMOTE 协议用 pwc-spec 的 `pwc-client-js` 实现，不自己重写。
 | 2026-12-10 | pwc-spec 的两个缺口（见 `docs/requirements/product-spec.md` 第 7 节）记为未决，第一阶段继续，不在扩展里绕过 |
 | 2026-12-10 | CI/CD 用 GitHub Actions 格式的工作流；发布只做到 GitHub Release，不上架商店 |
 | 2026-12-11 | 工作流由 Buildkite 执行；插件把构建当作推送事件，所以改为每个分支的推送都运行测试 |
+| 2026-12-11 | 仓库公开，测试不向 Buildkite 申请 GitHub 令牌：自行检出代码、下载并校验 Node.js，不用 `actions/checkout`、`actions/setup-node`；只有发布需要令牌 |

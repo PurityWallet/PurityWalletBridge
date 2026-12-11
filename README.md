@@ -75,7 +75,7 @@ git tag v0.1.0
 git push origin v0.1.0
 ```
 
-测试通过后，`pwc-bridge-chrome-v0.1.0.zip` 会出现在 GitHub Release 里。这需要在 Buildkite 流水线的 GitHub 设置里开启 Build tags；发布流程尚未实际验证。不上架浏览器商店。
+测试通过后，`pwc-bridge-chrome-v0.1.0.zip` 会出现在 GitHub Release 里。这需要在 Buildkite 流水线的设置里开启 Build tags 和 “Allow workflow-authorized GitHub access tokens”（测试本身不需要 GitHub 令牌）；发布流程尚未实际验证。不上架浏览器商店。
 
 ## 文档
 

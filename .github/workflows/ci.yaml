@@ -5,24 +5,34 @@ on:
     branches: ["**"]
     tags: ["v*"]
 
-permissions:
-  contents: read
+# The test job uses no action that reads github.token, so the Buildkite
+# runtime has no GitHub token to issue for it: the repository is public.
+permissions: {}
 
 jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
-        with:
-          submodules: true
+      - name: Check out
+        run: |
+          git init -q .
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+          git submodule update -q --init --depth 1
       - name: The tag is the manifest's version
         if: github.ref_type == 'tag'
         run: test "v$(jq -r .version platform/chrome/manifest.json)" = "$GITHUB_REF_NAME"
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: npm
+      - name: Install Node.js
+        env:
+          NODE: node-v22.23.5-linux-x64
+          NODE_SHA256: cdeb8670a0c81f51b4dc4ac61919f9b1ad917b304bf8221eb939570663d240f8
+        run: |
+          curl -fsSLo "$RUNNER_TEMP/$NODE.tar.xz" "https://nodejs.org/dist/v22.23.5/$NODE.tar.xz"
+          echo "$NODE_SHA256  $RUNNER_TEMP/$NODE.tar.xz" | sha256sum -c -
+          tar -xJf "$RUNNER_TEMP/$NODE.tar.xz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/$NODE/bin" >> "$GITHUB_PATH"
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
