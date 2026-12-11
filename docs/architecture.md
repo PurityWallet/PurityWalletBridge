@@ -94,9 +94,9 @@
 
 ## 9. CI/CD
 
-`.github/workflows/ci.yaml`（GitHub Actions）：
+`.github/workflows/ci.yaml`（GitHub Actions 格式），由 Buildkite 流水线通过 `github-actions` 插件执行。插件把每次构建当作推送事件，按 `on.push` 的分支和标签规则决定运行哪些任务。
 
-- `test`：在 PR、`main` 的推送和 `v*` 标签上运行，也可以在 Actions 页面手动触发。检出（含子模块）→ `npm ci` → 类型检查 → 单元测试 → 构建演示钱包 → 安装 Playwright 的 Chromium → 端到端测试。
+- `test`：每个分支的推送和 `v*` 标签上运行。检出（含子模块）→ `npm ci` → 类型检查 → 单元测试 → 构建演示钱包 → 安装 Playwright 的 Chromium → 端到端测试。
 - `release`：只在 `v*` 标签上、`test` 通过后运行。把 `test` 构建并测过的 `dist/chrome` 打成 `pwc-bridge-chrome-<标签>.zip`，创建 GitHub Release。标签与 `platform/chrome/manifest.json` 的 `version` 不一致时 `test` 失败。
 
-工作流默认只有 `contents: read`；只有 `release` 有 `contents: write`。不使用任何额外的 secret。
+工作流默认只有 `contents: read`；只有 `release` 有 `contents: write`。不使用任何额外的 secret。发布需要 Buildkite 流水线开启 Build tags，并允许工作流申请 GitHub 访问令牌；尚未实际验证。

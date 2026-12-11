@@ -63,7 +63,7 @@ npm run test:e2e
 
 ## CI 与发布
 
-GitHub Actions（`.github/workflows/ci.yaml`）在 PR、`main` 的推送和 `v*` 标签上运行类型检查、单元测试和端到端测试，也可以在 Actions 页面手动触发。
+CI 工作流是 `.github/workflows/ci.yaml`（GitHub Actions 格式），由 Buildkite 流水线通过 `github-actions` 插件执行。每个分支的推送和 `v*` 标签都运行类型检查、单元测试和端到端测试。
 
 发布一个版本：把 `platform/chrome/manifest.json` 和 `package.json` 的 `version` 改成新版本并合入 `main`，然后推送同名标签：
 
@@ -75,7 +75,7 @@ git tag v0.1.0
 git push origin v0.1.0
 ```
 
-测试通过后，`pwc-bridge-chrome-v0.1.0.zip` 会出现在 GitHub Release 里。不上架浏览器商店。
+测试通过后，`pwc-bridge-chrome-v0.1.0.zip` 会出现在 GitHub Release 里。这需要在 Buildkite 流水线的 GitHub 设置里开启 Build tags；发布流程尚未实际验证。不上架浏览器商店。
 
 ## 文档
 
