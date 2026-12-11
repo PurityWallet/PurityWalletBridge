@@ -40,7 +40,10 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build:wallet
+      # The agents' downloads from cdn.playwright.dev often stall for longer than the default 30 seconds.
       - run: npx playwright install --with-deps chromium
+        env:
+          PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: "300000"
       - run: npx playwright install-deps firefox
       - run: npm run test:e2e
       # Safari takes the extension only inside its app, built in Xcode on a Mac.
