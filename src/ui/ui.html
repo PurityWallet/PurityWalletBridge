@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PWC Bridge</title>
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body>
+    <main>
+      <h1>PWC Bridge</h1>
+      <p class="lead">
+        Lets websites use the wallets you pair here. Every request is shown and approved in the wallet; this
+        extension only passes it on.
+      </p>
+      <p id="notice" role="status" hidden></p>
+
+      <section>
+        <h2>Paired wallets</h2>
+        <p id="none">No wallet is paired. Websites see no wallet.</p>
+        <ul id="wallets"></ul>
+      </section>
+
+      <section>
+        <h2>Pair a wallet</h2>
+
+        <form id="idle">
+          <label class="row">
+            <input type="checkbox" id="loopback" checked />
+            <span>A wallet on this computer, through its loopback relay on port</span>
+            <input type="text" id="port" inputmode="numeric" size="6" aria-label="Port of the loopback relay" />
+          </label>
+          <label for="relays">Public relays, for a wallet on another device: one <code>wss://</code> URL per line</label>
+          <textarea id="relays" rows="2" spellcheck="false" placeholder="wss://relay.example"></textarea>
+          <button type="submit">Start pairing</button>
+        </form>
+
+        <p id="connecting" hidden>Connecting to the relays…</p>
+
+        <div id="waiting" hidden>
+          <p>
+            Open the wallet and pair a remote application with this link: paste it on this computer, or scan the
+            code with a wallet on another device. The link is valid for 10 minutes.
+          </p>
+          <canvas id="qr" role="img" aria-label="Pairing link as a QR code"></canvas>
+          <div class="row">
+            <input type="text" id="uri" readonly aria-label="Pairing link" />
+            <button type="button" id="copy">Copy link</button>
+          </div>
+          <button type="button" id="cancel" class="quiet">Cancel</button>
+        </div>
+
+        <div id="comparing" hidden>
+          <p>Does your wallet show this code?</p>
+          <p id="sas" class="sas"></p>
+          <div class="row">
+            <button type="button" id="same">Yes, the same code</button>
+            <button type="button" id="differs">No, a different code</button>
+          </div>
+          <p class="hint">
+            With “Yes”, this extension acts for websites in that wallet: the wallet trusts the website addresses
+            the extension reports, and each website still asks for its own permission there.
+          </p>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="ui.js"></script>
+  </body>
+</html>

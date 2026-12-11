@@ -1,0 +1,105 @@
+:root {
+  color-scheme: light dark;
+  font: 15px/1.5 system-ui, sans-serif;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 40rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+h1 {
+  font-size: 1.5rem;
+}
+h2 {
+  font-size: 1.1rem;
+  margin-top: 2rem;
+}
+[hidden] {
+  display: none !important;
+}
+.lead,
+.hint {
+  color: GrayText;
+}
+#notice {
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid;
+}
+#notice.error {
+  border-color: #b3261e;
+}
+#notice.ok {
+  border-color: #2e7d32;
+}
+ul {
+  list-style: none;
+  padding: 0;
+}
+li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+li .name {
+  flex: 1;
+}
+li .id,
+li .warning {
+  display: block;
+  font-size: 0.85rem;
+}
+li .id {
+  color: GrayText;
+}
+li .warning {
+  color: #b3261e;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 0.5rem 0;
+}
+input[type="text"],
+textarea {
+  font: inherit;
+  padding: 0.35rem 0.5rem;
+}
+textarea,
+#uri {
+  flex: 1;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: ui-monospace, monospace;
+  font-size: 0.85rem;
+}
+label[for="relays"] {
+  display: block;
+  margin-top: 0.75rem;
+}
+button {
+  font: inherit;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+}
+form button {
+  margin-top: 0.75rem;
+}
+#qr {
+  display: block;
+  margin: 1rem 0;
+  image-rendering: pixelated;
+  background: #fff;
+}
+.sas {
+  font: 600 3rem/1.2 ui-monospace, monospace;
+  letter-spacing: 0.1em;
+  margin: 0.5rem 0 1rem;
+}

@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+
+# The test job uses no action that reads github.token, so the Buildkite
+# runtime has no GitHub token to issue for it: the repository is public.
+permissions: {}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        run: |
+          git init -q .
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git fetch -q --depth 1 origin "$GITHUB_SHA"
+          git checkout -q FETCH_HEAD
+          git submodule update -q --init --depth 1
+      - name: The tag is the manifest's version
+        if: github.ref_type == 'tag'
+        run: test "v$(jq -r .version platform/chrome/manifest.json)" = "$GITHUB_REF_NAME"
+      - name: Install Node.js
+        env:
+          NODE: node-v22.23.5-linux-x64
+          NODE_SHA256: cdeb8670a0c81f51b4dc4ac61919f9b1ad917b304bf8221eb939570663d240f8
+        run: |
+          curl -fsSLo "$RUNNER_TEMP/$NODE.tar.xz" "https://nodejs.org/dist/v22.23.5/$NODE.tar.xz"
+          echo "$NODE_SHA256  $RUNNER_TEMP/$NODE.tar.xz" | sha256sum -c -
+          tar -xJf "$RUNNER_TEMP/$NODE.tar.xz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/$NODE/bin" >> "$GITHUB_PATH"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build:wallet
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v7
+        if: github.ref_type == 'tag'
+        with:
+          name: chrome
+          path: dist/chrome
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: chrome
+          path: chrome
+      - run: cd chrome && zip -r "../pwc-bridge-chrome-$GITHUB_REF_NAME.zip" .
+      - run: gh release create "$GITHUB_REF_NAME" "pwc-bridge-chrome-$GITHUB_REF_NAME.zip" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
