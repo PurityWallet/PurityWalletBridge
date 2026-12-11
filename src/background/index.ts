@@ -24,6 +24,7 @@ const SESSIONS = "bridge/sessions";
 const CANCELLED = "bridge/cancelled";
 /** How long documents have to connect again after a restart before their sessions are closed. */
 const GRACE = 10_000;
+const TERMINAL = new Set(["completed", "rejected", "expired", "canceled", "failed"]);
 
 type Bridge = { wallets: Map<string, Pairing>; documents: Documents };
 
@@ -156,6 +157,7 @@ function served(port: chrome.runtime.Port) {
     // A document that connects again after a restart goes on in its sessions and receives their events.
     void context().catch(() => undefined);
   }
+  const awaiting = new Set<string>();
   port.onMessage.addListener((m: FromDocument) => {
     if (m?.type !== "request") {
       return;
@@ -163,6 +165,9 @@ function served(port: chrome.runtime.Port) {
     void perform(context, principal, m).then((outcome) => {
       heard(m.wallet, outcome);
       post(port, { type: "response", id: m.id, ...outcome });
+      if (principal) {
+        refocus(port, awaiting, outcome);
+      }
     });
   });
   port.onDisconnect.addListener(() => {
@@ -171,6 +176,29 @@ function served(port: chrome.runtime.Port) {
       void bridge?.then((b) => b.documents.end(documentId!)).catch(() => undefined);
     }
   });
+}
+
+/**
+ * Brings the document's tab and window to the front when an Operation of it that waited for the User in the
+ * wallet reaches a terminal state, so that the User returns from the wallet to the browser.
+ */
+function refocus(port: chrome.runtime.Port, awaiting: Set<string>, outcome: Outcome) {
+  if (!("result" in outcome) || typeof outcome.result !== "object" || outcome.result === null) {
+    return;
+  }
+  const { operation_id: id, state } = outcome.result as { operation_id?: unknown; state?: unknown };
+  if (typeof id !== "string" || typeof state !== "string") {
+    return;
+  }
+  if (state.startsWith("awaiting_")) {
+    awaiting.add(id);
+  } else if (TERMINAL.has(state) && awaiting.delete(id)) {
+    const tab = port.sender!.tab!;
+    void chrome.tabs
+      .update(tab.id!, { active: true })
+      .then(() => chrome.windows.update(tab.windowId, { focused: true }))
+      .catch(() => undefined);
+  }
 }
 
 /** Notes whether the wallet answered, to tell the User to open it (BROWSER §7.5). */
