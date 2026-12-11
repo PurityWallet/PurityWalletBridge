@@ -43,7 +43,9 @@ npm run build
 npm run test-page
 ```
 
-打开 `http://localhost:8080`：查找 Provider，申请 `wallets:read`、`balances:read`、`addresses:read`、`messages:sign`、`events:read`，列出钱包和账户，查看余额和收款地址，签名一条消息，查看钱包事件。只用测试网或 regtest 的测试钱包。
+打开 `http://localhost:8080`（端口被占用时：`node examples/test-page/serve.mjs <端口>`）：查找 Provider，申请权限，列出钱包和账户，查看余额和收款地址，签名一条消息，查看钱包事件；勾选 `psbt:create`、`psbt:sign`、`transactions:broadcast` 后，还可以分步构造、签名、广播一笔交易，广播前页面会再确认一次。
+
+测试网页不限制网络：在主网账户上签名并广播的交易会花费真实的比特币。手工验收只用测试网或 regtest 的测试钱包。
 
 ## 测试
 

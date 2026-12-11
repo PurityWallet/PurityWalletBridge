@@ -81,7 +81,113 @@ const quietly = (action) => () => action().catch(() => undefined);
 $("discover").addEventListener("click", () => {
   providers.clear();
   showProviders();
-  window.dispatchEvent(new Event("pwc:requestProvider"));
+  let draft; // the transaction in progress: its account, recipient, amount and each step's result
+
+function showDraft() {
+  const { account: a, to, amount, created, signed, txid } = draft;
+  const lines = [
+    `Network: ${created.network}`,
+    `To: ${to}`,
+    `Amount: ${amount} sat`,
+    `Fee: ${created.fee_sats} sat (vsize ${created.vsize})`,
+    `Change outputs: ${created.change_output_indexes.join(", ") || "none"}`,
+    `Reserved until: ${created.reserved_until ?? "not reserved"}`,
+    `Account: ${a.display_name}`,
+  ];
+  if (signed) lines.push(`Signing: ${signed.signing_status} (inputs ${signed.signed_input_indexes.join(", ")})`);
+  if (txid) lines.push(`Broadcast: ${txid}`);
+  $("tx").textContent = lines.join("\n");
+  $("sign-psbt").disabled = Boolean(txid);
+  $("broadcast").disabled = !signed || Boolean(txid);
+  $("release").disabled = !created.reservation_id || Boolean(txid);
+}
+
+$("use-own-address").addEventListener(
+  "click",
+  quietly(async () => {
+    $("to").value = await receiveAddress();
+  }),
+);
+
+$("create").addEventListener(
+  "click",
+  quietly(async () => {
+    const a = selected();
+    const to = $("to").value.trim();
+    const amount = $("amount").value.trim();
+    const rate = $("fee-rate").value.trim();
+    const op = await finished(
+      await call("psbt.create", {
+        account_id: a.account_id,
+        outputs: [{ address: to, amount_sats: amount }],
+        fee_policy: rate ? { type: "rate", sat_per_kvb: rate } : { type: "wallet_estimate", target_blocks: 6 },
+        idempotency_key: crypto.randomUUID(),
+      }),
+    );
+    if (op.state === "completed") {
+      draft = { account: a, to, amount, created: op.result };
+      showDraft();
+    }
+  }),
+);
+
+$("sign-psbt").addEventListener(
+  "click",
+  quietly(async () => {
+    // Called at once, within the click's user activation, without which the extension refuses psbt.sign (BROWSER §5.2).
+    const op = await finished(
+      await call("psbt.sign", {
+        account_id: draft.account.account_id,
+        psbt: draft.created.psbt,
+        idempotency_key: crypto.randomUUID(),
+      }),
+    );
+    if (op.state === "completed") {
+      draft.signed = op.result;
+      showDraft();
+    }
+  }),
+);
+
+$("broadcast").addEventListener(
+  "click",
+  quietly(async () => {
+    const final = await call("psbt.finalize", { psbt: draft.signed.psbt });
+    if (!final.complete) {
+      log("Not broadcast", "The transaction is not complete: it lacks signatures.");
+      return;
+    }
+    const { network, fee_sats } = draft.created;
+    if (!confirm(`Broadcast on ${network}: ${draft.amount} sat to ${draft.to}, fee ${fee_sats} sat?\n\ntxid ${final.txid}`)) {
+      log("Not broadcast", "Declined on the page.");
+      return;
+    }
+    const op = await finished(
+      await call("transaction.broadcast", {
+        account_id: draft.account.account_id,
+        raw_transaction: final.raw_transaction,
+        idempotency_key: crypto.randomUUID(),
+      }),
+    );
+    if (op.state === "completed") {
+      draft.txid = op.result.txid;
+      showDraft();
+    }
+  }),
+);
+
+$("release").addEventListener(
+  "click",
+  quietly(async () => {
+    await call("psbt.releaseReservation", {
+      account_id: draft.account.account_id,
+      reservation_id: draft.created.reservation_id,
+      idempotency_key: crypto.randomUUID(),
+    });
+  }),
+);
+
+window.dispatchEvent(new Event("pwc:requestProvider"));
 });
 
 $("request-permissions").addEventListener(

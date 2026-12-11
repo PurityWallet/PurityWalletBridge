@@ -49,7 +49,7 @@ REMOTE 协议用 pwc-spec 的 `pwc-client-js` 实现，不自己重写。
 
 - 单元测试：origin 判定、文档资格、JSON 转换、错误形状、文档与委托会话的对应、存储位置。
 - 端到端测试：Playwright 加载未打包扩展（Chromium），对端为 pwc-spec 的演示钱包（`--approve auto --delegation --loopback-relay-port <端口>`），覆盖 §10 所有可自动化项；不可自动化的列为手工测试并写清步骤。
-- 手工测试网页 `examples/test-page/`：发现 Provider；申请 `wallets:read`、`balances:read`、`addresses:read`、`messages:sign`；列出钱包和账户，查余额和收款地址，签一条消息；显示 `pwcevent`；在 `http://localhost` 上运行。
+- 手工测试网页 `examples/test-page/`：发现 Provider；申请 `wallets:read`、`balances:read`、`addresses:read`、`messages:sign`，以及可选的 `psbt:create`、`psbt:sign`、`transactions:broadcast`；列出钱包和账户，查余额和收款地址，签一条消息；分步构造（`psbt.create`）、签名（`psbt.sign`）、完成并广播（`psbt.finalize`、`transaction.broadcast`）一笔交易，广播前在页面上再确认一次，签名后可不广播并释放预留的 UTXO；显示 `pwcevent`；在 `http://localhost` 上运行。测试网页不限制网络，用于验证扩展在主网上的真实可用性；手工验收仍只用测试网或 regtest 钱包。
 
 ## 6. CI/CD
 
@@ -72,3 +72,4 @@ REMOTE 协议用 pwc-spec 的 `pwc-client-js` 实现，不自己重写。
 | 2026-12-10 | CI/CD 用 GitHub Actions 格式的工作流；发布只做到 GitHub Release，不上架商店 |
 | 2026-12-11 | 工作流由 Buildkite 执行；插件把构建当作推送事件，所以改为每个分支的推送都运行测试 |
 | 2026-12-11 | 仓库公开，测试不向 Buildkite 申请 GitHub 令牌：自行检出代码、下载并校验 Node.js，不用 `actions/checkout`、`actions/setup-node`；只有发布需要令牌 |
+| 2026-12-11 | 测试网页加入交易的构造、签名、广播（分步按钮，广播前页面确认，不加金额上限），用于测试扩展在主网上的真实可用性 |
