@@ -2,7 +2,7 @@
 import qrcode from "qrcode-generator";
 
 import { PING_INTERVAL, UI, type FromUi, type ToUi, type UiState } from "../shared/protocol.ts";
-import { DEFAULT_LOOPBACK_PORT, loopbackRelay } from "../shared/relays.ts";
+import { DEFAULT_LOOPBACK_PORT, DEFAULT_PUBLIC_RELAY, loopbackRelay } from "../shared/relays.ts";
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -109,6 +109,7 @@ function render(state: UiState) {
 }
 
 $<HTMLInputElement>("port").value = DEFAULT_LOOPBACK_PORT;
+$<HTMLTextAreaElement>("relays").value = DEFAULT_PUBLIC_RELAY;
 
 $("idle").addEventListener("submit", (e) => {
   e.preventDefault();

@@ -4,6 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
+import type { Page } from "@playwright/test";
+
 import { discover, expect, forced, grant, pair, request, test } from "./fixtures.ts";
 
 test("B-01: a top-level https page gets one frozen announcement for the paired wallet", async ({ ui, wallet, context, open }) => {
@@ -134,11 +136,14 @@ test("B-04: an http page on a host that is not loopback gets no announcement", a
 
 test("B-05, B-06: a grant belongs to the origin the browser reports, whatever a request claims", async ({ ui, wallet, open }) => {
   await pair(ui, wallet);
+  const announced = (page: Page) => expect.poll(() => page.evaluate(() => (window as any).found.length)).toBe(1);
   const shop = await open("https://shop.example/");
+  await announced(shop);
   await grant(shop, ["wallets:read"]);
   expect((await request(shop, "wallet.list")).value.wallets.length).toBeGreaterThan(0);
 
   const news = await open("https://news.example/");
+  await announced(news);
   expect((await request(news, "wallet.list")).error?.code, "B-06").toBe("PERMISSION_REQUIRED");
   const claimed = await request(news, "wallet.list", {
     origin: "https://shop.example",

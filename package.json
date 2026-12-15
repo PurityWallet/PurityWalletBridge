@@ -5,12 +5,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs chrome",
+    "build": "node scripts/build.mjs chrome firefox safari",
     "typecheck": "tsc --noEmit",
     "test": "npm run test:unit",
     "test:unit": "node --test \"test/unit/*.test.ts\"",
     "build:wallet": "cargo build --manifest-path vendor/pwc-spec/pwc-provider/Cargo.toml --bin pwc-provider",
-    "test:e2e": "npm run build && playwright test --trace off",
+    "install:firefox": "browsers install firefox@esr_153.9.0esr --path .cache/browsers",
+    "test:e2e": "npm run build && npm run install:firefox && playwright test --trace off",
     "test-page": "node examples/test-page/serve.mjs"
   },
   "dependencies": {
@@ -19,10 +20,12 @@
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",
+    "@puppeteer/browsers": "3.3.2",
     "@types/chrome": "0.3.10",
     "@types/node": "22.20.7",
     "esbuild": "0.28.2",
     "fake-indexeddb": "6.2.9",
+    "puppeteer-core": "26.1.0",
     "typescript": "6.0.3"
   }
 }

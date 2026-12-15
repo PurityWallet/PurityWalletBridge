@@ -1,5 +1,6 @@
-# TASK-012 Edge 打包与上架
+# TASK-012 Edge
 
-状态：未开始
+状态：通过（2026-12-11）：Windows 上的 Edge 经公共中继与 macOS 上的 PurityWallet 联调完成（M-8，以及 M-7 的公共中继部分；二维码扫描未测）
 
-- Edge 使用 `dist/chrome` 同一份构建；本任务处理 Edge 商店所需的打包与清单差异。第一阶段里 Edge 只做加载已解压扩展的手工检查（M-8）。
+- Edge 使用 `dist/chrome`：按 Edge 116 构建的结果与 Chrome 逐字节相同，不另行打包；发布的 `pwc-bridge-chrome-<版本>.zip` 也用于 Edge。
+- 不上架 Edge 商店（需求第 6 节）。

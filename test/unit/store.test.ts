@@ -63,6 +63,8 @@ test("no source uses storage that content scripts, pages or other devices can re
     assert.doesNotMatch(text, /\b(chrome|browser)\s*\.\s*storage\b|\b(local|session)Storage\b|document\.cookie/, name);
     assert.doesNotMatch(text, /\bconsole\b/, name);
   }
-  const manifest = JSON.parse(readFileSync(new URL("../../platform/chrome/manifest.json", import.meta.url), "utf8"));
-  assert.equal((manifest.permissions ?? []).includes("storage"), false);
+  for (const browser of ["chrome", "firefox", "safari"]) {
+    const manifest = JSON.parse(readFileSync(new URL(`../../platform/${browser}/manifest.json`, import.meta.url), "utf8"));
+    assert.equal((manifest.permissions ?? []).includes("storage"), false, browser);
+  }
 });

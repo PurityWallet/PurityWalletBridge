@@ -109,6 +109,7 @@ test("B-21: two paired wallets are two Providers, and a request goes to the wall
 });
 
 test("the User's answer that the codes differ discards the pairing", async ({ ui, wallet, context, open }) => {
+  await ui.fill("#relays", "");
   await ui.fill("#port", `${wallet.port}`);
   await ui.click("#idle button");
   await expect(ui.locator("#waiting")).toBeVisible();
@@ -126,6 +127,7 @@ test("a cancelled invitation is not shown again, and a wrong port is reported", 
   await ui.click("#idle button");
   await expect(ui.locator("#notice")).toContainText("1 to 65535");
 
+  await ui.fill("#relays", "");
   await ui.fill("#port", `${wallet.port}`);
   await ui.click("#idle button");
   await expect(ui.locator("#waiting")).toBeVisible();
