@@ -74,6 +74,7 @@ const test = base.extend<Fixtures>({
 });
 
 async function pair(ui: Page, wallet: DemoWallet) {
+  await ui.locator("#relays").fill("");
   await ui.locator("#port").fill(`${wallet.port}`);
   await ui.locator("#idle button").click();
   await ui.waitForSelector("#waiting", { visible: true });

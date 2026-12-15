@@ -98,7 +98,7 @@ npm run test:e2e         # 构建扩展并运行端到端测试
 
 ### M-7 另一台设备上的钱包（B-19 的二维码部分）
 
-1. 扩展页面里取消本机一项，在 Public relays 填一个公共中继（`wss://…`），点 Start pairing。
+1. 扩展页面里取消本机一项，Public relays 保留默认的 `wss://relay.bitcoinpurity.org`（或换成另一个 `wss://` 中继），点 Start pairing。
 2. 用手机上的钱包扫描二维码，按 M-1 核对数字。
 3. 测试网页重复 M-2 的读取。
 
@@ -106,7 +106,7 @@ npm run test:e2e         # 构建扩展并运行端到端测试
 
 ### M-8 Edge
 
-在 `edge://extensions` 加载 `dist/chrome`，重复 M-1、M-2、M-10。（2026-12-11 已在 Windows 上通过，钱包在另一台 Mac 上，经公共中继连接，即同时完成了 M-7 的公共中继部分。钱包须在它监听的中继里包含公共中继：只声明本机中继 `ws://127.0.0.1:27180` 时，另一台设备上的扩展收不到应答，请求以 `PROVIDER_UNAVAILABLE` 失败。）
+在 `edge://extensions` 加载 `dist/chrome`，重复 M-1、M-2、M-10。（2026-12-11 已在 Windows 上通过，钱包在另一台 Mac 上，经公共中继连接，即同时完成了 M-7 的公共中继部分。钱包须在它监听的中继里包含公共中继：只声明本机中继 `ws://127.0.0.1:27180` 时，另一台设备上的扩展发出的请求到不了钱包，请求以 `PROVIDER_UNAVAILABLE` 失败。）
 
 ### M-9 service worker 自然停止
 

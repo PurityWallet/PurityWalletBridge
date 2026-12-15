@@ -37,7 +37,7 @@ Safari：须把 `dist/safari` 包进 Xcode 外壳工程，在 Mac 上构建运�
 ## 配对
 
 1. 钱包里启用 PWC 并允许浏览器扩展（PurityWallet：Settings → PWC → Enable PWC、Allow browser extensions）。
-2. 点扩展图标打开扩展页面。同一台电脑上的钱包：保持本机中继一项勾选，端口默认 27180（钱包改了端口就填钱包的端口）。其他设备上的钱包：填写公共中继的 `wss://` 地址。点 Start pairing。
+2. 点扩展图标打开扩展页面。同一台电脑上的钱包：保持本机中继一项勾选，端口默认 27180（钱包改了端口就填钱包的端口）。其他设备上的钱包经公共中继连接：默认填好了 `wss://relay.bitcoinpurity.org`，可改成别的 `wss://` 地址，或删掉。点 Start pairing。
 3. 把配对链接粘贴到钱包里（PurityWallet：Pair Remote App），或用钱包扫描二维码。
 4. 扩展和钱包显示同样的六位数字时，两边都确认。数字不同就选 “No, a different code”。
 

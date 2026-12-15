@@ -8,3 +8,6 @@ export function loopbackRelay(port: string): string {
 }
 
 export const DEFAULT_LOOPBACK_PORT = "27180";
+
+/** The public relay a pairing offers unless the User changes it, for a wallet on another device. */
+export const DEFAULT_PUBLIC_RELAY = "wss://relay.bitcoinpurity.org";

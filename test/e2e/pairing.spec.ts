@@ -4,6 +4,11 @@ test("B-19: pairing starts in the extension's page, shows the link and the code,
   const page = await open("https://shop.example/");
   expect(await discover(page)).toEqual([]);
 
+  expect(await ui.isChecked("#loopback")).toBe(true);
+  expect(await ui.inputValue("#port")).toBe("27180");
+  expect(await ui.inputValue("#relays"), "the public relay offered by default").toBe("wss://relay.bitcoinpurity.org");
+  // The tests run without the network: the demo wallet's loopback relay only.
+  await ui.fill("#relays", "");
   await ui.fill("#port", `${wallet.port}`);
   await ui.click("#idle button");
   await expect(ui.locator("#waiting")).toBeVisible();

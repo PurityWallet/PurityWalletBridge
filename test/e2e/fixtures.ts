@@ -168,6 +168,7 @@ export async function grant(page: Page, scopes: string[], index = 0): Promise<an
 /** Pairs the wallet in the extension's page, as the User does. */
 export async function pair(ui: Page, wallet: DemoWallet) {
   const paired = await ui.locator("#wallets li").count();
+  await ui.fill("#relays", "");
   await ui.fill("#port", `${wallet.port}`);
   await ui.click("#idle button");
   await expect(ui.locator("#waiting")).toBeVisible();

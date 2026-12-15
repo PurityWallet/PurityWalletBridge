@@ -39,7 +39,7 @@ REMOTE 协议用 pwc-spec 的 `pwc-client-js` 实现，不自己重写。
 2. **只服务合格文档（§3.2）**：顶层文档、安全上下文、origin 为 `https` 或主机为 `localhost`/回环地址的 `http`；不服务 iframe、`file:`、不透明 origin；不合格文档的请求以 `UNAUTHENTICATED` 失败。
 3. **origin 只取自浏览器 API**：用 `MessageSender.origin` 和 `frameId === 0` 判断，不使用页面提供的任何值；私密窗口以 `private: true` 打开委托会话。
 4. **消息路径（§5.3）**：页面接口在主世界、不持有秘密；内容脚本只接受本文档的消息，回复只发回发起请求的文档；文档导航、刷新、关闭时关闭其委托会话，不再投递响应和事件。
-5. **配对（§7.2）**：只能从扩展界面发起；显示带 `delegator=1` 的 `pwc-remote:` 链接（可复制）和二维码；中继默认 `ws://127.0.0.1:27180`，端口可改，可加公共中继；收到 `remote.paired` 后显示六位 SAS 并询问是否一致，确认前不转发任何请求；不带 `delegator: true` 的配对不用；列出已配对钱包，可逐个解除配对。
+5. **配对（§7.2）**：只能从扩展界面发起；显示带 `delegator=1` 的 `pwc-remote:` 链接（可复制）和二维码；中继默认为本机中继 `ws://127.0.0.1:27180`（端口可改）和公共中继 `wss://relay.bitcoinpurity.org`（预填，可删改、可增加）；收到 `remote.paired` 后显示六位 SAS 并询问是否一致，确认前不转发任何请求；不带 `delegator: true` 的配对不用；列出已配对钱包，可逐个解除配对。
 6. **密钥存储（§7.3）**：传输私钥和配对状态只存在扩展自己 origin 的 IndexedDB；不用 `storage.local`、`storage.sync`；不写日志，不传给页面；解除配对时删除。
 7. **不可用（§7.5）**：中继连不上或钱包 30 秒内无回应时以 `PROVIDER_UNAVAILABLE` 失败，并在扩展界面提示打开钱包。
 8. **弹窗（§6）**：批准都在钱包里完成；扩展不在页面里渲染弹窗，不把转发表现成“已批准”。
@@ -81,3 +81,4 @@ REMOTE 协议用 pwc-spec 的 `pwc-client-js` 实现，不自己重写。
 | 2026-12-11 | Firefox 的扩展页面 CSP 显式写成 `script-src 'self'`，去掉 Firefox MV3 默认的 `upgrade-insecure-requests`；否则连接本机中继的 `ws://127.0.0.1` 被升级成 `wss://` 而失败 |
 | 2026-12-11 | Safari 只做 macOS；外壳应用的 bundle identifier 为 `com.puritywallet.bridge` |
 | 2026-12-11 | Edge 验收通过：Windows 上的 Edge 经公共中继与 macOS 上的 PurityWallet 联调完成 |
+| 2026-12-15 | 公共中继默认预填 `wss://relay.bitcoinpurity.org`，与本机中继一起写进配对链接，用户可删改；取代 2026-12-10 “不内置公共中继” |
