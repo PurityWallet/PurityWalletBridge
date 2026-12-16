@@ -83,7 +83,9 @@ git tag v0.1.0
 git push origin v0.1.0
 ```
 
-测试通过后，`pwc-bridge-chrome-v0.1.0.zip`（Chrome、Edge）和 `pwc-bridge-firefox-v0.1.0.zip` 会出现在 GitHub Release 里。这需要在 Buildkite 流水线的设置里开启 Build tags 和 “Allow workflow-authorized GitHub access tokens”（测试本身不需要 GitHub 令牌）；发布流程尚未实际验证。不上架浏览器商店。
+测试通过后，`pwc-bridge-chrome-v0.1.0.zip`（Chrome、Edge）和 `pwc-bridge-firefox-v0.1.0.zip` 会出现在 GitHub Release 里。这需要在 Buildkite 流水线的设置里开启 Build tags 和 “Allow workflow-authorized GitHub access tokens”（测试本身不需要 GitHub 令牌）；发布流程尚未实际验证。
+
+上架 Chrome 应用商店、Edge 加载项商店和 Firefox 附加组件网站：把 Release 里的 zip 手动上传到各商店，材料在 `store/`，步骤见 [TASK-015](docs/tasks/TASK-015.md)。
 
 ## 文档
 
@@ -103,5 +105,10 @@ test/unit/           单元测试
 test/e2e/            端到端测试（Chromium）
 test/firefox/        端到端测试（Firefox）
 examples/test-page/  手工测试网页
+store/               商店上架材料（文案、隐私政策、审核说明、图片）
 vendor/pwc-spec/     pwc-spec 子模块（只读）
 ```
+
+## 许可证
+
+MIT，见 [LICENSE](LICENSE)。

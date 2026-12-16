@@ -82,6 +82,7 @@
 ## 7. 构建
 
 - `scripts/build.mjs <浏览器>…` 用 esbuild 打包到 `dist/<浏览器>`（`npm run build` 构建 `chrome`、`firefox`、`safari`）：后台与扩展页面为 ES 模块，内容脚本与页面接口为 IIFE（不产生全局变量），语法目标为该浏览器的最低版本；再复制 `platform/<浏览器>/manifest.json` 和共用的 `platform/icons/`。
+- 每个包里有 `THIRD_PARTY_LICENSES.txt`：按 esbuild 的 metafile 找出实际打包进去的第三方包，写下名称、版本、许可证和许可文本。许可文本取包目录或其上层（不含本仓库根目录）最近的 `LICENSE`；包里没有的（`qrcode-generator`），取 `scripts/licenses/<包名>.txt`。
 - Edge 使用 `dist/chrome`：按 Edge 116 构建的结果与 Chrome 逐字节相同。
 - manifest 的差异：
 

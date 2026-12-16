@@ -55,7 +55,9 @@ PWC Bridge 是一个浏览器扩展。它本身不是钱包：它与用户的 PW
 | 三 | Safari 18.4 及以上，macOS（`dist/safari`，Xcode 外壳工程 `safari/`） | 扩展已构建；外壳工程须在 Mac 上生成，未开始 |
 | 四 | Edge（使用 `dist/chrome`） | 已验收（2026-12-11，Windows，经公共中继与另一台电脑上的钱包） |
 
-发布：推送 `v<版本>` 标签后，CI 测试通过即把 `dist/chrome`、`dist/firefox` 分别打成 `pwc-bridge-chrome-v<版本>.zip`、`pwc-bridge-firefox-v<版本>.zip`，发布为 GitHub Release。Chrome、Edge 用“加载已解压的扩展程序”加载；Firefox 的 zip 未经 Mozilla 签名，正式版 Firefox 只能作为临时附加组件加载。Safari 版由用户在 Mac 上用 Xcode 构建。不上架浏览器商店。
+发布：推送 `v<版本>` 标签后，CI 测试通过即把 `dist/chrome`、`dist/firefox` 分别打成 `pwc-bridge-chrome-v<版本>.zip`、`pwc-bridge-firefox-v<版本>.zip`，发布为 GitHub Release。Chrome、Edge 用“加载已解压的扩展程序”加载；Firefox 的 zip 未经 Mozilla 签名，正式版 Firefox 只能作为临时附加组件加载。Safari 版由用户在 Mac 上用 Xcode 构建。
+
+上架：同一版本的 zip 由用户手动提交到 Chrome 应用商店、Edge 加载项商店（与 Chrome 同一个 zip）和 AMO（公开列出，附源码包）。商店材料在 `store/`，提交步骤见 `docs/tasks/TASK-015.md`。从商店安装的扩展与“加载已解压”的扩展 ID 不同，已有的配对不会带过去，须重新配对。Safari 暂不上架。
 
 ## 4. 安全与隐私要求
 
