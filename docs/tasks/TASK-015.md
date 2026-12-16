@@ -7,7 +7,7 @@
 | 文件 | 内容 |
 |---|---|
 | `store/listing.md` | 名称、简介、详细描述、分类、链接；Chrome“隐私权做法”的单一用途、主机权限理由、数据使用声明；Edge 认证说明 |
-| `store/privacy-policy.md` | 隐私政策草稿，须发布到一个公开网址后填进各商店 |
+| `store/privacy-policy.html` | 隐私政策，上传到 https://downloads.bitcoinpurity.org/pwc-bridge/privacy-policy.html 后把这个网址填进各商店 |
 | `store/review-notes.md` | 给审核员：扩展做什么、如何从源码构建、如何用演示钱包测试 |
 | `store/images/` | 4 张 1280×800 截图、440×280 宣传图、300×300 商店图标；由 `node scripts/store-images.mjs` 生成（需先 `npm run build` 和 `npm run build:wallet`） |
 
@@ -15,8 +15,7 @@
 
 ## 待用户决定或提供
 
-- 隐私政策的公开网址，以及其中的联系方式、生效日期。
-- 仓库的许可证（AMO 提交时必须选择；仓库目前没有 LICENSE 文件）。
+- 把 `store/privacy-policy.html` 上传到上面的网址（隐私政策的联系方式是仓库的 GitHub issues）。
 - 截图是否换成用 PurityWallet 实拍的（现在是 pwc-spec 演示钱包 “PWC Provider” 和本仓库的测试网页）。
 
 ## 每次提交的步骤
@@ -48,7 +47,7 @@ tar -czf "pwc-bridge-source-$V.tar.gz" -C /tmp pwc-bridge-source
 |---|---|---|---|
 | Chrome 应用商店（Developer Dashboard） | 一次性 5 美元，须验证邮箱 | chrome zip | 商店信息、图片、“隐私权做法”（`store/listing.md`）、隐私政策网址 |
 | Edge 加载项商店（Partner Center） | 免费 | 同一个 chrome zip | 商店信息、图片、认证说明 |
-| AMO（addons.mozilla.org，公开列出） | 免费 | firefox zip | 源码包、`store/review-notes.md` 填进 “Notes to reviewer”、许可证、隐私政策 |
+| AMO（addons.mozilla.org，公开列出） | 免费 | firefox zip | 源码包、`store/review-notes.md` 填进 “Notes to reviewer”、许可证选 MIT、隐私政策网址 |
 
 ## 注意
 

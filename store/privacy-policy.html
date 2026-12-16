@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PWC Bridge privacy policy</title>
+    <style>
+      body { font: 16px/1.6 system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; color-scheme: light dark; }
+    </style>
+  </head>
+  <body>
+    <h1>PWC Bridge privacy policy</h1>
+    <p>Effective: December 16, 2026</p>
+    <p>
+      PWC Bridge is a browser extension that lets websites use the Bitcoin wallets you pair with it. This policy
+      explains what data it handles.
+    </p>
+
+    <h2>What the extension does not do</h2>
+    <ul>
+      <li>It does not collect, sell or share data about you.</li>
+      <li>It contains no analytics, advertising or tracking.</li>
+      <li>It sends nothing to its developers, and it uses no server of theirs.</li>
+    </ul>
+
+    <h2>Data stored on your device</h2>
+    <p>In the extension's own storage on your device (IndexedDB), the extension keeps:</p>
+    <ul>
+      <li>the key that encrypts its messages to your wallet, and the state of each pairing;</li>
+      <li>the name and identifier of each paired wallet;</li>
+      <li>which open web pages use which wallet session.</li>
+    </ul>
+    <p>
+      When you unpair a wallet, its key and pairing state are deleted. Removing the extension deletes all of it.
+      Websites cannot read any of it.
+    </p>
+
+    <h2>Data sent to your wallet</h2>
+    <p>
+      When a website asks your wallet for something, the extension passes the request to your wallet, together with
+      the website's address as your browser reports it. For example, a website might ask for a list of accounts, an
+      address, a balance, or a transaction or message to sign. The wallet's answer goes back to that website only.
+    </p>
+    <p>
+      These messages travel through relays: your wallet's relay on this computer, or the public relays you set when
+      pairing. The pairing form suggests <code>wss://relay.bitcoinpurity.org</code>, and you can change it. Messages
+      are encrypted end to end between the extension and your wallet, so relays cannot read them. A relay can see
+      that encrypted messages pass, when, and from which network address. Relays are run by their operators, under
+      their own terms.
+    </p>
+
+    <h2>Websites</h2>
+    <p>
+      A website learns only what your wallet sends it after you approve, and a new identifier for each wallet on
+      every page load. Each website asks your wallet for its own permissions.
+    </p>
+
+    <h2>Changes</h2>
+    <p>Changes to this policy are published at this address, with a new effective date.</p>
+
+    <h2>Contact</h2>
+    <p>
+      Open an issue at
+      <a href="https://github.com/PurityWallet/PurityWalletBridge/issues">github.com/PurityWallet/PurityWalletBridge/issues</a>.
+    </p>
+  </body>
+</html>

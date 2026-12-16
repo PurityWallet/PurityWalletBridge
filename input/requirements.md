@@ -84,3 +84,4 @@ REMOTE 协议用 pwc-spec 的 `pwc-client-js` 实现，不自己重写。
 | 2026-12-11 | Edge 验收通过：Windows 上的 Edge 经公共中继与 macOS 上的 PurityWallet 联调完成 |
 | 2026-12-15 | 公共中继默认预填 `wss://relay.bitcoinpurity.org`，与本机中继一起写进配对链接，用户可删改；取代 2026-12-10 “不内置公共中继” |
 | 2026-12-16 | 上架 Chrome 应用商店、Edge 加载项商店和 AMO（公开列出），取代 2026-12-10 “不上架商店”；先手动上传，不做 CI 自动提交；Safari 暂不上架 |
+| 2026-12-16 | 许可证用 MIT；隐私政策发布在 `https://downloads.bitcoinpurity.org/pwc-bridge/privacy-policy.html` |

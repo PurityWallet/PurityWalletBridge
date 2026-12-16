@@ -105,6 +105,10 @@ test/unit/           单元测试
 test/e2e/            端到端测试（Chromium）
 test/firefox/        端到端测试（Firefox）
 examples/test-page/  手工测试网页
-store/               商店上架材料（文案、隐私政策草稿、审核说明、图片）
+store/               商店上架材料（文案、隐私政策、审核说明、图片）
 vendor/pwc-spec/     pwc-spec 子模块（只读）
 ```
+
+## 许可证
+
+MIT，见 [LICENSE](LICENSE)。

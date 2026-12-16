@@ -2,6 +2,7 @@
   "name": "pwc-browser-extension",
   "version": "0.1.0",
   "description": "PWC Bridge: a browser extension that lets web pages use PWC wallets (PWC-TRANSPORT-BROWSER bridge mode)",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": {

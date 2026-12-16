@@ -46,7 +46,7 @@ Chrome "Summary" (132 characters at most), Edge "Short description", AMO "Summar
 
 - Homepage and support: https://github.com/PurityWallet/PurityWalletBridge
 - Support for issues: https://github.com/PurityWallet/PurityWalletBridge/issues
-- Privacy policy: the published `store/privacy-policy.md` (URL to be decided)
+- Privacy policy: https://downloads.bitcoinpurity.org/pwc-bridge/privacy-policy.html (upload `store/privacy-policy.html` there)
 
 ## Images
 
@@ -92,5 +92,5 @@ Certify all three:
 
 ## AMO
 
-- License: see the repository (to be decided).
+- License: MIT.
 - Source code: upload the source archive built as in `docs/tasks/TASK-015.md`, and paste `store/review-notes.md` into "Notes to reviewer".
