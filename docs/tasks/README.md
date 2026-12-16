@@ -16,5 +16,6 @@
 | [TASK-010](TASK-010.md) | Firefox 打包 | 2 | 已实现，待手工验收 |
 | [TASK-011](TASK-011.md) | Safari 打包 | 3 | 进行中（外壳工程待在 Mac 上生成） |
 | [TASK-012](TASK-012.md) | Edge | 4 | 通过 |
+| [TASK-015](TASK-015.md) | 上架 Chrome 应用商店、Edge 加载项商店、AMO | — | 材料已准备，待用户注册账号并提交 |
 
 未决事项（需要 pwc-spec 或钱包配合）见 `docs/requirements/product-spec.md` 第 7 节。

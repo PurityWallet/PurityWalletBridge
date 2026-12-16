@@ -56,7 +56,8 @@ REMOTE 协议用 pwc-spec 的 `pwc-client-js` 实现，不自己重写。
 ## 6. CI/CD
 
 - CI：工作流写成 GitHub Actions 格式（`.github/workflows/ci.yaml`），由 Buildkite 流水线通过 `github-actions` 插件执行。每个分支的推送和 `v*` 标签都运行类型检查、单元测试、构建和端到端测试。
-- CD：推送 `v<版本>` 标签时，测试通过后把 `dist/chrome`（Chrome、Edge 用）和 `dist/firefox` 各打成 zip，发布为 GitHub Release。Safari 版须在 Mac 上用 Xcode 构建，不在 CI 里发布。标签须与每个 manifest 的 `version` 一致。不上架浏览器商店。
+- CD：推送 `v<版本>` 标签时，测试通过后把 `dist/chrome`（Chrome、Edge 用）和 `dist/firefox` 各打成 zip，发布为 GitHub Release。Safari 版须在 Mac 上用 Xcode 构建，不在 CI 里发布。标签须与每个 manifest 的 `version` 一致。
+- 上架：Chrome 应用商店、Edge 加载项商店、Firefox 附加组件网站（AMO，公开列出）。由用户在各商店后台上传 Release 里的 zip（Chrome 与 Edge 用同一个 zip），暂不由 CI 自动提交。商店材料（文案、权限理由、隐私政策、图片、AMO 的源码包与构建说明）放在 `store/`。Safari 暂不上架。
 
 ## 7. 与 PurityWallet 联调（手工验收）
 
@@ -82,3 +83,4 @@ REMOTE 协议用 pwc-spec 的 `pwc-client-js` 实现，不自己重写。
 | 2026-12-11 | Safari 只做 macOS；外壳应用的 bundle identifier 为 `com.puritywallet.bridge` |
 | 2026-12-11 | Edge 验收通过：Windows 上的 Edge 经公共中继与 macOS 上的 PurityWallet 联调完成 |
 | 2026-12-15 | 公共中继默认预填 `wss://relay.bitcoinpurity.org`，与本机中继一起写进配对链接，用户可删改；取代 2026-12-10 “不内置公共中继” |
+| 2026-12-16 | 上架 Chrome 应用商店、Edge 加载项商店和 AMO（公开列出），取代 2026-12-10 “不上架商店”；先手动上传，不做 CI 自动提交；Safari 暂不上架 |
