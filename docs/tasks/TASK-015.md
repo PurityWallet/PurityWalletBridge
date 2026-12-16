@@ -11,6 +11,8 @@
 | `store/review-notes.md` | 给审核员：扩展做什么、如何从源码构建、如何用演示钱包测试 |
 | `store/images/` | 4 张 1280×800 截图、440×280 宣传图、300×300 商店图标；由 `node scripts/store-images.mjs` 生成（需先 `npm run build` 和 `npm run build:wallet`） |
 
+每个 zip 带 `THIRD_PARTY_LICENSES.txt`（打包进去的第三方包的 MIT 许可声明）。
+
 `web-ext lint` 对 `dist/firefox` 的检查：0 错误、0 警告、0 提示（2026-12-16）。
 
 ## 待用户决定或提供
