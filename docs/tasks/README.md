@@ -11,7 +11,7 @@
 | [TASK-007](TASK-007.md) | Manual test page | 1 | Done |
 | [TASK-008](TASK-008.md) | Documentation | 1 | Done |
 | [TASK-009](TASK-009.md) | Manual acceptance with PurityWallet | 1 | Passed (M-5 limited by open items O-1, O-2) |
-| [TASK-013](TASK-013.md) | CI/CD: Buildkite-executed workflow and GitHub Release | 1 | Done (release flow to be verified at the first tag) |
+| [TASK-013](TASK-013.md) | CI/CD: Buildkite-executed workflow and release packages | 1 | Done (packaging to be verified at the next tag) |
 | [TASK-014](TASK-014.md) | Return to the browser after handling a wallet prompt | 1 | Done |
 | [TASK-010](TASK-010.md) | Firefox packaging | 2 | Implemented, awaiting manual acceptance |
 | [TASK-011](TASK-011.md) | Safari packaging | 3 | In progress (wrapper project to be generated on a Mac) |
