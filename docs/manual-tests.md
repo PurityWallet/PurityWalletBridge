@@ -139,4 +139,4 @@ Expected: same as Chrome.
 2. Safari Settings → Extensions: enable PWC Bridge and allow it to access all websites.
 3. Repeat M-1, M-2, M-10.
 
-Expected: same as Chrome. In particular, confirm that the extension can reach the loopback relay at `ws://127.0.0.1` (M-1), and that Safari comes back to the front after a wallet prompt is handled (M-10).
+Expected: same as Chrome. In particular, confirm that the extension can reach the loopback relay at `ws://127.0.0.1` (M-1), and that Safari comes back to the front after a wallet prompt is handled (M-10). (Passed on 2026-12-17 on macOS 27.2.1 with Safari 27.2 and a wallet on the same Mac through the loopback relay.)

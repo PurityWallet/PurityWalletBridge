@@ -52,7 +52,7 @@ The extension displays nothing inside web pages; approval happens only in the wa
 |---|---|---|
 | 1 | Chrome / Edge (Manifest V3, Chromium 116 and later) | Accepted |
 | 2 | Firefox 153 and later (`dist/firefox`) | Implemented, automated tests pass, awaiting manual acceptance |
-| 3 | Safari 18.4 and later, macOS (`dist/safari`, Xcode wrapper project `safari/`) | Extension builds; wrapper project must be generated on a Mac, not started |
+| 3 | Safari 18.4 and later, macOS (`dist/safari`, Xcode wrapper project `safari/`) | Accepted (2026-12-17, macOS, M-12); Mac App Store submission pending (TASK-016) |
 | 4 | Edge (uses `dist/chrome`) | Accepted (2026-12-11, Windows, through a public relay with a wallet on another computer) |
 
 Release: after a `v<version>` tag is pushed and CI tests pass, `dist/chrome` and `dist/firefox` are zipped as `pwc-bridge-chrome-v<version>.zip` and `pwc-bridge-firefox-v<version>.zip` and published as a GitHub Release. Chrome and Edge load it with "Load unpacked"; the Firefox zip is not signed by Mozilla, so release Firefox can only load it as a temporary add-on. The user builds the Safari version with Xcode on a Mac.

@@ -14,9 +14,9 @@
 | [TASK-013](TASK-013.md) | CI/CD: Buildkite-executed workflow and GitHub Release | 1 | Done (release flow to be verified at the first tag) |
 | [TASK-014](TASK-014.md) | Return to the browser after handling a wallet prompt | 1 | Done |
 | [TASK-010](TASK-010.md) | Firefox packaging | 2 | Implemented, awaiting manual acceptance |
-| [TASK-011](TASK-011.md) | Safari packaging | 3 | In progress (wrapper project to be generated on a Mac) |
+| [TASK-011](TASK-011.md) | Safari packaging | 3 | Done (M-12 passed 2026-12-17) |
 | [TASK-012](TASK-012.md) | Edge | 4 | Passed |
 | [TASK-015](TASK-015.md) | List on the Chrome Web Store, Edge Add-ons, AMO | — | Materials ready, waiting for the user to register accounts and submit |
-| [TASK-016](TASK-016.md) | List Safari on the Mac App Store | — | Materials ready; the wrapper project, Safari acceptance (M-12) and submission need a Mac |
+| [TASK-016](TASK-016.md) | List Safari on the Mac App Store | — | Wrapper project committed and M-12 passed; waiting for the user to submit in App Store Connect |
 
 Open items (needing pwc-spec or wallet cooperation) are in section 7 of `docs/requirements/product-spec.md`.

@@ -88,7 +88,7 @@ The extension requests no `storage` permission and uses no `localStorage` or coo
 
 | | Chrome / Edge | Firefox | Safari |
 |---|---|---|---|
-| Background | `service_worker` (module) | `scripts` (module, event page) | `service_worker` (module) |
+| Background | `service_worker` (module) | `scripts` (module, event page) | `scripts` (module, non-persistent page): in Safari 27.2, `new WebSocket()` in an extension service worker deadlocks its WebContent process |
 | Minimum version | `minimum_chrome_version: 116` | `gecko.strict_min_version: 153.0` | `safari.strict_min_version: 18.4` |
 | Other | — | Fixed extension ID `pwc-bridge@puritywallet` (IndexedDB is kept per ID); `data_collection_permissions: none`; extension page CSP is `script-src 'self'` without the default `upgrade-insecure-requests`, so the loopback relay at `ws://127.0.0.1` can be reached | Xcode wrapper project `safari/` wraps `dist/safari`; signing certificates stay out of the repository |
 - `pwc-client-js` is referenced from the submodule source via `file:vendor/pwc-spec/pwc-client-js` in `package.json`; its `@noble/*` dependencies are installed at the library's own versions.
