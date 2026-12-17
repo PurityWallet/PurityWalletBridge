@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "PWC Bridge",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Lets web pages use the PWC wallets you paired, such as PurityWallet. Every request is approved in the wallet.",
   "browser_specific_settings": {
     "gecko": {

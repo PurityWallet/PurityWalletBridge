@@ -25,7 +25,7 @@ Each zip includes `THIRD_PARTY_LICENSES.txt` (MIT license notices of the bundled
 2. AMO also needs a source package. Run from the repository root (with the submodule checked out), replacing `V` with the version tag:
 
 ```bash
-V=v0.1.0 && rm -rf /tmp/pwc-bridge-source && mkdir -p /tmp/pwc-bridge-source/vendor/pwc-spec
+V=v0.1.1 && rm -rf /tmp/pwc-bridge-source && mkdir -p /tmp/pwc-bridge-source/vendor/pwc-spec
 ```
 
 ```bash
