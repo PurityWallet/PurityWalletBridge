@@ -87,3 +87,4 @@ Steps are in `docs/manual-tests.md`. Use only testnet or regtest test wallets; d
 | 2026-12-16 | License is MIT; the privacy policy is published at `https://downloads.bitcoinpurity.org/pwc-bridge/privacy-policy.html` |
 | 2026-12-16 | Each extension package includes `THIRD_PARTY_LICENSES.txt`, listing the bundled third-party packages and their license texts |
 | 2026-12-17 | Store screenshots keep using the demo wallet and test page rather than real PurityWallet shots; the Firefox extension ID stays `pwc-bridge@puritywallet`; the LICENSE copyright holder stays "Bitcoin Purity contributors" |
+| 2026-12-17 | CI creates the GitHub Release with a fine-grained personal access token stored as the Buildkite secret `RELEASE_TOKEN` (Contents read and write on this repository only), because GitHub declines a `contents: write` token for Buildkite's GitHub App |

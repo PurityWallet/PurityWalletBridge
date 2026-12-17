@@ -5,10 +5,9 @@ on:
     branches: ["**"]
     tags: ["v*"]
 
-# Buildkite issues github.token only under the top-level permissions; a job's own
-# permissions cannot widen them. Only the release job reads the token.
-permissions:
-  contents: write
+# No job reads github.token. Buildkite's GitHub App cannot get contents: write, so
+# the release job creates the Release with the Buildkite secret RELEASE_TOKEN.
+permissions: {}
 
 jobs:
   test:
@@ -71,4 +70,4 @@ jobs:
           done
       - run: gh release create "$GITHUB_REF_NAME" pwc-bridge-*.zip --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
