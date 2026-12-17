@@ -76,14 +76,14 @@ The CI workflow is `.github/workflows/ci.yaml` (GitHub Actions format), executed
 To release a version: change `version` in `platform/*/manifest.json` and `package.json` to the new version and merge into `main`, then push a tag of the same name:
 
 ```bash
-git tag v0.1.0
+git tag v0.1.1
 ```
 
 ```bash
-git push origin v0.1.0
+git push origin v0.1.1
 ```
 
-After the tests pass, `pwc-bridge-chrome-v0.1.0.zip` (Chrome, Edge) and `pwc-bridge-firefox-v0.1.0.zip` appear in the GitHub Release. This requires enabling Build tags and "Allow workflow-authorized GitHub access tokens" in the Buildkite pipeline settings (the tests themselves need no GitHub token); the release flow has not yet been verified in practice.
+After the tests pass, the `test` job of the tag's Buildkite build has an artifact `buildkite-gha/v1/artifacts/<hash>.zip` that holds `pwc-bridge-chrome-v0.1.1.zip` (Chrome, Edge) and `pwc-bridge-firefox-v0.1.1.zip`. Download and unzip it, then create the GitHub Release for the tag by hand with the two zips. This requires enabling Build tags in the Buildkite pipeline settings; CI needs no GitHub token.
 
 To list on the Chrome Web Store, Edge Add-ons and Firefox Add-ons: upload the zips from the Release to each store by hand; materials are in `store/`, steps in [TASK-015](docs/tasks/TASK-015.md). Safari is listed on the Mac App Store from Xcode on a Mac, see [TASK-016](docs/tasks/TASK-016.md).
 

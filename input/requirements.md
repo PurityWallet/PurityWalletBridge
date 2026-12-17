@@ -56,7 +56,7 @@ Every MUST in the spec is met. Key points:
 ## 6. CI/CD
 
 - CI: the workflow is written in GitHub Actions format (`.github/workflows/ci.yaml`) and executed by a Buildkite pipeline through the `github-actions` plugin. Every branch push and every `v*` tag runs type checking, unit tests, the build and end-to-end tests.
-- CD: when a `v<version>` tag is pushed and tests pass, `dist/chrome` (for Chrome and Edge) and `dist/firefox` are each zipped and published as a GitHub Release. The Safari version must be built with Xcode on a Mac and is not released by CI. The tag must match the `version` of every manifest.
+- CD: when a `v<version>` tag is pushed and tests pass, CI zips `dist/chrome` (for Chrome and Edge) and `dist/firefox` as `pwc-bridge-chrome-v<version>.zip` and `pwc-bridge-firefox-v<version>.zip` and keeps them as one artifact of that Buildkite build. The user downloads it and creates the GitHub Release by hand; CI needs no GitHub token. The Safari version must be built with Xcode on a Mac and is not released by CI. The tag must match the `version` of every manifest.
 - Store listing: Chrome Web Store, Edge Add-ons, and Firefox Add-ons (AMO, publicly listed). The user uploads the zips from the Release in each store's dashboard (Chrome and Edge use the same zip); CI does not submit automatically for now. Safari is listed on the Mac App Store: the user archives the Xcode wrapper app on a Mac and uploads it to App Store Connect under their individual Apple Developer account. Store materials (copy, permission justifications, privacy policy, images, AMO source package and build instructions, App Store Connect fields and app icon) live in `store/`.
 
 ## 7. Integration with PurityWallet (manual acceptance)
@@ -91,3 +91,4 @@ Steps are in `docs/manual-tests.md`.
 | 2026-12-17 | Manual acceptance is no longer restricted to testnet or regtest wallets |
 | 2026-12-17 | The Safari wrapper app's bundle identifier is `au.com.bitcoininstitute.pwcbridge` (the extension: `au.com.bitcoininstitute.pwcbridge.Extension`), superseding `com.puritywallet.bridge` of 2026-12-11 |
 | 2026-12-17 | The Mac App Store version is not distributed in France or China mainland |
+| 2026-12-17 | CI does not create the GitHub Release: on a tag it only zips the packages as an artifact of the Buildkite build, and the user creates the Release by hand. GitHub declines a `contents: write` token for Buildkite's GitHub App, and CI keeps no personal access token |

@@ -21,11 +21,11 @@ Each zip includes `THIRD_PARTY_LICENSES.txt` (MIT license notices of the bundled
 
 ## Steps for each submission
 
-1. Release a version as in the README: push a `v<version>` tag and download `pwc-bridge-chrome-v<version>.zip` and `pwc-bridge-firefox-v<version>.zip` from the GitHub Release.
+1. Release a version as in the README: push a `v<version>` tag, download `pwc-bridge-chrome-v<version>.zip` and `pwc-bridge-firefox-v<version>.zip` from the artifact of the tag's Buildkite build, and create the GitHub Release with them.
 2. AMO also needs a source package. Run from the repository root (with the submodule checked out), replacing `V` with the version tag:
 
 ```bash
-V=v0.1.0 && rm -rf /tmp/pwc-bridge-source && mkdir -p /tmp/pwc-bridge-source/vendor/pwc-spec
+V=v0.1.1 && rm -rf /tmp/pwc-bridge-source && mkdir -p /tmp/pwc-bridge-source/vendor/pwc-spec
 ```
 
 ```bash

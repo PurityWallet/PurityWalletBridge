@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "PWC Bridge",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Lets web pages use the PWC wallets you paired, such as PurityWallet. Every request is approved in the wallet.",
   "minimum_chrome_version": "116",
   "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
