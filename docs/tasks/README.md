@@ -17,5 +17,6 @@
 | [TASK-011](TASK-011.md) | Safari packaging | 3 | In progress (wrapper project to be generated on a Mac) |
 | [TASK-012](TASK-012.md) | Edge | 4 | Passed |
 | [TASK-015](TASK-015.md) | List on the Chrome Web Store, Edge Add-ons, AMO | — | Materials ready, waiting for the user to register accounts and submit |
+| [TASK-016](TASK-016.md) | List Safari on the Mac App Store | — | Materials ready; the wrapper project, Safari acceptance (M-12) and submission need a Mac |
 
 Open items (needing pwc-spec or wallet cooperation) are in section 7 of `docs/requirements/product-spec.md`.

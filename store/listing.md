@@ -1,6 +1,6 @@
 # Store listing: PWC Bridge
 
-The same text serves the Chrome Web Store, Microsoft Edge Add-ons and addons.mozilla.org (AMO). Each section names the store field it fills.
+The same text serves the Chrome Web Store, Microsoft Edge Add-ons and addons.mozilla.org (AMO). Each section names the store field it fills. The Mac App Store (Safari) has its own section at the end.
 
 ## Name
 
@@ -58,6 +58,7 @@ Chrome "Summary" (132 characters at most), Edge "Short description", AMO "Summar
 | `promo-440x280.png` | Chrome "Small promo tile"; Edge "Small promotional tile" |
 | `logo-300x300.png` | Edge "Store logo" |
 | `platform/icons/128.png` | Chrome "Store icon" |
+| `app-icon-1024.png` | Safari app icon (Xcode `AppIcon`), rendered by `node scripts/icons.mjs` |
 
 The screenshots show the demo wallet of pwc-spec ("PWC Provider") and the test page of this repository.
 
@@ -94,3 +95,74 @@ Certify all three:
 
 - License: MIT.
 - Source code: upload the source archive built as in `docs/tasks/TASK-015.md`, and paste `store/review-notes.md` into "Notes to reviewer".
+
+## Mac App Store (App Store Connect)
+
+The Safari version. Steps are in `docs/tasks/TASK-016.md`.
+
+**App information**
+
+| Field | Value |
+|---|---|
+| Name (30 characters at most) | PWC Bridge |
+| Subtitle (30 characters at most) | Bridge websites to your wallet |
+| Bundle ID | `com.puritywallet.bridge` (the extension inside it: `com.puritywallet.bridge.Extension`) |
+| SKU | `pwc-bridge-safari` |
+| Primary category | Utilities |
+| Content rights | Does not contain, show or access third-party content |
+| Age rating | Answer "None" or "No" to every question (4+) |
+| Price | Free |
+| Copyright | `2026 Bitcoin Purity contributors` |
+
+**Version information**
+
+Promotional text (170 characters at most):
+
+> Lets websites use the PWC wallets you pair, such as PurityWallet. Every request is approved in your wallet.
+
+Description (plain text: App Store Connect shows no Markdown):
+
+> PWC Bridge is a Safari extension that connects websites to the Bitcoin wallets you pair with it, such as PurityWallet. It holds no keys and no coins: it passes each website's requests to your wallet, and your wallet shows them to you for approval.
+>
+> HOW IT WORKS
+>
+> 1. Open the PWC Bridge app, then turn on the extension in Safari Settings > Extensions and allow it on all websites.
+> 2. Click the toolbar icon and pair a wallet. A wallet on this Mac connects through its loopback relay. A wallet on another device, such as your phone, connects through a public relay. To pair, paste the link into the wallet or scan the QR code with it. Then check that the extension and the wallet show the same six digits.
+> 3. Websites that support PWC (Purity Wallet Connect) can now find your wallet. A website asks for permission first, for example to read balances or to sign a transaction, and every request appears in your wallet, which names the website that sent it.
+>
+> WHAT THE EXTENSION DOES NOT DO
+>
+> - It never sees your wallet's keys, and it approves nothing on its own.
+> - It does not store, send or receive coins, show balances or build transactions: that is the wallet's job and the website's.
+> - It collects no data and sends nothing to its developers. Messages between the extension and your wallet are encrypted end to end; relays only carry them.
+>
+> PRIVACY BY DESIGN
+>
+> - Each website is identified by the origin Safari reports, never by what the website claims.
+> - Only top-level pages on https (or http on this Mac) can use your wallet, not frames embedded in them.
+> - Each website gets a new identifier for your wallet on every page load, so websites cannot track you by it.
+> - In private windows, websites get separate permissions that end with the page.
+>
+> Open source: https://github.com/PurityWallet/PurityWalletBridge
+
+Keywords (100 characters at most, comma separated):
+
+> bitcoin,wallet,pwc,puritywallet,psbt,sign,extension,nostr,relay,connect
+
+| Field | Value |
+|---|---|
+| Support URL | https://github.com/PurityWallet/PurityWalletBridge/issues |
+| Marketing URL | https://github.com/PurityWallet/PurityWalletBridge |
+| Privacy Policy URL | https://downloads.bitcoinpurity.org/pwc-bridge/privacy-policy.html |
+| Screenshots (Mac, 16:10) | `screenshot-1-pairing-link.png` … `screenshot-4-website.png` (1280×800, no alpha channel) |
+
+**App Privacy:** "Data Not Collected". The extension sends the requests of websites only to the user's own wallet, end to end encrypted; neither the developer nor the relays can read them, and nothing is kept beyond delivering each message.
+
+**Export compliance** (encryption): the app uses encryption, with standard algorithms only (secp256k1 key agreement, ChaCha20, SHA-256 and HMAC, from the `@noble` packages), to encrypt its messages to the user's wallet. It is not proprietary encryption. App Store Connect then asks about distribution in France: see the open decisions in `docs/tasks/TASK-016.md`.
+
+**App Review information**
+
+- Sign-in required: No.
+- Notes:
+
+> PWC Bridge is a Safari web extension. It is not a wallet: it stores no keys and no virtual currency, and it cannot send or receive coins. It pairs with a PWC wallet the user already runs (on this Mac or another device) and forwards websites' requests to that wallet, where the user approves or rejects each one. To enable it: open the app, then Safari Settings > Extensions > PWC Bridge, and allow it on all websites. The attached video shows pairing with a wallet and a website using it. Source code and testing instructions with a demo wallet: https://github.com/PurityWallet/PurityWalletBridge/blob/main/store/review-notes.md

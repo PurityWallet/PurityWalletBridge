@@ -85,7 +85,7 @@ git push origin v0.1.0
 
 After the tests pass, `pwc-bridge-chrome-v0.1.0.zip` (Chrome, Edge) and `pwc-bridge-firefox-v0.1.0.zip` appear in the GitHub Release. This requires enabling Build tags and "Allow workflow-authorized GitHub access tokens" in the Buildkite pipeline settings (the tests themselves need no GitHub token); the release flow has not yet been verified in practice.
 
-To list on the Chrome Web Store, Edge Add-ons and Firefox Add-ons: upload the zips from the Release to each store by hand; materials are in `store/`, steps in [TASK-015](docs/tasks/TASK-015.md).
+To list on the Chrome Web Store, Edge Add-ons and Firefox Add-ons: upload the zips from the Release to each store by hand; materials are in `store/`, steps in [TASK-015](docs/tasks/TASK-015.md). Safari is listed on the Mac App Store from Xcode on a Mac, see [TASK-016](docs/tasks/TASK-016.md).
 
 ## Documentation
 
