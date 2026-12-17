@@ -51,7 +51,7 @@ npm run test-page
 
 Open `http://localhost:8080` (if the port is taken: `node examples/test-page/serve.mjs <port>`): find Providers, request permissions, list wallets and accounts, view balances and receive addresses, sign a message, view wallet events; with `psbt:create`, `psbt:sign` and `transactions:broadcast` checked, you can also build, sign and broadcast a transaction step by step, and the page asks for confirmation again before broadcasting.
 
-The test page does not restrict the network: transactions signed and broadcast on a mainnet account spend real bitcoin. Manual acceptance uses only testnet or regtest test wallets.
+The test page does not restrict the network: transactions signed and broadcast on a mainnet account spend real bitcoin.
 
 ## Tests
 

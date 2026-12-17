@@ -51,7 +51,7 @@ Every MUST in the spec is met. Key points:
 
 - Unit tests: origin decisions, document eligibility, JSON conversion, error shape, document-to-delegated-session mapping, storage location.
 - End-to-end tests: Playwright loads the unpacked extension (Chromium); the peer is pwc-spec's demo wallet (`--approve auto --delegation --loopback-relay-port <port>`); cover every automatable item of §10; items that cannot be automated are listed as manual tests with clear steps.
-- Manual test page `examples/test-page/`: discover Providers; request `wallets:read`, `balances:read`, `addresses:read`, `messages:sign`, and optionally `psbt:create`, `psbt:sign`, `transactions:broadcast`; list wallets and accounts, query balances and receive addresses, sign a message; build (`psbt.create`), sign (`psbt.sign`), finalize and broadcast (`psbt.finalize`, `transaction.broadcast`) a transaction step by step, with an extra confirmation on the page before broadcasting, the option to not broadcast after signing and release the reserved UTXOs, and the status and error shown in the transaction box whenever a step does not complete successfully; display `pwcevent`; run on `http://localhost`. The test page does not restrict the network, so it can verify real usability of the extension on mainnet; manual acceptance still uses only testnet or regtest wallets.
+- Manual test page `examples/test-page/`: discover Providers; request `wallets:read`, `balances:read`, `addresses:read`, `messages:sign`, and optionally `psbt:create`, `psbt:sign`, `transactions:broadcast`; list wallets and accounts, query balances and receive addresses, sign a message; build (`psbt.create`), sign (`psbt.sign`), finalize and broadcast (`psbt.finalize`, `transaction.broadcast`) a transaction step by step, with an extra confirmation on the page before broadcasting, the option to not broadcast after signing and release the reserved UTXOs, and the status and error shown in the transaction box whenever a step does not complete successfully; display `pwcevent`; run on `http://localhost`. The test page does not restrict the network, so it can verify real usability of the extension on mainnet.
 
 ## 6. CI/CD
 
@@ -61,7 +61,7 @@ Every MUST in the spec is met. Key points:
 
 ## 7. Integration with PurityWallet (manual acceptance)
 
-Steps are in `docs/manual-tests.md`. Use only testnet or regtest test wallets; do not sign or broadcast any real transaction.
+Steps are in `docs/manual-tests.md`.
 
 ## 8. Decisions made
 
@@ -88,3 +88,4 @@ Steps are in `docs/manual-tests.md`. Use only testnet or regtest test wallets; d
 | 2026-12-16 | Each extension package includes `THIRD_PARTY_LICENSES.txt`, listing the bundled third-party packages and their license texts |
 | 2026-12-17 | Store screenshots keep using the demo wallet and test page rather than real PurityWallet shots; the Firefox extension ID stays `pwc-bridge@puritywallet`; the LICENSE copyright holder stays "Bitcoin Purity contributors" |
 | 2026-12-17 | List Safari on the Mac App Store (macOS only) under the user's individual Apple Developer account, superseding 2026-12-16 "Safari not listed for now"; the user archives and uploads from Xcode on a Mac |
+| 2026-12-17 | Manual acceptance is no longer restricted to testnet or regtest wallets |

@@ -43,8 +43,6 @@ npm run test:e2e         # Build the extension and run end-to-end tests
 
 ## 3. Manual tests (integration with PurityWallet)
 
-Use only testnet or regtest test wallets; do not sign or broadcast any real transaction.
-
 Preparation:
 
 1. `npm ci && npm run build`; in `chrome://extensions`, turn on Developer mode, then "Load unpacked" and select `dist/chrome`.
