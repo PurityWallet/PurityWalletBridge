@@ -18,7 +18,6 @@
 ## 待用户决定或提供
 
 - 把 `store/privacy-policy.html` 上传到上面的网址（隐私政策的联系方式是仓库的 GitHub issues）。
-- 截图是否换成用 PurityWallet 实拍的（现在是 pwc-spec 演示钱包 “PWC Provider” 和本仓库的测试网页）。
 
 ## 每次提交的步骤
 
