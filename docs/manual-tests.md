@@ -1,142 +1,142 @@
-# 测试状态与手工测试
+# Test status and manual tests
 
-## 1. BROWSER §10 各项的状态
+## 1. Status of each BROWSER §10 item
 
-自动化测试在 `test/e2e/`，用 Playwright 在 Chromium 里加载 `dist/chrome`，对接 pwc-spec 的演示钱包 `pwc-provider`。下表是 Chromium 的结果。
+Automated tests are in `test/e2e/`; they use Playwright to load `dist/chrome` in Chromium against pwc-spec's demo wallet `pwc-provider`. The table below shows the Chromium results.
 
-`test/firefox/` 在 Firefox ESR 153 里安装 `dist/firefox`，覆盖与浏览器实现有关的部分：顶层页面得到冻结的公告、请求以浏览器报告的 origin 到达钱包（B-01、B-05、B-09 的一部分）；frame 无公告、强行发请求得 `UNAUTHENTICATED`（B-02）；后台空闲被挂起再启动后，文档继续使用原来的会话。Safari 没有自动化测试。
+`test/firefox/` installs `dist/firefox` in Firefox ESR 153 and covers the browser-implementation-dependent parts: top-level pages receive frozen announcements and requests reach the wallet with the browser-reported origin (part of B-01, B-05, B-09); frames get no announcements and forced requests get `UNAUTHENTICATED` (B-02); after the background is suspended when idle and started again, documents keep using their existing sessions. Safari has no automated tests.
 
-| 项 | 状态 | 测试 | 说明 |
+| Item | Status | Test | Notes |
 |---|---|---|---|
-| B-01 | 自动化通过 | `documents.spec.ts` | 另测了 `http://localhost`、`127.0.0.1`、`127.9.9.9`、`[::1]` |
-| B-02 | 自动化通过 | `documents.spec.ts` | frame 无公告；frame 强行发请求得 `UNAUTHENTICATED`；frame 冒充顶层文档发消息无效 |
-| B-03 | 自动化通过 | `documents.spec.ts` | `file:` 页面与沙箱（不透明 origin）文档 |
-| B-04 | 自动化通过 | `documents.spec.ts` | |
-| B-05 | 自动化通过 | `documents.spec.ts` | |
-| B-06 | 自动化通过 | `documents.spec.ts` | 请求里自称的 origin 被忽略 |
-| B-07 | 自动化通过；一部分手工 | `private.spec.ts` | 自动化：私密窗口的授权与普通窗口分开，私密文档结束后授权消失。“重启浏览器后私密授权不存在”见 M-3 |
-| B-08 | 自动化通过 | `requests.spec.ts` | |
-| B-09 | 自动化通过 | `requests.spec.ts` | |
-| B-10 | 自动化通过；一部分手工 | `requests.spec.ts` | 自动化：提示出自钱包，写明 origin 与“未验证”的扩展名，页面里没有任何提示。真实钱包界面的观感见 M-2 |
-| B-11 | 自动化通过 | `requests.spec.ts` | |
-| B-12 | 自动化通过 | `requests.spec.ts` | |
-| B-13 | 自动化通过 | `requests.spec.ts` | |
-| B-14 | 自动化通过 | `bridge.spec.ts` | 停掉钱包（连同它的本机中继）。“中继可达而钱包不应答”走的是库里同一条 30 秒超时路径，见 M-6 |
-| B-15 | 自动化通过 | `bridge.spec.ts` | |
-| B-16 | 不适用 | — | 规范已废弃此项（§5.3 不再用嵌入的 frame） |
-| B-17 | 自动化通过 | `requests.spec.ts` | 用户激活检查已启用 |
-| B-18 | 自动化通过 | `requests.spec.ts` | |
-| B-19 | 自动化通过；一部分手工 | `pairing.spec.ts` | 自动化：只能从扩展界面发起，链接带 `delegator=1`，确认 SAS 前不公告。二维码能否被真机扫描见 M-7 |
-| B-20 | 自动化通过 | `bridge.spec.ts`、`test/unit/store.test.ts` | |
-| B-21 | 自动化通过 | `bridge.spec.ts` | |
+| B-01 | Automated, passing | `documents.spec.ts` | Also tests `http://localhost`, `127.0.0.1`, `127.9.9.9`, `[::1]` |
+| B-02 | Automated, passing | `documents.spec.ts` | Frames get no announcements; forced requests from frames get `UNAUTHENTICATED`; frames posing as the top-level document have no effect |
+| B-03 | Automated, passing | `documents.spec.ts` | `file:` pages and sandboxed (opaque origin) documents |
+| B-04 | Automated, passing | `documents.spec.ts` | |
+| B-05 | Automated, passing | `documents.spec.ts` | |
+| B-06 | Automated, passing | `documents.spec.ts` | An origin claimed in the request is ignored |
+| B-07 | Automated, passing; partly manual | `private.spec.ts` | Automated: private-window permissions are separate from normal windows and vanish when the private document ends. "No private permissions after a browser restart" is in M-3 |
+| B-08 | Automated, passing | `requests.spec.ts` | |
+| B-09 | Automated, passing | `requests.spec.ts` | |
+| B-10 | Automated, passing; partly manual | `requests.spec.ts` | Automated: the prompt comes from the wallet, names the origin and the "unverified" extension name, and nothing appears in the page. The look of the real wallet UI is in M-2 |
+| B-11 | Automated, passing | `requests.spec.ts` | |
+| B-12 | Automated, passing | `requests.spec.ts` | |
+| B-13 | Automated, passing | `requests.spec.ts` | |
+| B-14 | Automated, passing | `bridge.spec.ts` | Stops the wallet (together with its loopback relay). "Relay reachable but wallet not answering" takes the same 30-second timeout path in the library, see M-6 |
+| B-15 | Automated, passing | `bridge.spec.ts` | |
+| B-16 | Not applicable | — | Deprecated by the spec (§5.3 no longer uses an embedded frame) |
+| B-17 | Automated, passing | `requests.spec.ts` | User activation check enabled |
+| B-18 | Automated, passing | `requests.spec.ts` | |
+| B-19 | Automated, passing; partly manual | `pairing.spec.ts` | Automated: can only be started from the extension UI, the link carries `delegator=1`, nothing is announced before the SAS is confirmed. Whether a real device can scan the QR code is in M-7 |
+| B-20 | Automated, passing | `bridge.spec.ts`, `test/unit/store.test.ts` | |
+| B-21 | Automated, passing | `bridge.spec.ts` | |
 
-另有不对应 §10 编号的自动化测试：处理完钱包弹窗后发起请求的标签页回到前台（`requests.spec.ts`）；SAS 不一致时丢弃配对；取消的邀请不再显示、端口不通时报告；网页不能发起配对；service worker 被停止后文档继续使用原会话并收到事件；手工测试网页的完整流程（`test-page.spec.ts`）。
+Additional automated tests not tied to a §10 number: after a wallet prompt is handled, the requesting tab comes back to the front (`requests.spec.ts`); a pairing is discarded on SAS mismatch; cancelled invitations are no longer shown and an unreachable port is reported; web pages cannot start pairing; after the service worker is stopped, documents keep using their sessions and receive events; the full flow of the manual test page (`test-page.spec.ts`).
 
-## 2. 运行自动化测试
+## 2. Running the automated tests
 
 ```bash
 npm ci
-npm test                 # 单元测试
-npm run build:wallet     # 构建演示钱包（需要 cargo）
-npm run test:e2e         # 构建扩展并运行端到端测试
+npm test                 # Unit tests
+npm run build:wallet     # Build the demo wallet (requires cargo)
+npm run test:e2e         # Build the extension and run end-to-end tests
 ```
 
-## 3. 手工测试（与 PurityWallet 联调）
+## 3. Manual tests (integration with PurityWallet)
 
-只用测试网或 regtest 的测试钱包，不签名、不广播任何真实交易。
+Use only testnet or regtest test wallets; do not sign or broadcast any real transaction.
 
-准备：
+Preparation:
 
-1. `npm ci && npm run build`，在 `chrome://extensions` 打开开发者模式，“加载已解压的扩展程序”选 `dist/chrome`。
-2. PurityWallet：Settings → PWC，打开 Enable PWC 和 Allow browser extensions。
-3. `npm run test-page`，浏览器打开 `http://localhost:8080`。
+1. `npm ci && npm run build`; in `chrome://extensions`, turn on Developer mode, then "Load unpacked" and select `dist/chrome`.
+2. PurityWallet: Settings → PWC, turn on Enable PWC and Allow browser extensions.
+3. `npm run test-page`, and open `http://localhost:8080` in the browser.
 
-### M-1 配对
+### M-1 Pairing
 
-1. 点扩展图标，打开扩展页面。保持 “A wallet on this computer” 一项勾选、端口 27180，点 Start pairing。
-2. 钱包：Pair Remote App，粘贴链接（或扫码）。
-3. 两边出现同样的六位数字后，钱包上确认，扩展上点 “Yes, the same code”。
+1. Click the extension icon to open the extension page. Keep "A wallet on this computer" checked with port 27180, and click Start pairing.
+2. Wallet: Pair Remote App, paste the link (or scan the code).
+3. When both sides show the same six digits, confirm in the wallet and click "Yes, the same code" in the extension.
 
-预期：钱包的配对提示里写明该应用将代表网站行事；确认前测试网页点 Find Providers 没有 Provider；确认后钱包出现在扩展的列表里，测试网页点 Find Providers 出现一个 Provider。
+Expected: the wallet's pairing prompt states that the app will act on behalf of websites; before confirmation, Find Providers on the test page finds no Provider; after confirmation, the wallet appears in the extension's list and Find Providers on the test page finds one Provider.
 
-### M-2 测试网页的流程（B-10 的界面部分）
+### M-2 Test page flow (UI part of B-10)
 
-1. 测试网页：勾选 `wallets:read`、`balances:read`、`addresses:read`、`messages:sign`、`events:read`，点 Request permissions，在钱包里批准。
-2. 依次点 List wallets and accounts、Balance、Receive address、Sign message（消息用任意测试文本）。
+1. Test page: check `wallets:read`, `balances:read`, `addresses:read`, `messages:sign`, `events:read`, click Request permissions, and approve in the wallet.
+2. Click List wallets and accounts, Balance, Receive address, Sign message in turn (any test text as the message).
 
-预期：钱包的每个提示都把 `http://localhost:8080` 显示为请求方，把 “PWC Bridge” 显示为未经验证的转发应用；网页里不出现扩展画的任何批准界面；各步显示钱包、账户、余额、收款地址、签名；Events 一栏出现钱包发来的事件。
+Expected: every wallet prompt shows `http://localhost:8080` as the requester and "PWC Bridge" as an unverified forwarding app; no approval UI drawn by the extension appears in the page; each step shows the wallet, accounts, balance, receive address and signature; the Events panel shows events sent by the wallet.
 
-### M-3 重启（B-07 的重启部分）
+### M-3 Restart (restart part of B-07)
 
-1. 重启钱包，回到测试网页点 List wallets and accounts。
-2. 退出并重开浏览器，打开测试网页，点 Find Providers，再点 List wallets and accounts。
-3. 在扩展详情里允许“在无痕模式下启用”，在无痕窗口打开测试网页，申请 `wallets:read` 并批准；关闭所有无痕窗口，再开一个无痕窗口重复读取。
+1. Restart the wallet, go back to the test page and click List wallets and accounts.
+2. Quit and reopen the browser, open the test page, click Find Providers, then List wallets and accounts.
+3. In the extension details, allow "Allow in Incognito", open the test page in an incognito window, request `wallets:read` and approve; close all incognito windows, open a new one and repeat the read.
 
-预期：1、2 不需要重新配对，也不需要重新授权；3 里无痕窗口的授权与普通窗口无关，重开无痕窗口后读取得到 `PERMISSION_REQUIRED`。
+Expected: 1 and 2 need neither re-pairing nor re-authorization; in 3, incognito permissions are independent of normal windows, and after reopening the incognito window the read gets `PERMISSION_REQUIRED`.
 
-### M-4 在钱包里撤销网站的授权
+### M-4 Revoking the site's permissions in the wallet
 
-1. 钱包里撤销 `http://localhost:8080` 的授权。
-2. 测试网页点 List wallets and accounts。
+1. Revoke the permissions of `http://localhost:8080` in the wallet.
+2. Click List wallets and accounts on the test page.
 
-预期：`PERMISSION_REQUIRED`。
+Expected: `PERMISSION_REQUIRED`.
 
-### M-5 在钱包里解除扩展的配对（受 O-1、O-2 阻塞）
+### M-5 Unpairing the extension in the wallet (blocked by O-1, O-2)
 
-1. 钱包里解除 “PWC Bridge” 的配对。
-2. 查看扩展页面的钱包列表；测试网页点 List wallets and accounts。
+1. Unpair "PWC Bridge" in the wallet.
+2. Check the wallet list on the extension page; click List wallets and accounts on the test page.
 
-需求的预期：扩展的列表里该钱包消失。
-**当前的实际行为**：钱包不通知扩展，扩展无从得知；该钱包仍在列表里，请求在 30 秒后以 `PROVIDER_UNAVAILABLE` 失败，列表里提示钱包没有应答。此时在扩展里点 Unpair 也不会成功（钱包不再应答）。需要 pwc-spec 和 `pwc-client-js` 配合，见 `docs/requirements/product-spec.md` 第 7 节 O-1、O-2。
+Expected by the requirements: the wallet disappears from the extension's list.
+**Current actual behavior**: the wallet does not notify the extension, so the extension cannot know; the wallet stays in the list, requests fail with `PROVIDER_UNAVAILABLE` after 30 seconds, and the list shows that the wallet is not answering. Clicking Unpair in the extension does not succeed either (the wallet no longer answers). This needs pwc-spec and `pwc-client-js` to cooperate; see O-1, O-2 in section 7 of `docs/requirements/product-spec.md`.
 
-### M-6 钱包关闭（B-14）
+### M-6 Wallet closed (B-14)
 
-1. 退出钱包。测试网页点 List wallets and accounts，等 30 秒。
-2. 重新打开钱包，再点一次。
+1. Quit the wallet. Click List wallets and accounts on the test page and wait 30 seconds.
+2. Reopen the wallet and click again.
 
-预期：1 得到 `PROVIDER_UNAVAILABLE`，扩展图标出现 “!” 角标，扩展页面提示打开钱包；2 恢复正常，角标消失。
+Expected: 1 gets `PROVIDER_UNAVAILABLE`, the extension icon shows a "!" badge, and the extension page prompts to open the wallet; in 2 everything works again and the badge disappears.
 
-### M-7 另一台设备上的钱包（B-19 的二维码部分）
+### M-7 Wallet on another device (QR code part of B-19)
 
-1. 扩展页面里取消本机一项，Public relays 保留默认的 `wss://relay.bitcoinpurity.org`（或换成另一个 `wss://` 中继），点 Start pairing。
-2. 用手机上的钱包扫描二维码，按 M-1 核对数字。
-3. 测试网页重复 M-2 的读取。
+1. On the extension page, uncheck the local option, keep the default `wss://relay.bitcoinpurity.org` under Public relays (or replace it with another `wss://` relay), and click Start pairing.
+2. Scan the QR code with the wallet on a phone, and compare digits as in M-1.
+3. Repeat the reads of M-2 on the test page.
 
-预期：二维码可扫；配对与请求经公共中继完成。
+Expected: the QR code scans; pairing and requests complete through the public relay.
 
 ### M-8 Edge
 
-在 `edge://extensions` 加载 `dist/chrome`，重复 M-1、M-2、M-10。（2026-12-11 已在 Windows 上通过，钱包在另一台 Mac 上，经公共中继连接，即同时完成了 M-7 的公共中继部分。钱包须在它监听的中继里包含公共中继：只声明本机中继 `ws://127.0.0.1:27180` 时，另一台设备上的扩展发出的请求到不了钱包，请求以 `PROVIDER_UNAVAILABLE` 失败。）
+Load `dist/chrome` in `edge://extensions` and repeat M-1, M-2, M-10. (Passed on Windows on 2026-12-11 with the wallet on another Mac connected through a public relay, which also covered the public relay part of M-7. The wallet must include the public relay among the relays it listens on: if it declares only the loopback relay `ws://127.0.0.1:27180`, requests from an extension on another device never reach the wallet and fail with `PROVIDER_UNAVAILABLE`.)
 
-### M-9 service worker 自然停止
+### M-9 Service worker stops on its own
 
-1. 配对后关闭扩展页面和所有用过钱包的网页，等一分钟以上（`chrome://serviceworker-internals` 可见 service worker 已停止）。
-2. 打开测试网页，点 Find Providers、List wallets and accounts。
+1. After pairing, close the extension page and every web page that used the wallet, and wait more than a minute (`chrome://serviceworker-internals` shows the service worker has stopped).
+2. Open the test page, click Find Providers, then List wallets and accounts.
 
-预期：不需要重新配对，请求正常。
+Expected: no re-pairing needed; requests work.
 
-### M-10 处理完钱包弹窗后回到浏览器
+### M-10 Returning to the browser after handling a wallet prompt
 
-1. 测试网页点 Request permissions；钱包弹窗出现后，先在浏览器里切到另一个标签页，再到钱包里批准。
-2. 重复一次，这次在钱包里拒绝。
-3. 在测试网页上签一笔交易（2. Sign），在钱包里批准。
+1. Click Request permissions on the test page; once the wallet prompt appears, first switch to another tab in the browser, then approve in the wallet.
+2. Repeat, this time rejecting in the wallet.
+3. Sign a transaction on the test page (2. Sign) and approve in the wallet.
 
-预期：每次处理完后约 1 秒内，浏览器回到前台，测试网页的标签页成为当前标签页。（2026-12-11 已在 macOS 上用 PurityWallet 验证。）Windows 上可能只是任务栏图标闪烁。
+Expected: within about 1 second after each is handled, the browser comes back to the front and the test page's tab becomes the active tab. (Verified on macOS with PurityWallet on 2026-12-11.) On Windows the taskbar icon may only flash.
 
 ### M-11 Firefox
 
-1. `npm run build`。Firefox 153 以上打开 `about:debugging#/runtime/this-firefox`，点“临时载入附加组件”，选 `dist/firefox/manifest.json`。临时附加组件在 Firefox 重启后被移除，须重新载入。
-2. 在 `about:addons` 里打开 PWC Bridge 的“权限”，确认允许访问所有网站。
-3. 点工具栏的 PWC Bridge 图标打开扩展页面，重复 M-1、M-2、M-10。
-4. 在 `about:addons` 允许它在隐私窗口中运行，重复 M-3。
-5. 配对后关闭扩展页面和网页，等一分钟以上，再重复 M-2 的读取（同 M-9）。
+1. `npm run build`. In Firefox 153 or later, open `about:debugging#/runtime/this-firefox`, click "Load Temporary Add-on…", and select `dist/firefox/manifest.json`. Temporary add-ons are removed when Firefox restarts and must be loaded again.
+2. In `about:addons`, open PWC Bridge's "Permissions" and confirm access to all websites is allowed.
+3. Click the PWC Bridge toolbar icon to open the extension page, and repeat M-1, M-2, M-10.
+4. In `about:addons`, allow it to run in private windows, and repeat M-3.
+5. After pairing, close the extension page and web pages, wait more than a minute, then repeat the reads of M-2 (same as M-9).
 
-预期：与 Chrome 相同。
+Expected: same as Chrome.
 
-### M-12 Safari（macOS）
+### M-12 Safari (macOS)
 
-1. 按 `docs/tasks/TASK-011.md` 生成并在 Xcode 里运行外壳工程（本地构建可不签名：Safari 设置 → 开发者 → 允许未签名的扩展）。
-2. Safari 设置 → 扩展里启用 PWC Bridge，允许它访问所有网站。
-3. 重复 M-1、M-2、M-10。
+1. Generate and run the wrapper project in Xcode as in `docs/tasks/TASK-011.md` (local builds can be unsigned: Safari Settings → Developer → Allow unsigned extensions).
+2. Safari Settings → Extensions: enable PWC Bridge and allow it to access all websites.
+3. Repeat M-1, M-2, M-10.
 
-预期：与 Chrome 相同。尤其确认扩展能连上 `ws://127.0.0.1` 的本机中继（M-1），以及处理完钱包弹窗后 Safari 回到前台（M-10）。
+Expected: same as Chrome. In particular, confirm that the extension can reach the loopback relay at `ws://127.0.0.1` (M-1), and that Safari comes back to the front after a wallet prompt is handled (M-10).

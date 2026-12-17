@@ -1,8 +1,8 @@
-# TASK-003 页面接口与内容脚本
+# TASK-003 Page interface and content script
 
-状态：完成
+Status: done
 
-- `src/inpage/index.ts`：`pwc:requestProvider` / `pwc:announceProvider`、冻结的 `detail`、`request()`、`pwcevent`；不定义全局变量。
-- `src/content/index.ts`：只接受本文档的消息，每个文档每个钱包一个 `uuid`，读取用户激活，持有本文档的 Port，断开后重连。
+- `src/inpage/index.ts`: `pwc:requestProvider` / `pwc:announceProvider`, frozen `detail`, `request()`, `pwcevent`; defines no global variables.
+- `src/content/index.ts`: accepts only messages from its own document, one `uuid` per document per wallet, reads user activation, holds this document's Port, reconnects after disconnection.
 
-验收：端到端 B-01 – B-04、B-08、B-09、B-13、B-17、B-18。
+Acceptance: end-to-end B-01 – B-04, B-08, B-09, B-13, B-17, B-18.

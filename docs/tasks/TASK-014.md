@@ -1,7 +1,7 @@
-# TASK-014 处理完钱包弹窗后回到浏览器
+# TASK-014 Return to the browser after handling a wallet prompt
 
-状态：完成
+Status: done
 
-- `src/background/index.ts`：文档的请求在钱包里等待用户（`awaiting_*`）之后，该文档得知 Operation 到了终态时，把它的标签页和窗口切到前台（`chrome.tabs.update`、`chrome.windows.update`）。
+- `src/background/index.ts`: after a document's request has waited for the user in the wallet (`awaiting_*`), when that document learns the Operation has reached a terminal state, bring its tab and window to the front (`chrome.tabs.update`, `chrome.windows.update`).
 
-验收：`test/e2e/requests.spec.ts` 中 “the tab that asked comes back to the front” 通过；手工测试 M-10（2026-12-11 在 macOS 上用 PurityWallet 验证）。
+Acceptance: "the tab that asked comes back to the front" in `test/e2e/requests.spec.ts` passes; manual test M-10 (verified on macOS with PurityWallet on 2026-12-11).

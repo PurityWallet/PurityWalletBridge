@@ -1,8 +1,8 @@
-# TASK-006 端到端测试
+# TASK-006 End-to-end tests
 
-状态：完成
+Status: done
 
-- `test/e2e/`：Playwright 在 Chromium 里加载 `dist/chrome`，对接演示钱包 `pwc-provider --approve auto --delegation --loopback-relay-port <端口>`。
-- 覆盖 BROWSER §10 中能自动化的各项，状态见 `docs/manual-tests.md` 第 1 节。
+- `test/e2e/`: Playwright loads `dist/chrome` in Chromium against the demo wallet `pwc-provider --approve auto --delegation --loopback-relay-port <port>`.
+- Covers every automatable item of BROWSER §10; status in section 1 of `docs/manual-tests.md`.
 
-验收：`npm run build:wallet && npm run test:e2e` 通过。
+Acceptance: `npm run build:wallet && npm run test:e2e` pass.

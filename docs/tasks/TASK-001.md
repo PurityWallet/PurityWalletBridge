@@ -1,8 +1,8 @@
-# TASK-001 工程骨架与协议库的锁定
+# TASK-001 Project skeleton and pinning the protocol library
 
-状态：完成
+Status: done
 
-- `vendor/pwc-spec` 子模块，锁定在 `015a81eae7f5eceaa33ff14b133d5ce16f65d5b2`；`pwc-client-js` 以 `file:` 依赖引用，不改动。
-- `package.json`、`tsconfig.json`、`scripts/build.mjs`（esbuild，输出 `dist/chrome`）、`platform/chrome/manifest.json`（MV3，不申请任何权限）。
+- `vendor/pwc-spec` submodule, pinned at `015a81eae7f5eceaa33ff14b133d5ce16f65d5b2`; `pwc-client-js` is referenced as a `file:` dependency, unmodified.
+- `package.json`, `tsconfig.json`, `scripts/build.mjs` (esbuild, output `dist/chrome`), `platform/chrome/manifest.json` (MV3, requests no permissions).
 
-验收：`npm ci && npm run build && npm run typecheck` 通过。
+Acceptance: `npm ci && npm run build && npm run typecheck` pass.
