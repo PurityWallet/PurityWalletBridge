@@ -9,7 +9,7 @@ import Cocoa
 import SafariServices
 import WebKit
 
-let extensionBundleIdentifier = "com.puritywallet.bridge.Extension"
+let extensionBundleIdentifier = "au.com.bitcoininstitute.pwcbridge.Extension"
 
 class ViewController: NSViewController, WKNavigationDelegate, WKScriptMessageHandler {
 

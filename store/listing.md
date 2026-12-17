@@ -106,7 +106,7 @@ The Safari version. Steps are in `docs/tasks/TASK-016.md`.
 |---|---|
 | Name (30 characters at most) | PWC Bridge |
 | Subtitle (30 characters at most) | Bridge websites to your wallet |
-| Bundle ID | `com.puritywallet.bridge` (the extension inside it: `com.puritywallet.bridge.Extension`) |
+| Bundle ID | `au.com.bitcoininstitute.pwcbridge` (the extension inside it: `au.com.bitcoininstitute.pwcbridge.Extension`) |
 | SKU | `pwc-bridge-safari` |
 | Primary category | Utilities |
 | Content rights | Does not contain, show or access third-party content |

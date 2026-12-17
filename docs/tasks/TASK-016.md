@@ -19,7 +19,7 @@ The Safari version is the wrapper app of TASK-011, distributed through the Mac A
 2. In Xcode, put `store/images/app-icon-1024.png` into the app target's `AppIcon`. (Done: `AppIcon` holds all ten macOS sizes rendered from it.)
 3. Set the version: the app's and the extension's `MARKETING_VERSION` equal the manifest's `version`; `CURRENT_PROJECT_VERSION` (build number) grows with every upload. (Done for the first upload: `0.1.0`, build 1.)
 4. Commit `safari/` without the signing team: select the team in Xcode for archiving, but do not commit the `DEVELOPMENT_TEAM` lines it writes into `PWC Bridge.xcodeproj/project.xcproj`. (Done.)
-5. In App Store Connect: Apps → "+" → New App, platform macOS, name `PWC Bridge`, bundle ID `com.puritywallet.bridge` (register it under Certificates, Identifiers & Profiles if it is not listed), SKU `pwc-bridge-safari`.
+5. In App Store Connect: Apps → "+" → New App, platform macOS, name `PWC Bridge`, bundle ID `au.com.bitcoininstitute.pwcbridge` (register it under Certificates, Identifiers & Profiles if it is not listed), SKU `pwc-bridge-safari`.
 6. Fill in the fields from `store/listing.md`, upload the screenshots, and attach a screen recording that shows pairing with a wallet and a website using it (App Review information → Attachment).
 7. `npm run build`, then in Xcode: Product → Archive → Distribute App → App Store Connect → Upload.
 8. Select the uploaded build in the version, answer export compliance as in `store/listing.md`, and Submit for Review.

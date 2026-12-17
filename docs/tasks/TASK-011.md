@@ -10,11 +10,11 @@ npm run build
 ```
 
 ```bash
-xcrun safari-web-extension-converter dist/safari --project-location safari --app-name "PWC Bridge" --bundle-identifier com.puritywallet.bridge --macos-only --no-open
+xcrun safari-web-extension-converter dist/safari --project-location safari --app-name "PWC Bridge" --bundle-identifier au.com.bitcoininstitute.pwcbridge --macos-only --no-open
 ```
 
 - Xcode 27 writes the project as `PWC Bridge.xcodeproj/project.xcproj` (not `project.pbxproj`). Changed after conversion:
-  - the app's bundle identifier: the converter wrote `com.puritywallet.PWC-Bridge`, set to `com.puritywallet.bridge` (the extension stays `com.puritywallet.bridge.Extension`, which must start with the app's identifier);
+  - the app's bundle identifier: the converter replaces the last component of `--bundle-identifier` with the app name (`…PWC-Bridge`) for the app but not for the extension; set to `au.com.bitcoininstitute.pwcbridge`, with the extension `au.com.bitcoininstitute.pwcbridge.Extension`, which must start with the app's identifier (the project was first generated with `com.puritywallet.bridge`, replaced on 2026-12-17 before the app was created in App Store Connect);
   - `MACOSX_DEPLOYMENT_TARGET`: the converter wrote 27.2 for the project and 12.0 for the extension; both are now 13.0 from the project, the oldest macOS that runs Safari 18.4;
   - `MARKETING_VERSION` of both targets equals the manifest's `version`; `CURRENT_PROJECT_VERSION` starts at 1;
   - `AppIcon` is rendered from `store/images/app-icon-1024.png` (all ten macOS sizes).
