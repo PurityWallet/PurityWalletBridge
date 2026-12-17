@@ -18,6 +18,7 @@ xcrun safari-web-extension-converter dist/safari --project-location safari --app
   - `MACOSX_DEPLOYMENT_TARGET`: the converter wrote 27.2 for the project and 12.0 for the extension; both are now 13.0 from the project, the oldest macOS that runs Safari 18.4;
   - `MARKETING_VERSION` of both targets equals the manifest's `version`; `CURRENT_PROJECT_VERSION` starts at 1;
   - `AppIcon` is rendered from `store/images/app-icon-1024.png` (all ten macOS sizes).
+  - the app's `LSApplicationCategoryType` is `public.app-category.utilities` (`INFOPLIST_KEY_LSApplicationCategoryType`), the category in App Store Connect; without it the upload is refused.
 - The converter warns that Safari does not support `world`, `type` and `incognito`; in practice the `MAIN` world page script and the module background work (M-12).
 - The background is a non-persistent `scripts` page, not a `service_worker`: in Safari 27.2, `new WebSocket()` in an extension service worker deadlocks its WebContent process.
 - Verified in M-12: the background reaches the loopback relay at `ws://127.0.0.1`; the Promise form of the `chrome.*` APIs works; Safari comes back to the front after a wallet prompt is handled.
