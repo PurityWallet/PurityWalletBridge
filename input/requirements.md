@@ -86,3 +86,4 @@ REMOTE 协议用 pwc-spec 的 `pwc-client-js` 实现，不自己重写。
 | 2026-12-16 | 上架 Chrome 应用商店、Edge 加载项商店和 AMO（公开列出），取代 2026-12-10 “不上架商店”；先手动上传，不做 CI 自动提交；Safari 暂不上架 |
 | 2026-12-16 | 许可证用 MIT；隐私政策发布在 `https://downloads.bitcoinpurity.org/pwc-bridge/privacy-policy.html` |
 | 2026-12-16 | 每个扩展包附带 `THIRD_PARTY_LICENSES.txt`，列出打包进去的第三方包及其许可文本 |
+| 2026-12-17 | 商店截图沿用演示钱包和测试网页的，不换成 PurityWallet 实拍；Firefox 扩展 ID 保持 `pwc-bridge@puritywallet`；LICENSE 版权人保持 “Bitcoin Purity contributors” |
