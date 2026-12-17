@@ -5,9 +5,10 @@ on:
     branches: ["**"]
     tags: ["v*"]
 
-# The test job uses no action that reads github.token, so the Buildkite
-# runtime has no GitHub token to issue for it: the repository is public.
-permissions: {}
+# Buildkite issues github.token only under the top-level permissions; a job's own
+# permissions cannot widen them. Only the release job reads the token.
+permissions:
+  contents: write
 
 jobs:
   test:
@@ -59,8 +60,6 @@ jobs:
     if: github.ref_type == 'tag'
     needs: test
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/download-artifact@v8
         with:
