@@ -1,7 +1,7 @@
-# TASK-005 扩展页面：配对与钱包列表
+# TASK-005 Extension page: pairing and wallet list
 
-状态：完成
+Status: done
 
-- `src/ui/`：本机中继端口（默认 27180）与公共中继的填写，配对链接（可复制）与二维码，六位 SAS 的确认，已配对钱包的列表与逐个解除配对，钱包不应答时的提示。
+- `src/ui/`: entry of the loopback relay port (default 27180) and public relays, the pairing link (copyable) and QR code, confirmation of the six-digit SAS, the list of paired wallets with per-wallet unpairing, and a hint when the wallet does not answer.
 
-验收：端到端 B-19、SAS 不一致、取消邀请、端口不通。
+Acceptance: end-to-end B-19, SAS mismatch, cancelled invitation, unreachable port.

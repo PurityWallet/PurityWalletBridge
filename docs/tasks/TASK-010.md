@@ -1,9 +1,9 @@
-# TASK-010 Firefox 打包
+# TASK-010 Firefox packaging
 
-状态：已实现，自动化测试通过，待手工验收（M-11）
+Status: implemented, automated tests pass, awaiting manual acceptance (M-11)
 
-- `platform/firefox/manifest.json`，输出 `dist/firefox`；`src/` 共用。
-- 后台用 `background.scripts`（模块）作为 event page；最低版本 153（`MessageSender.documentId`）；固定扩展 ID `pwc-bridge@puritywallet`。
-- 扩展页面 CSP 显式为 `script-src 'self'`：Firefox MV3 默认带 `upgrade-insecure-requests`，会把本机中继的 `ws://127.0.0.1` 升级为 `wss://`，配对停在 “Connecting”。
-- 测试：`test/firefox/firefox.spec.ts`，Puppeteer 经 WebDriver BiDi 驱动 Firefox ESR 153（`npm run install:firefox` 下载到 `.cache/browsers`）。
-- 未做：Mozilla 签名（正式版 Firefox 只能临时载入未签名的扩展）。是否通过 AMO 做“非公开”签名待定。
+- `platform/firefox/manifest.json`, output `dist/firefox`; `src/` is shared.
+- The background uses `background.scripts` (module) as an event page; minimum version 153 (`MessageSender.documentId`); fixed extension ID `pwc-bridge@puritywallet`.
+- The extension page CSP is explicitly `script-src 'self'`: Firefox MV3 adds `upgrade-insecure-requests` by default, which upgrades the loopback relay's `ws://127.0.0.1` to `wss://`, and pairing stalls at "Connecting".
+- Tests: `test/firefox/firefox.spec.ts`, Puppeteer drives Firefox ESR 153 over WebDriver BiDi (`npm run install:firefox` downloads it to `.cache/browsers`).
+- Not done: Mozilla signing (release Firefox can load unsigned extensions only temporarily). Whether to get "unlisted" signing through AMO is undecided.

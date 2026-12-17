@@ -1,7 +1,7 @@
-# TASK-009 与 PurityWallet 的手工验收
+# TASK-009 Manual acceptance with PurityWallet
 
-状态：通过（2026-12-11；M-5 受 O-1、O-2 限制）
+Status: passed (2026-12-11; M-5 limited by O-1, O-2)
 
-按 `docs/manual-tests.md` 第 3 节 M-1 – M-9 执行。M-5（钱包里解除扩展的配对后，扩展列表里该钱包消失）受 O-1、O-2 阻塞，当前做不到。
+Carry out M-1 – M-9 in section 3 of `docs/manual-tests.md`. M-5 (after unpairing the extension in the wallet, the wallet disappears from the extension's list) is blocked by O-1, O-2 and cannot be met for now.
 
-第一阶段在此项通过后才算完成。
+Phase 1 counts as complete only after this item passes.

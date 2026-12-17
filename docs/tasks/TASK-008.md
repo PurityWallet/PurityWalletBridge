@@ -1,5 +1,5 @@
-# TASK-008 文档
+# TASK-008 Documentation
 
-状态：完成
+Status: done
 
-- `input/requirements.md`、`docs/requirements/product-spec.md`、`docs/architecture.md`、`docs/api-contract.md`、`docs/manual-tests.md`、`docs/tasks/`、`README.md`。
+- `input/requirements.md`, `docs/requirements/product-spec.md`, `docs/architecture.md`, `docs/api-contract.md`, `docs/manual-tests.md`, `docs/tasks/`, `README.md`.

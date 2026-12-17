@@ -1,13 +1,13 @@
 # PWC Bridge
 
-PWC 浏览器扩展，工作在 PWC-TRANSPORT-BROWSER v0.2.0 的 **bridge 模式**：扩展自己不持有钱包，而是作为 REMOTE Client 以委托方身份与钱包配对，把每个网站的请求作为委托请求转发给钱包。所有批准都在钱包里进行。
+A PWC browser extension working in the **bridge mode** of PWC-TRANSPORT-BROWSER v0.2.0: the extension holds no wallet itself; instead it pairs with the wallet as a REMOTE Client acting as a delegator, and forwards each website's requests to the wallet as delegated requests. All approvals happen in the wallet.
 
-- 浏览器：Chrome / Edge 116 以上（已验收），Firefox 153 以上（待手工验收），Safari 18.4 以上，macOS（外壳工程待生成，见 [TASK-011](docs/tasks/TASK-011.md)）。
-- 协议库：[pwc-spec](https://github.com/BitcoinPurity/pwc-spec) 的 `pwc-client-js`，以子模块 `vendor/pwc-spec` 引入，锁定在提交 `015a81eae7f5eceaa33ff14b133d5ce16f65d5b2`，不作改动。
+- Browsers: Chrome / Edge 116 and later (accepted), Firefox 153 and later (awaiting manual acceptance), Safari 18.4 and later on macOS (wrapper project not yet generated, see [TASK-011](docs/tasks/TASK-011.md)).
+- Protocol library: `pwc-client-js` from [pwc-spec](https://github.com/BitcoinPurity/pwc-spec), included as the submodule `vendor/pwc-spec`, pinned at commit `015a81eae7f5eceaa33ff14b133d5ce16f65d5b2`, unmodified.
 
-## 构建
+## Build
 
-需要 Node.js 22 以上。
+Requires Node.js 22 or later.
 
 ```bash
 git clone --recurse-submodules https://github.com/PurityWallet/PurityWalletBridge.git
@@ -21,39 +21,39 @@ npm ci
 npm run build
 ```
 
-产物在 `dist/chrome`（Chrome、Edge）、`dist/firefox`、`dist/safari`。
+Output goes to `dist/chrome` (Chrome, Edge), `dist/firefox` and `dist/safari`.
 
-## 加载未打包的扩展
+## Load the unpacked extension
 
-Chrome / Edge：
+Chrome / Edge:
 
-1. 打开 `chrome://extensions`（Edge：`edge://extensions`），打开“开发者模式”。
-2. 点“加载已解压的扩展程序”，选择 `dist/chrome`。
+1. Open `chrome://extensions` (Edge: `edge://extensions`) and turn on "Developer mode".
+2. Click "Load unpacked" and select `dist/chrome`.
 
-Firefox：打开 `about:debugging#/runtime/this-firefox`，点“临时载入附加组件”，选择 `dist/firefox/manifest.json`。扩展未经 Mozilla 签名，Firefox 重启后要重新载入。
+Firefox: open `about:debugging#/runtime/this-firefox`, click "Load Temporary Add-on…", and select `dist/firefox/manifest.json`. The extension is not signed by Mozilla, so it must be loaded again after Firefox restarts.
 
-Safari：须把 `dist/safari` 包进 Xcode 外壳工程，在 Mac 上构建运行，步骤见 [TASK-011](docs/tasks/TASK-011.md)。
+Safari: `dist/safari` must be wrapped in an Xcode wrapper project and built and run on a Mac; see [TASK-011](docs/tasks/TASK-011.md) for the steps.
 
-## 配对
+## Pairing
 
-1. 钱包里启用 PWC 并允许浏览器扩展（PurityWallet：Settings → PWC → Enable PWC、Allow browser extensions）。
-2. 点扩展图标打开扩展页面。同一台电脑上的钱包：保持本机中继一项勾选，端口默认 27180（钱包改了端口就填钱包的端口）。其他设备上的钱包经公共中继连接：默认填好了 `wss://relay.bitcoinpurity.org`，可改成别的 `wss://` 地址，或删掉。点 Start pairing。
-3. 把配对链接粘贴到钱包里（PurityWallet：Pair Remote App），或用钱包扫描二维码。
-4. 扩展和钱包显示同样的六位数字时，两边都确认。数字不同就选 “No, a different code”。
+1. Enable PWC in the wallet and allow browser extensions (PurityWallet: Settings → PWC → Enable PWC, Allow browser extensions).
+2. Click the extension icon to open the extension page. For a wallet on the same computer: keep the loopback relay option checked; the port defaults to 27180 (if the wallet changed its port, enter the wallet's port). A wallet on another device connects through a public relay: `wss://relay.bitcoinpurity.org` is filled in by default; you can change it to another `wss://` address, or remove it. Click Start pairing.
+3. Paste the pairing link into the wallet (PurityWallet: Pair Remote App), or scan the QR code with the wallet.
+4. When the extension and the wallet show the same six digits, confirm on both sides. If the digits differ, choose "No, a different code".
 
-确认之前，扩展不向任何网页提供这个钱包。扩展页面列出已配对的钱包，可以逐个解除配对（钱包须在线）。
+Until confirmed, the extension does not offer this wallet to any web page. The extension page lists paired wallets, and each can be unpaired (the wallet must be online).
 
-## 测试网页
+## Test page
 
 ```bash
 npm run test-page
 ```
 
-打开 `http://localhost:8080`（端口被占用时：`node examples/test-page/serve.mjs <端口>`）：查找 Provider，申请权限，列出钱包和账户，查看余额和收款地址，签名一条消息，查看钱包事件；勾选 `psbt:create`、`psbt:sign`、`transactions:broadcast` 后，还可以分步构造、签名、广播一笔交易，广播前页面会再确认一次。
+Open `http://localhost:8080` (if the port is taken: `node examples/test-page/serve.mjs <port>`): find Providers, request permissions, list wallets and accounts, view balances and receive addresses, sign a message, view wallet events; with `psbt:create`, `psbt:sign` and `transactions:broadcast` checked, you can also build, sign and broadcast a transaction step by step, and the page asks for confirmation again before broadcasting.
 
-测试网页不限制网络：在主网账户上签名并广播的交易会花费真实的比特币。手工验收只用测试网或 regtest 的测试钱包。
+The test page does not restrict the network: transactions signed and broadcast on a mainnet account spend real bitcoin. Manual acceptance uses only testnet or regtest test wallets.
 
-## 测试
+## Tests
 
 ```bash
 npm test
@@ -67,13 +67,13 @@ npm run build:wallet
 npm run test:e2e
 ```
 
-`npm test` 是单元测试。端到端测试用 Playwright 在 Chromium 里加载 `dist/chrome`，并用 Puppeteer 在 Firefox ESR 153 里安装 `dist/firefox`（首次运行时下载到 `.cache/browsers`），对接 pwc-spec 的演示钱包；`npm run build:wallet` 用 cargo 构建它。各项的状态和手工测试步骤见 [docs/manual-tests.md](docs/manual-tests.md)。
+`npm test` runs the unit tests. The end-to-end tests use Playwright to load `dist/chrome` in Chromium, and Puppeteer to install `dist/firefox` in Firefox ESR 153 (downloaded to `.cache/browsers` on first run), against pwc-spec's demo wallet; `npm run build:wallet` builds it with cargo. The status of each item and the manual test steps are in [docs/manual-tests.md](docs/manual-tests.md).
 
-## CI 与发布
+## CI and releases
 
-CI 工作流是 `.github/workflows/ci.yaml`（GitHub Actions 格式），由 Buildkite 流水线通过 `github-actions` 插件执行。每个分支的推送和 `v*` 标签都运行类型检查、单元测试和端到端测试。
+The CI workflow is `.github/workflows/ci.yaml` (GitHub Actions format), executed by a Buildkite pipeline through the `github-actions` plugin. Every branch push and every `v*` tag runs type checking, unit tests and end-to-end tests.
 
-发布一个版本：把 `platform/*/manifest.json` 和 `package.json` 的 `version` 改成新版本并合入 `main`，然后推送同名标签：
+To release a version: change `version` in `platform/*/manifest.json` and `package.json` to the new version and merge into `main`, then push a tag of the same name:
 
 ```bash
 git tag v0.1.0
@@ -83,32 +83,32 @@ git tag v0.1.0
 git push origin v0.1.0
 ```
 
-测试通过后，`pwc-bridge-chrome-v0.1.0.zip`（Chrome、Edge）和 `pwc-bridge-firefox-v0.1.0.zip` 会出现在 GitHub Release 里。这需要在 Buildkite 流水线的设置里开启 Build tags 和 “Allow workflow-authorized GitHub access tokens”（测试本身不需要 GitHub 令牌）；发布流程尚未实际验证。
+After the tests pass, `pwc-bridge-chrome-v0.1.0.zip` (Chrome, Edge) and `pwc-bridge-firefox-v0.1.0.zip` appear in the GitHub Release. This requires enabling Build tags and "Allow workflow-authorized GitHub access tokens" in the Buildkite pipeline settings (the tests themselves need no GitHub token); the release flow has not yet been verified in practice.
 
-上架 Chrome 应用商店、Edge 加载项商店和 Firefox 附加组件网站：把 Release 里的 zip 手动上传到各商店，材料在 `store/`，步骤见 [TASK-015](docs/tasks/TASK-015.md)。
+To list on the Chrome Web Store, Edge Add-ons and Firefox Add-ons: upload the zips from the Release to each store by hand; materials are in `store/`, steps in [TASK-015](docs/tasks/TASK-015.md).
 
-## 文档
+## Documentation
 
-- [input/requirements.md](input/requirements.md)：需求入口
-- [docs/requirements/product-spec.md](docs/requirements/product-spec.md)：产品规格与未决事项
-- [docs/architecture.md](docs/architecture.md)：架构
-- [docs/api-contract.md](docs/api-contract.md)：页面接口与内部消息
-- [docs/manual-tests.md](docs/manual-tests.md)：§10 各项的状态、手工测试
-- [docs/tasks/README.md](docs/tasks/README.md)：任务索引
+- [input/requirements.md](input/requirements.md): requirements entry point
+- [docs/requirements/product-spec.md](docs/requirements/product-spec.md): product spec and open items
+- [docs/architecture.md](docs/architecture.md): architecture
+- [docs/api-contract.md](docs/api-contract.md): page interface and internal messages
+- [docs/manual-tests.md](docs/manual-tests.md): status of each §10 item, manual tests
+- [docs/tasks/README.md](docs/tasks/README.md): task index
 
-## 目录
+## Layout
 
 ```text
-src/                 共用源码（background、content、inpage、ui、shared）
-platform/            各浏览器的 manifest（chrome 也用于 Edge、firefox、safari）和共用图标
-test/unit/           单元测试
-test/e2e/            端到端测试（Chromium）
-test/firefox/        端到端测试（Firefox）
-examples/test-page/  手工测试网页
-store/               商店上架材料（文案、隐私政策、审核说明、图片）
-vendor/pwc-spec/     pwc-spec 子模块（只读）
+src/                 Shared source (background, content, inpage, ui, shared)
+platform/            Per-browser manifests (chrome is also used for Edge, firefox, safari) and shared icons
+test/unit/           Unit tests
+test/e2e/            End-to-end tests (Chromium)
+test/firefox/        End-to-end tests (Firefox)
+examples/test-page/  Manual test page
+store/               Store listing materials (copy, privacy policy, review notes, images)
+vendor/pwc-spec/     pwc-spec submodule (read-only)
 ```
 
-## 许可证
+## License
 
-MIT，见 [LICENSE](LICENSE)。
+MIT, see [LICENSE](LICENSE).

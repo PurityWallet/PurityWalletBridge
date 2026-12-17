@@ -1,15 +1,15 @@
-# TASK-002 核心逻辑
+# TASK-002 Core logic
 
-状态：完成
+Status: done
 
-先写单元测试（`test/unit/`），再实现：
+Write the unit tests (`test/unit/`) first, then implement:
 
-- `src/shared/origin.ts`：文档资格与主体判定，只用 `MessageSender`。
-- `src/shared/json.ts`：`params` 的严格 JSON 转换。
-- `src/shared/errors.ts`：`PwcError` 的形状，库错误到 Core 错误码的对应。
-- `src/background/store.ts`：IndexedDB 上的 `Storage`。
-- `src/background/documents.ts`：文档与委托会话的对应、重开并重试一次、关闭、清理。
-- `src/background/requests.ts`：扩展一侧的检查顺序。
-- `src/background/offers.ts`：重名钱包的标注。
+- `src/shared/origin.ts`: document eligibility and principal determination, using only `MessageSender`.
+- `src/shared/json.ts`: strict JSON conversion of `params`.
+- `src/shared/errors.ts`: shape of `PwcError`; mapping from library errors to Core error codes.
+- `src/background/store.ts`: `Storage` on IndexedDB.
+- `src/background/documents.ts`: document-to-delegated-session mapping, reopen and retry once, closing, cleanup.
+- `src/background/requests.ts`: the extension-side check order.
+- `src/background/offers.ts`: labeling wallets with duplicate names.
 
-验收：`npm test` 通过。
+Acceptance: `npm test` passes.

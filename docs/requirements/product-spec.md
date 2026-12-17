@@ -1,91 +1,91 @@
-# 产品规格：PWC Bridge
+# Product spec: PWC Bridge
 
-与 `input/requirements.md` 保持一致；两者不一致时以需求入口为准。
+Kept consistent with `input/requirements.md`; where the two disagree, the requirements entry point wins.
 
-## 1. 产品
+## 1. Product
 
-PWC Bridge 是一个浏览器扩展。它本身不是钱包：它与用户的 PWC 钱包（如 PurityWallet）配对一次，之后把网页的请求转给钱包，钱包显示并批准每一个请求。
+PWC Bridge is a browser extension. It is not a wallet itself: it pairs once with the user's PWC wallet (such as PurityWallet) and from then on forwards web pages' requests to the wallet, which displays and approves every request.
 
-| 角色 | 说明 |
+| Role | Description |
 |---|---|
-| 网页 | PWC Client，身份是浏览器给出的 origin |
-| 扩展 | REMOTE Client，以委托方身份与钱包配对；从浏览器 API 取得 origin 并报告给钱包 |
-| 钱包 | REMOTE Provider，实现委托主体；显示所有弹窗 |
-| 中继 | 同机钱包的本机中继，或公共 Nostr 中继；不可信的传输通道 |
+| Web page | PWC Client; its identity is the origin given by the browser |
+| Extension | REMOTE Client, paired with the wallet as a delegator; takes the origin from browser APIs and reports it to the wallet |
+| Wallet | REMOTE Provider, implements delegated principals; displays all prompts |
+| Relay | The loopback relay of a wallet on the same machine, or a public Nostr relay; an untrusted transport channel |
 
-## 2. 用户可见的行为
+## 2. User-visible behavior
 
-### 2.1 扩展界面
+### 2.1 Extension UI
 
-点击工具栏图标打开扩展自己的页面（一个标签页），内容：
+Clicking the toolbar icon opens the extension's own page (in a tab), containing:
 
-- **已配对的钱包**：名称与 `provider_id`；最近一次请求没有得到应答的钱包带“打开钱包”的提示；每个钱包有 Unpair 按钮。
-- **配对**：
-  1. 选择“本机钱包”（本机中继端口，默认 27180）和/或公共中继（每行一个 `wss://` 地址，默认预填 `wss://relay.bitcoinpurity.org`，可删改），点击 Start pairing。
-  2. 界面显示 `pwc-remote:` 链接（可复制）和它的二维码，10 分钟内有效，可取消。
-  3. 钱包应答后显示六位核对码，询问“钱包显示的是否相同”，只有 Yes / No 两个按钮，没有默认批准。
-  4. Yes：钱包进入列表，网页可以发现它。No：配对作废，并提示用户到钱包里删除该配对。
-- 工具栏图标在有钱包未应答时显示 `!` 角标。
+- **Paired wallets**: name and `provider_id`; a wallet whose most recent request got no answer carries an "open the wallet" hint; each wallet has an Unpair button.
+- **Pairing**:
+  1. Choose "a wallet on this computer" (loopback relay port, default 27180) and/or public relays (one `wss://` address per line, prefilled with `wss://relay.bitcoinpurity.org` by default, editable and removable), then click Start pairing.
+  2. The UI shows a `pwc-remote:` link (copyable) and its QR code, valid for 10 minutes, cancelable.
+  3. After the wallet answers, a six-digit comparison code is shown with the question "does the wallet show the same code"; there are only Yes / No buttons and no default approval.
+  4. Yes: the wallet joins the list and web pages can discover it. No: the pairing is discarded and the user is told to delete that pairing in the wallet.
+- The toolbar icon shows a `!` badge while a wallet is not answering.
 
-扩展不在网页里显示任何内容；批准只发生在钱包里。
+The extension displays nothing inside web pages; approval happens only in the wallet.
 
-### 2.2 对网页
+### 2.2 For web pages
 
-- 合格文档（顶层、安全上下文、`https` 或回环主机的 `http`）在文档开始时和每次 `pwc:requestProvider` 后，收到每个已配对钱包一个 `pwc:announceProvider`。没有配对时一个也没有。
-- `provider.request({ method, params })` 的结果、错误都来自钱包；扩展只产生下列错误：
+- An eligible document (top-level, secure context, `https` or `http` on a loopback host) receives one `pwc:announceProvider` per paired wallet at document start and after each `pwc:requestProvider`. With no pairing, none.
+- Results and errors of `provider.request({ method, params })` all come from the wallet; the extension itself produces only these errors:
 
-| 错误 | 何时 |
+| Error | When |
 |---|---|
-| `INVALID_ARGUMENT` | `method` 不是字符串；`params` 不是 JSON 能表示的对象（函数、循环引用、`Date`、`BigInt` 等） |
-| `UNAUTHENTICATED` | 请求来自不合格文档（iframe、不透明 origin、非回环 `http`、非安全上下文） |
-| `POLICY_VIOLATION` | `session.requestPermissions`、`psbt.sign`、`message.sign` 在没有用户激活时调用 |
-| `PROVIDER_UNAVAILABLE` | 钱包的中继连不上，或钱包 30 秒内未应答；该钱包已不再配对；扩展被重载 |
-| `INTERNAL_ERROR` | 扩展内部故障（不带细节） |
+| `INVALID_ARGUMENT` | `method` is not a string; `params` is not an object JSON can represent (functions, circular references, `Date`, `BigInt`, etc.) |
+| `UNAUTHENTICATED` | The request comes from an ineligible document (iframe, opaque origin, non-loopback `http`, non-secure context) |
+| `POLICY_VIOLATION` | `session.requestPermissions`, `psbt.sign` or `message.sign` is called without user activation |
+| `PROVIDER_UNAVAILABLE` | The wallet's relay is unreachable, or the wallet did not answer within 30 seconds; the wallet is no longer paired; the extension was reloaded |
+| `INTERNAL_ERROR` | Internal extension failure (no details) |
 
-- 持有 `events:read` 的文档以 `pwcevent` 收到钱包的事件。
-- 用户在钱包里处理完一个网页请求（批准、拒绝或超时）后，网页查询到这个操作结束时，扩展把发起请求的标签页和它的窗口切回前台。依赖网页查询操作状态（`operation.get` 或重发同一请求）；只用事件、不查询的网页不会触发。在 macOS 上会把 Chrome 带回前台；在 Windows 上，系统的防抢焦点机制可能只让任务栏图标闪烁。
-- 文档导航、刷新、关闭后，它的委托会话被关闭；授权属于 origin，新文档仍可使用。私密窗口的文档是独立主体，其授权随委托会话结束而消失。
+- Documents holding `events:read` receive the wallet's events as `pwcevent`.
+- After the user has handled a web page's request in the wallet (approved, rejected or timed out), when the page queries and sees that operation finished, the extension brings the requesting tab and its window back to the front. This relies on the page querying the operation status (`operation.get` or re-sending the same request); pages that only use events and never query do not trigger it. On macOS it brings Chrome back to the front; on Windows, the system's focus-stealing prevention may only flash the taskbar icon.
+- After a document navigates, reloads or closes, its delegated session is closed; permissions belong to the origin and remain usable by the new document. A document in a private window is a separate principal whose permissions vanish when its delegated session ends.
 
-## 3. 目标浏览器
+## 3. Target browsers
 
-| 阶段 | 浏览器 | 状态 |
+| Phase | Browser | Status |
 |---|---|---|
-| 一 | Chrome / Edge（Manifest V3，Chromium 116 及以上） | 已验收 |
-| 二 | Firefox 153 及以上（`dist/firefox`） | 已实现，自动化测试通过，待手工验收 |
-| 三 | Safari 18.4 及以上，macOS（`dist/safari`，Xcode 外壳工程 `safari/`） | 扩展已构建；外壳工程须在 Mac 上生成，未开始 |
-| 四 | Edge（使用 `dist/chrome`） | 已验收（2026-12-11，Windows，经公共中继与另一台电脑上的钱包） |
+| 1 | Chrome / Edge (Manifest V3, Chromium 116 and later) | Accepted |
+| 2 | Firefox 153 and later (`dist/firefox`) | Implemented, automated tests pass, awaiting manual acceptance |
+| 3 | Safari 18.4 and later, macOS (`dist/safari`, Xcode wrapper project `safari/`) | Extension builds; wrapper project must be generated on a Mac, not started |
+| 4 | Edge (uses `dist/chrome`) | Accepted (2026-12-11, Windows, through a public relay with a wallet on another computer) |
 
-发布：推送 `v<版本>` 标签后，CI 测试通过即把 `dist/chrome`、`dist/firefox` 分别打成 `pwc-bridge-chrome-v<版本>.zip`、`pwc-bridge-firefox-v<版本>.zip`，发布为 GitHub Release。Chrome、Edge 用“加载已解压的扩展程序”加载；Firefox 的 zip 未经 Mozilla 签名，正式版 Firefox 只能作为临时附加组件加载。Safari 版由用户在 Mac 上用 Xcode 构建。
+Release: after a `v<version>` tag is pushed and CI tests pass, `dist/chrome` and `dist/firefox` are zipped as `pwc-bridge-chrome-v<version>.zip` and `pwc-bridge-firefox-v<version>.zip` and published as a GitHub Release. Chrome and Edge load it with "Load unpacked"; the Firefox zip is not signed by Mozilla, so release Firefox can only load it as a temporary add-on. The user builds the Safari version with Xcode on a Mac.
 
-上架：同一版本的 zip 由用户手动提交到 Chrome 应用商店、Edge 加载项商店（与 Chrome 同一个 zip）和 AMO（公开列出，附源码包）。商店材料在 `store/`，提交步骤见 `docs/tasks/TASK-015.md`。从商店安装的扩展与“加载已解压”的扩展 ID 不同，已有的配对不会带过去，须重新配对。Safari 暂不上架。
+Store listing: the user manually submits the zips of the same version to the Chrome Web Store, Edge Add-ons (the same zip as Chrome) and AMO (publicly listed, with a source package). Store materials are in `store/`; submission steps are in `docs/tasks/TASK-015.md`. An extension installed from a store has a different ID than an unpacked one, so existing pairings do not carry over and must be redone. Safari is not listed for now.
 
-## 4. 安全与隐私要求
+## 4. Security and privacy requirements
 
-- origin 只取自 `MessageSender.origin`，顶层判定只取自 `frameId === 0`；消息里的任何字段都不参与这两项判定。
-- 传输私钥、配对状态只在扩展 origin 的 IndexedDB；扩展不申请 `storage` 权限，也不写日志。
-- 页面只得到每文档新生成的 `uuid`、钱包声明的 `provider_id` 和名称、扩展的图标；配对的公钥不交给页面（否则可跨站追踪用户）。
-- 网页加载不会让扩展连接中继：只有文档第一次发请求或用户打开扩展界面时才连接，避免中继观察到用户的浏览节奏。
-- 配对只能从扩展自己的页面发起；后台按 `MessageSender.origin` 是否为扩展自身来辨认。
+- The origin is taken only from `MessageSender.origin`, and the top-level decision only from `frameId === 0`; no field in a message takes part in either decision.
+- Transport private keys and pairing state live only in IndexedDB of the extension origin; the extension requests no `storage` permission and writes no logs.
+- Pages receive only a freshly generated per-document `uuid`, the `provider_id` and name declared by the wallet, and the extension's icon; the pairing public key is not given to pages (otherwise users could be tracked across sites).
+- Loading a web page does not make the extension connect to relays: it connects only when a document first makes a request or the user opens the extension UI, so relays cannot observe the user's browsing rhythm.
+- Pairing can only be started from the extension's own page; the background recognizes it by whether `MessageSender.origin` is the extension itself.
 
-## 5. 不做的事
+## 5. Out of scope
 
-extension 模式（扩展自己当钱包）、资产展示、交易构造界面、遥测。
+Extension mode (the extension acting as a wallet itself), asset display, transaction-building UI, telemetry.
 
-## 6. 验收
+## 6. Acceptance
 
-- 单元测试、端到端测试全部通过（`npm test`、`npm run test:e2e`）。
-- BROWSER §10 各项的状态见 `docs/manual-tests.md` 第 1 节。
-- 与 PurityWallet 的手工联调见 `docs/manual-tests.md` 第 3 节。
+- All unit and end-to-end tests pass (`npm test`, `npm run test:e2e`).
+- The status of each BROWSER §10 item is in section 1 of `docs/manual-tests.md`.
+- Manual integration with PurityWallet is in section 3 of `docs/manual-tests.md`.
 
-## 7. 未决事项（需要 pwc-spec 或钱包配合）
+## 7. Open items (need pwc-spec or wallet cooperation)
 
-| 编号 | 问题 | 影响 | 需要 |
+| ID | Problem | Impact | Needed |
 |---|---|---|---|
-| O-1 | 钱包侧解除配对后，扩展无从得知：REMOTE §7 只在 Client 持有 `events:read` 时才发 `session.expired`，委托方自己的 `client_id` 没有授权；参考实现 `unpair_client` 也不发 | 验收项“钱包里解除扩展配对后，扩展列表里该钱包消失”做不到；该钱包继续被公告，请求以 `PROVIDER_UNAVAILABLE` 失败 | 规范规定钱包结束配对时无条件通知 Client（或对未知 Client 的请求作出可验证的应答） |
-| O-2 | `pwc-client-js` 没有本地删除配对的接口：`Pairing.unpair()` 要等钱包应答才删除本地记录 | 钱包离线、已卸载或已单方面解除时，用户无法在扩展里移除它，传输私钥留在 IndexedDB | 库提供“本地忘记配对”的接口 |
-| O-3 | 未应答的邀请没有取消接口 | 扩展只能停止显示它；记录最多保留到 10 分钟过期 | 库提供取消邀请的接口 |
-| O-4 | 库没有连接状态查询 | “请打开钱包”只能在一次请求超时（30 秒）后提示 | 可选：暴露中继连接状态 |
-| O-5 | `remote.paired` 不带图标 | 每个 Provider 的 `icon` 都是扩展的图标 | 可选：规范说明 bridge 模式下 `icon` 的来源 |
-| O-6 | 用户激活检查先于钱包的幂等检查（Core §8 第 5 步） | 刷新后自动用同一 `idempotency_key` 重试 `psbt.sign` / `message.sign` 会得到 `POLICY_VIOLATION`，须在用户点击后重试（或用 `operation.get`） | 规范在 §5.2 说明这一点 |
-| O-7 | 私密窗口里每个文档各有一个 `private: true` 的委托会话，授权随文档结束而消失（刷新即失效），而不是随整个私密会话 | 符合 §3.3，但比“私密会话期间有效”更严格 | 规范确认这是预期行为 |
-| O-8 | 同机钱包改了本机中继端口，而扩展当时没有在运行 | 扩展收不到 `remote.relaysChanged`，该配对失效，只能重新配对 | 规范或钱包给出端口变更后的恢复办法 |
+| O-1 | The extension cannot learn that the wallet side unpaired it: REMOTE §7 only sends `session.expired` when the Client holds `events:read`, and the delegator's own `client_id` has no permissions; the reference implementation's `unpair_client` sends nothing either | The acceptance item "after unpairing the extension in the wallet, the wallet disappears from the extension's list" cannot be met; the wallet keeps being announced and requests fail with `PROVIDER_UNAVAILABLE` | The spec requires the wallet to notify the Client unconditionally when it ends a pairing (or to answer requests from unknown Clients verifiably) |
+| O-2 | `pwc-client-js` has no interface to delete a pairing locally: `Pairing.unpair()` deletes the local record only after the wallet answers | When the wallet is offline, uninstalled or has unilaterally unpaired, the user cannot remove it in the extension, and the transport private key stays in IndexedDB | The library provides a "forget pairing locally" interface |
+| O-3 | No interface to cancel an unanswered invitation | The extension can only stop displaying it; the record is kept until it expires after at most 10 minutes | The library provides an interface to cancel invitations |
+| O-4 | The library has no connection status query | "Please open the wallet" can only be shown after a request times out (30 seconds) | Optional: expose relay connection status |
+| O-5 | `remote.paired` carries no icon | Every Provider's `icon` is the extension's icon | Optional: the spec states where `icon` comes from in bridge mode |
+| O-6 | The user activation check comes before the wallet's idempotency check (Core §8 step 5) | Automatically retrying `psbt.sign` / `message.sign` with the same `idempotency_key` after a reload gets `POLICY_VIOLATION`; the retry must follow a user click (or use `operation.get`) | The spec mentions this in §5.2 |
+| O-7 | In a private window each document has its own `private: true` delegated session, and permissions vanish when the document ends (a reload invalidates them) rather than with the whole private session | Conforms to §3.3, but is stricter than "valid for the private session" | The spec confirms this is the intended behavior |
+| O-8 | A wallet on the same machine changes its loopback relay port while the extension is not running | The extension never receives `remote.relaysChanged`; the pairing breaks and must be redone | The spec or the wallet defines how to recover after a port change |
