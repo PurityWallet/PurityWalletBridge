@@ -83,7 +83,7 @@ git tag v0.1.1
 git push origin v0.1.1
 ```
 
-After the tests pass, `pwc-bridge-chrome-v0.1.1.zip` (Chrome, Edge) and `pwc-bridge-firefox-v0.1.1.zip` appear in the GitHub Release. This requires enabling Build tags and "Allow workflow-authorized GitHub access tokens" in the Buildkite pipeline settings (the tests themselves need no GitHub token); the release flow has not yet been verified in practice.
+After the tests pass, the `test` job of the tag's Buildkite build has an artifact `buildkite-gha/v1/artifacts/<hash>.zip` that holds `pwc-bridge-chrome-v0.1.1.zip` (Chrome, Edge) and `pwc-bridge-firefox-v0.1.1.zip`. Download and unzip it, then create the GitHub Release for the tag by hand with the two zips. This requires enabling Build tags in the Buildkite pipeline settings; CI needs no GitHub token.
 
 To list on the Chrome Web Store, Edge Add-ons and Firefox Add-ons: upload the zips from the Release to each store by hand; materials are in `store/`, steps in [TASK-015](docs/tasks/TASK-015.md).
 

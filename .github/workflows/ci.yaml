@@ -5,10 +5,8 @@ on:
     branches: ["**"]
     tags: ["v*"]
 
-# Buildkite issues github.token only under the top-level permissions; a job's own
-# permissions cannot widen them. Only the release job reads the token.
-permissions:
-  contents: write
+# No job reads github.token: CI only packages a tag, and the Release is created by hand.
+permissions: {}
 
 jobs:
   test:
@@ -47,28 +45,16 @@ jobs:
           PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: "300000"
       - run: npx playwright install-deps firefox
       - run: npm run test:e2e
+      # On a tag, the packages for Chrome (also Edge) and Firefox become one artifact of this build.
       # Safari takes the extension only inside its app, built in Xcode on a Mac.
+      - name: Package
+        if: github.ref_type == 'tag'
+        run: |
+          for browser in chrome firefox; do
+            (cd "dist/$browser" && python3 -m zipfile -c "../../pwc-bridge-$browser-$GITHUB_REF_NAME.zip" *)
+          done
       - uses: actions/upload-artifact@v7
         if: github.ref_type == 'tag'
         with:
-          name: dist
-          path: |
-            dist/chrome
-            dist/firefox
-
-  release:
-    if: github.ref_type == 'tag'
-    needs: test
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v8
-        with:
-          name: dist
-          path: dist
-      - run: |
-          for browser in chrome firefox; do
-            (cd "dist/$browser" && zip -r "../../pwc-bridge-$browser-$GITHUB_REF_NAME.zip" .)
-          done
-      - run: gh release create "$GITHUB_REF_NAME" pwc-bridge-*.zip --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
-        env:
-          GH_TOKEN: ${{ github.token }}
+          name: pwc-bridge-${{ github.ref_name }}
+          path: pwc-bridge-*.zip
