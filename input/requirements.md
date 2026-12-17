@@ -90,3 +90,4 @@ Steps are in `docs/manual-tests.md`.
 | 2026-12-17 | List Safari on the Mac App Store (macOS only) under the user's individual Apple Developer account, superseding 2026-12-16 "Safari not listed for now"; the user archives and uploads from Xcode on a Mac |
 | 2026-12-17 | Manual acceptance is no longer restricted to testnet or regtest wallets |
 | 2026-12-17 | The Safari wrapper app's bundle identifier is `au.com.bitcoininstitute.pwcbridge` (the extension: `au.com.bitcoininstitute.pwcbridge.Extension`), superseding `com.puritywallet.bridge` of 2026-12-11 |
+| 2026-12-17 | The Mac App Store version is not distributed in France or China mainland |

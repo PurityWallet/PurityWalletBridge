@@ -27,7 +27,7 @@ The Safari version is the wrapper app of TASK-011, distributed through the Mac A
 ## Open decisions and risks
 
 - **Account type.** App Review Guideline 3.1.5 allows apps that facilitate virtual currency storage only from developers enrolled as an organization. PWC Bridge stores no keys and no currency, and the App Review notes say so, but a reviewer may still apply that rule. If it is rejected for this reason, the options are to explain in App Review's Resolution Center, or to enroll as an organization.
-- **Availability in France.** For apps with non-exempt encryption, App Store Connect requires a French encryption declaration before distributing in France. Decide whether to file it or to leave France out of the availability list.
+- **Availability.** France and China mainland are left out of the availability list (decision of 2026-12-17). France would need a French encryption declaration for an app with non-exempt encryption; adding either later is a change in Pricing and Availability.
 - **The name.** `PWC Bridge` was free: App Store Connect accepted it when the app was created.
 - **Screenshots** are rendered in Chromium without browser chrome (decision of 2026-12-17). Safari screenshots can replace them later.
 - An extension installed from the App Store has a different origin than a locally built one, so existing pairings do not carry over and must be redone.

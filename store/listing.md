@@ -112,6 +112,7 @@ The Safari version. Steps are in `docs/tasks/TASK-016.md`.
 | Content rights | Does not contain, show or access third-party content |
 | Age rating | Answer "None" or "No" to every question (4+) |
 | Price | Free |
+| Availability | All countries and regions except France and China mainland |
 | Copyright | `2026 Bitcoin Purity contributors` |
 
 **Version information**
