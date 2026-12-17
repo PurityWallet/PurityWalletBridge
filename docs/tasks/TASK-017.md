@@ -66,8 +66,8 @@ Settings for the iOS targets:
 
 | Setting | Value |
 |---|---|
-| App bundle ID | `com.puritywallet.bridge`, the same as macOS (needed for universal purchase) |
-| Extension bundle ID | `com.puritywallet.bridge.Extension` |
+| App bundle ID | `au.com.bitcoininstitute.pwcbridge`, the same as macOS (needed for universal purchase) |
+| Extension bundle ID | `au.com.bitcoininstitute.pwcbridge.Extension` |
 | `IPHONEOS_DEPLOYMENT_TARGET` | 18.4: Safari's version follows iOS, and `MessageSender.documentId` needs Safari 18.4 |
 | Devices | iPhone and iPad |
 | `MARKETING_VERSION` / `CURRENT_PROJECT_VERSION` | As TASK-016 step 3: equal to the manifest's `version`; the build number grows with every upload |
