@@ -17,7 +17,7 @@ The Safari version is the wrapper app of TASK-011, distributed through the Mac A
 
 1. Generate the wrapper project and pass M-12 in `docs/manual-tests.md` first (TASK-011). In particular, the loopback relay `ws://127.0.0.1` must work from Safari; if it does not, stop and do not submit. (Done 2026-12-17.)
 2. In Xcode, put `store/images/app-icon-1024.png` into the app target's `AppIcon`. (Done: `AppIcon` holds all ten macOS sizes rendered from it.)
-3. Set the version: the app's and the extension's `MARKETING_VERSION` equal the manifest's `version`; `CURRENT_PROJECT_VERSION` (build number) grows with every upload. (Done for the first upload: `0.1.0`, build 1.)
+3. Set the version: the app's and the extension's `MARKETING_VERSION` equal the manifest's `version`; `CURRENT_PROJECT_VERSION` (build number) grows with every upload. (Done for the first upload: `0.1.0`, build 1. The project now carries `0.1.1`, build 2, for the next upload: in App Store Connect add a macOS version `0.1.1` before uploading it.)
 4. Commit `safari/` without the signing team: select the team in Xcode for archiving, but do not commit the `DEVELOPMENT_TEAM` lines it writes into `PWC Bridge.xcodeproj/project.xcproj`. (Done.)
 5. In App Store Connect: Apps → "+" → New App, platform macOS, name `PWC Bridge`, bundle ID `au.com.bitcoininstitute.pwcbridge` (register it under Certificates, Identifiers & Profiles if it is not listed), SKU `pwc-bridge-safari`. (Done 2026-12-17.)
 6. Fill in the fields from `store/listing.md`, upload the screenshots, and attach a screen recording that shows pairing with a wallet and a website using it (App Review information → Attachment). Change the version App Store Connect creates (`1.0`) to the manifest's `version`. (Done: version `0.1.0`.)
