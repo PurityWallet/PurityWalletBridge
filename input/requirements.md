@@ -51,17 +51,17 @@ Every MUST in the spec is met. Key points:
 
 - Unit tests: origin decisions, document eligibility, JSON conversion, error shape, document-to-delegated-session mapping, storage location.
 - End-to-end tests: Playwright loads the unpacked extension (Chromium); the peer is pwc-spec's demo wallet (`--approve auto --delegation --loopback-relay-port <port>`); cover every automatable item of §10; items that cannot be automated are listed as manual tests with clear steps.
-- Manual test page `examples/test-page/`: discover Providers; request `wallets:read`, `balances:read`, `addresses:read`, `messages:sign`, and optionally `psbt:create`, `psbt:sign`, `transactions:broadcast`; list wallets and accounts, query balances and receive addresses, sign a message; build (`psbt.create`), sign (`psbt.sign`), finalize and broadcast (`psbt.finalize`, `transaction.broadcast`) a transaction step by step, with an extra confirmation on the page before broadcasting, the option to not broadcast after signing and release the reserved UTXOs, and the status and error shown in the transaction box whenever a step does not complete successfully; display `pwcevent`; run on `http://localhost`. The test page does not restrict the network, so it can verify real usability of the extension on mainnet; manual acceptance still uses only testnet or regtest wallets.
+- Manual test page `examples/test-page/`: discover Providers; request `wallets:read`, `balances:read`, `addresses:read`, `messages:sign`, and optionally `psbt:create`, `psbt:sign`, `transactions:broadcast`; list wallets and accounts, query balances and receive addresses, sign a message; build (`psbt.create`), sign (`psbt.sign`), finalize and broadcast (`psbt.finalize`, `transaction.broadcast`) a transaction step by step, with an extra confirmation on the page before broadcasting, the option to not broadcast after signing and release the reserved UTXOs, and the status and error shown in the transaction box whenever a step does not complete successfully; display `pwcevent`; run on `http://localhost`. The test page does not restrict the network, so it can verify real usability of the extension on mainnet.
 
 ## 6. CI/CD
 
 - CI: the workflow is written in GitHub Actions format (`.github/workflows/ci.yaml`) and executed by a Buildkite pipeline through the `github-actions` plugin. Every branch push and every `v*` tag runs type checking, unit tests, the build and end-to-end tests.
 - CD: when a `v<version>` tag is pushed and tests pass, CI zips `dist/chrome` (for Chrome and Edge) and `dist/firefox` as `pwc-bridge-chrome-v<version>.zip` and `pwc-bridge-firefox-v<version>.zip` and keeps them as one artifact of that Buildkite build. The user downloads it and creates the GitHub Release by hand; CI needs no GitHub token. The Safari version must be built with Xcode on a Mac and is not released by CI. The tag must match the `version` of every manifest.
-- Store listing: Chrome Web Store, Edge Add-ons, and Firefox Add-ons (AMO, publicly listed). The user uploads the zips from the Release in each store's dashboard (Chrome and Edge use the same zip); CI does not submit automatically for now. Store materials (copy, permission justifications, privacy policy, images, AMO source package and build instructions) live in `store/`. Safari is not listed for now.
+- Store listing: Chrome Web Store, Edge Add-ons, and Firefox Add-ons (AMO, publicly listed). The user uploads the zips from the Release in each store's dashboard (Chrome and Edge use the same zip); CI does not submit automatically for now. Safari is listed on the Mac App Store: the user archives the Xcode wrapper app on a Mac and uploads it to App Store Connect under their individual Apple Developer account. Store materials (copy, permission justifications, privacy policy, images, AMO source package and build instructions, App Store Connect fields and app icon) live in `store/`.
 
 ## 7. Integration with PurityWallet (manual acceptance)
 
-Steps are in `docs/manual-tests.md`. Use only testnet or regtest test wallets; do not sign or broadcast any real transaction.
+Steps are in `docs/manual-tests.md`.
 
 ## 8. Decisions made
 
@@ -87,4 +87,8 @@ Steps are in `docs/manual-tests.md`. Use only testnet or regtest test wallets; d
 | 2026-12-16 | License is MIT; the privacy policy is published at `https://downloads.bitcoinpurity.org/pwc-bridge/privacy-policy.html` |
 | 2026-12-16 | Each extension package includes `THIRD_PARTY_LICENSES.txt`, listing the bundled third-party packages and their license texts |
 | 2026-12-17 | Store screenshots keep using the demo wallet and test page rather than real PurityWallet shots; the Firefox extension ID stays `pwc-bridge@puritywallet`; the LICENSE copyright holder stays "Bitcoin Purity contributors" |
+| 2026-12-17 | List Safari on the Mac App Store (macOS only) under the user's individual Apple Developer account, superseding 2026-12-16 "Safari not listed for now"; the user archives and uploads from Xcode on a Mac |
+| 2026-12-17 | Manual acceptance is no longer restricted to testnet or regtest wallets |
+| 2026-12-17 | The Safari wrapper app's bundle identifier is `au.com.bitcoininstitute.pwcbridge` (the extension: `au.com.bitcoininstitute.pwcbridge.Extension`), superseding `com.puritywallet.bridge` of 2026-12-11 |
+| 2026-12-17 | The Mac App Store version is not distributed in France or China mainland |
 | 2026-12-17 | CI does not create the GitHub Release: on a tag it only zips the packages as an artifact of the Buildkite build, and the user creates the Release by hand. GitHub declines a `contents: write` token for Buildkite's GitHub App, and CI keeps no personal access token |

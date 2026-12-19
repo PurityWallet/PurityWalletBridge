@@ -2,7 +2,8 @@
 
 A PWC browser extension working in the **bridge mode** of PWC-TRANSPORT-BROWSER v0.2.0: the extension holds no wallet itself; instead it pairs with the wallet as a REMOTE Client acting as a delegator, and forwards each website's requests to the wallet as delegated requests. All approvals happen in the wallet.
 
-- Browsers: Chrome / Edge 116 and later (accepted), Firefox 153 and later (awaiting manual acceptance), Safari 18.4 and later on macOS (wrapper project not yet generated, see [TASK-011](docs/tasks/TASK-011.md)).
+- Browsers: Chrome / Edge 116 and later (accepted), Firefox 153 and later (awaiting manual acceptance), Safari 18.4 and later on macOS (accepted, see [TASK-011](docs/tasks/TASK-011.md)).
+- Wallets: PurityWallet Desktop ([PurityWalletPC](https://github.com/PurityWallet/PurityWalletPC)) 1.2.2 and later, which added Allow browser extensions; PurityWallet mobile ([PurityWallet](https://github.com/PurityWallet/PurityWallet)) 1.2.1 and later, which added delegator pairings and connects through a public relay only.
 - Protocol library: `pwc-client-js` from [pwc-spec](https://github.com/BitcoinPurity/pwc-spec), included as the submodule `vendor/pwc-spec`, pinned at commit `015a81eae7f5eceaa33ff14b133d5ce16f65d5b2`, unmodified.
 
 ## Build
@@ -32,7 +33,7 @@ Chrome / Edge:
 
 Firefox: open `about:debugging#/runtime/this-firefox`, click "Load Temporary Add-on…", and select `dist/firefox/manifest.json`. The extension is not signed by Mozilla, so it must be loaded again after Firefox restarts.
 
-Safari: `dist/safari` must be wrapped in an Xcode wrapper project and built and run on a Mac; see [TASK-011](docs/tasks/TASK-011.md) for the steps.
+Safari: run `npm run build`, then open `safari/PWC Bridge/PWC Bridge.xcodeproj` in Xcode on a Mac and run the `PWC Bridge` scheme; the wrapper project references `dist/safari`. See [TASK-011](docs/tasks/TASK-011.md).
 
 ## Pairing
 
@@ -51,7 +52,7 @@ npm run test-page
 
 Open `http://localhost:8080` (if the port is taken: `node examples/test-page/serve.mjs <port>`): find Providers, request permissions, list wallets and accounts, view balances and receive addresses, sign a message, view wallet events; with `psbt:create`, `psbt:sign` and `transactions:broadcast` checked, you can also build, sign and broadcast a transaction step by step, and the page asks for confirmation again before broadcasting.
 
-The test page does not restrict the network: transactions signed and broadcast on a mainnet account spend real bitcoin. Manual acceptance uses only testnet or regtest test wallets.
+The test page does not restrict the network: transactions signed and broadcast on a mainnet account spend real bitcoin.
 
 ## Tests
 
@@ -85,7 +86,7 @@ git push origin v0.1.1
 
 After the tests pass, the `test` job of the tag's Buildkite build has an artifact `buildkite-gha/v1/artifacts/<hash>.zip` that holds `pwc-bridge-chrome-v0.1.1.zip` (Chrome, Edge) and `pwc-bridge-firefox-v0.1.1.zip`. Download and unzip it, then create the GitHub Release for the tag by hand with the two zips. This requires enabling Build tags in the Buildkite pipeline settings; CI needs no GitHub token.
 
-To list on the Chrome Web Store, Edge Add-ons and Firefox Add-ons: upload the zips from the Release to each store by hand; materials are in `store/`, steps in [TASK-015](docs/tasks/TASK-015.md).
+To list on the Chrome Web Store, Edge Add-ons and Firefox Add-ons: upload the zips from the Release to each store by hand; materials are in `store/`, steps in [TASK-015](docs/tasks/TASK-015.md). Safari is listed on the Mac App Store from Xcode on a Mac, see [TASK-016](docs/tasks/TASK-016.md).
 
 ## Documentation
 

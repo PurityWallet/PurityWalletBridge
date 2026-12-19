@@ -1,6 +1,6 @@
 # TASK-015 List on the Chrome Web Store, Edge Add-ons, AMO
 
-Status: materials ready, waiting for the user to register developer accounts and submit
+Status: Chrome Web Store: 0.1.1 approved and listed (recorded 2026-12-19). AMO: in review (recorded 2026-12-19). Edge Add-ons: not recorded yet
 
 ## Materials (`store/`)
 
@@ -15,9 +15,15 @@ Each zip includes `THIRD_PARTY_LICENSES.txt` (MIT license notices of the bundled
 
 `web-ext lint` on `dist/firefox`: 0 errors, 0 warnings, 0 notices (2026-12-16).
 
-## Pending user decisions or input
+The privacy policy is online at the URL above (checked 2026-12-17); its contact is the repository's GitHub issues.
 
-- Upload `store/privacy-policy.html` to the URL above (the privacy policy's contact is the repository's GitHub issues).
+## Releases
+
+| Version | GitHub Release | Chrome Web Store | Edge Add-ons | AMO |
+|---|---|---|---|---|
+| 0.1.1 | [v0.1.1](https://github.com/PurityWallet/PurityWalletBridge/releases/tag/v0.1.1), created 2026-12-19 | [Listed](https://chromewebstore.google.com/detail/pwc-bridge/lbmhppdaknlekfalbamgnanikhbmmdmn) (recorded 2026-12-19) | Not recorded | In review (recorded 2026-12-19) |
+
+The Buildkite build of tag `v0.1.1` (build 37) predates the packaging step, so it left no zips. The user built the zips locally from the tag; on 2026-12-19 their contents matched a fresh build of `v0.1.1` file for file, and those zips are attached to the Release. The Release notes put the store links first and the zips after them, for manual install or to check against the source.
 
 ## Steps for each submission
 
