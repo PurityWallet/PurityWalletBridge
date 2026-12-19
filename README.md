@@ -3,6 +3,7 @@
 A PWC browser extension working in the **bridge mode** of PWC-TRANSPORT-BROWSER v0.2.0: the extension holds no wallet itself; instead it pairs with the wallet as a REMOTE Client acting as a delegator, and forwards each website's requests to the wallet as delegated requests. All approvals happen in the wallet.
 
 - Browsers: Chrome / Edge 116 and later (accepted), Firefox 153 and later (awaiting manual acceptance), Safari 18.4 and later on macOS (accepted, see [TASK-011](docs/tasks/TASK-011.md)).
+- Wallets: PurityWallet Desktop ([PurityWalletPC](https://github.com/PurityWallet/PurityWalletPC)) 1.2.2 and later, which added Allow browser extensions; PurityWallet mobile ([PurityWallet](https://github.com/PurityWallet/PurityWallet)) 1.2.1 and later, which added delegator pairings and connects through a public relay only.
 - Protocol library: `pwc-client-js` from [pwc-spec](https://github.com/BitcoinPurity/pwc-spec), included as the submodule `vendor/pwc-spec`, pinned at commit `015a81eae7f5eceaa33ff14b133d5ce16f65d5b2`, unmodified.
 
 ## Build
