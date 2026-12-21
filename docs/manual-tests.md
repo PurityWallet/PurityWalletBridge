@@ -141,7 +141,7 @@ Expected: same as Chrome. In particular, confirm that the extension can reach th
 
 ### M-13 Safari on iOS and iPadOS
 
-Run on a device: the Simulator does not suspend Safari, and it reaches the Mac's loopback relay, which a device cannot. Run on iOS 18.x if a device has it, and on the current iOS. Only a wallet on another device is supported (open item O-9).
+Run on a device: the Simulator does not suspend Safari, and it reaches the Mac's loopback relay, which a device cannot. Run on iOS 26.0 if a device has it, and on the current iOS. Only a wallet on another device is supported (open item O-9).
 
 1. `npm run build`, then in Xcode run the `PWC Bridge (iOS)` scheme on an iPhone (select your team for both iOS targets, and do not commit it); in Settings → Apps → Safari → Extensions, turn on PWC Bridge and allow it on all websites.
 2. Pairing with a wallet on a Mac: on the extension page, leave the local option unchecked, keep `wss://relay.bitcoinpurity.org`, Start pairing, Copy link; paste it in the wallet on the Mac (Universal Clipboard), compare digits as in M-1. The wallet must listen on the public relay (see M-8).
@@ -153,4 +153,4 @@ Run on a device: the Simulator does not suspend Safari, and it reaches the Mac's
 8. Same iPhone (expected to fail; record what happens): pair with a wallet on the iPhone by copying the link, then send a read and a prompting request.
 9. iPad: repeat 2, 4 and 5; then repeat 8 with Safari and the wallet in Split View.
 
-Expected: steps 2 to 7 pass; step 8 fails as described in `docs/tasks/TASK-017.md`. (Not yet run on a device. In the iOS 27.0 Simulator on 2026-12-21, steps 1, 2 with the demo wallet on the Mac, and the Find Providers, Request permissions and List wallets and accounts parts of step 4 passed. In an iOS 18.4 Simulator, Safari did not list the extension: see TASK-017.)
+Expected: steps 2 to 7 pass; step 8 fails as described in `docs/tasks/TASK-017.md`. (Not yet run on a device. In the iOS 27.0 Simulator on 2026-12-21, steps 1, 2 with the demo wallet on the Mac, and the Find Providers, Request permissions and List wallets and accounts parts of step 4 passed. Safari in an iOS 26.0 Simulator listed the extension on 2026-12-22; in an iOS 18.4 Simulator it did not, so the minimum is iOS 26.0: see TASK-017.)

@@ -1,11 +1,11 @@
 # TASK-017 Safari on iOS and iPadOS
 
-Status: implemented and checked in the iOS 27.0 Simulator (2026-12-21); not yet run on a device (M-13), not yet loaded by Safari 18.4, not submitted. Decision of 2026-12-21 in `input/requirements.md`, superseding "Safari is macOS only".
+Status: implemented and checked in the iOS 27.0 Simulator (2026-12-21); minimum iOS 26.0 (2026-12-22); not yet run on a device (M-13), not submitted. Decision of 2026-12-21 in `input/requirements.md`, superseding "Safari is macOS only".
 
 ## What was done
 
 - **Xcode project.** `safari/PWC Bridge/PWC Bridge.xcodeproj` gains the targets `PWC Bridge (iOS)` and `PWC Bridge Extension (iOS)`, written by hand after the converter's multiplatform output. The macOS targets, their settings and their files are unchanged, except that every target now names its product by id, because two products share each name. `--rebuild-project` was not used: with Xcode 27.3 it does nothing without `--force`, and with `--force` it regenerates the whole project in another layout and resets every edit of TASK-011 and TASK-016 (versions, deployment target, category, icons).
-- **iOS targets.** Bundle identifiers as on macOS (`au.com.bitcoininstitute.pwcbridge`, `….Extension`); `IPHONEOS_DEPLOYMENT_TARGET` 18.4; iPhone and iPad; `MARKETING_VERSION` 0.1.1, `CURRENT_PROJECT_VERSION` 1 (build numbers count per platform). The extension target shares `SafariWebExtensionHandler.swift`, `PWC Bridge Extension/Info.plist` and the files of `dist/safari` with the macOS one. The app's own files are in `safari/PWC Bridge/iOS (App)/`; it shares `Icon.png` and `Style.css` with the macOS app.
+- **iOS targets.** Bundle identifiers as on macOS (`au.com.bitcoininstitute.pwcbridge`, `….Extension`); `IPHONEOS_DEPLOYMENT_TARGET` 26.0 (see below); iPhone and iPad; `MARKETING_VERSION` 0.1.1, `CURRENT_PROJECT_VERSION` 1 (build numbers count per platform). The extension target shares `SafariWebExtensionHandler.swift`, `PWC Bridge Extension/Info.plist` and the files of `dist/safari` with the macOS one. The app's own files are in `safari/PWC Bridge/iOS (App)/`; it shares `Icon.png` and `Style.css` with the macOS app.
 - **App icon.** `node scripts/icons.mjs` renders `store/images/app-icon-ios-1024.png` (opaque, full square, no alpha channel) and copies it into the iOS `AppIcon`.
 - **Container app.** One page that says how to turn the extension on (Settings → Apps → Safari → Extensions, allow on all websites) and that the wallet must be on another device.
 - **Pairing page** (`src/ui/`). Where `runtime.getPlatformInfo()` reports `ios`, as Safari does on iPhone and iPad: the loopback relay is offered but not chosen, the page says to pair a wallet on another device, fields use 16px text so that Safari does not zoom the page, and the loopback option wraps beside its checkbox. Covered by an end-to-end test in `test/e2e/pairing.spec.ts`.
@@ -25,7 +25,7 @@ Also: the macOS scheme still builds, with the same bundle identifier, version 0.
 
 ## Not done, and open
 
-- **Safari 18.4 does not list the extension in the Simulator.** On an iOS 18.4 Simulator (22E238) the app runs and the system registers the extension (`pluginkit` lists it), but Settings → Apps → Safari → Extensions says "No extensions installed", also with a manifest reduced to name, version and action. So the cause is not a manifest key; whether it is the Simulator, the Xcode 27.3 build or iOS 18.4 itself is not known. Check on a device with iOS 18.x before listing 18.4 as the minimum; if Safari 18.4 does not load it, raise `IPHONEOS_DEPLOYMENT_TARGET` and the minimum in `input/requirements.md` to the oldest version that does.
+- **Safari on iOS 18.4 does not list the extension, so the minimum is iOS 26.0.** On an iOS 18.4 Simulator (22E238) the app runs and the system registers the extension (`pluginkit` lists it), but Settings → Apps → Safari → Extensions says "No extensions installed", also with a manifest reduced to name, version and action. So the cause is not a manifest key; whether it is the Simulator, the Xcode 27.3 build or iOS 18.4 itself is not known. On an iOS 26.0 Simulator (23A343) the same build is listed (only that was checked there; the whole flow ran on 27.0). `IPHONEOS_DEPLOYMENT_TARGET` is therefore 26.0. iOS 18.5 and later 18.x were not tried; lowering the minimum needs a device or simulator of that version that lists the extension.
 - **No device run.** Everything that depends on iOS suspending Safari (answers 2 and 3 below, M-13 steps 5 to 9) cannot be seen in the Simulator.
 - **No pairing over the public relay from iOS** was run: the Simulator session ended before it.
 - **iPad** was not run in the Simulator; that Safari on iPad reports `ios` rests on WebKit's behaviour, not on a test.
@@ -100,7 +100,7 @@ Settings for the iOS targets:
 |---|---|
 | App bundle ID | `au.com.bitcoininstitute.pwcbridge`, the same as macOS (needed for universal purchase) |
 | Extension bundle ID | `au.com.bitcoininstitute.pwcbridge.Extension` |
-| `IPHONEOS_DEPLOYMENT_TARGET` | 18.4: Safari's version follows iOS, and `MessageSender.documentId` needs Safari 18.4 |
+| `IPHONEOS_DEPLOYMENT_TARGET` | 18.4: Safari's version follows iOS, and `MessageSender.documentId` needs Safari 18.4 (set to 26.0 on 2026-12-22, see "Not done, and open") |
 | Devices | iPhone and iPad |
 | `MARKETING_VERSION` / `CURRENT_PROJECT_VERSION` | As TASK-016 step 3: equal to the manifest's `version`; the build number grows with every upload |
 | `AppIcon` | iOS takes a single 1024×1024 image, which must be opaque, with no alpha channel, and fill the whole square (iOS applies the rounded mask). `store/images/app-icon-1024.png` cannot be used: it is the macOS icon, an 824-pixel body on a transparent canvas. Add a second render to `scripts/icons.mjs`, e.g. `store/images/app-icon-ios-1024.png`, with a solid background and no margin |

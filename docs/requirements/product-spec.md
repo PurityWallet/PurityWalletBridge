@@ -54,7 +54,7 @@ The extension displays nothing inside web pages; approval happens only in the wa
 | 2 | Firefox 153 and later (`dist/firefox`) | Implemented, automated tests pass, awaiting manual acceptance |
 | 3 | Safari 18.4 and later, macOS (`dist/safari`, Xcode wrapper project `safari/`) | Accepted (2026-12-17, macOS, M-12); submitted to the Mac App Store for review on 2026-12-17 (TASK-016) |
 | 4 | Edge (uses `dist/chrome`) | Accepted (2026-12-11, Windows, through a public relay with a wallet on another computer) |
-| 5 | Safari on iOS and iPadOS 18.4 and later (iOS targets of the same wrapper project); only a wallet on another device, through a public relay | Implemented, checked in the iOS 27.0 Simulator (2026-12-21); device acceptance (M-13) and Safari 18.4 open, see `docs/tasks/TASK-017.md` |
+| 5 | Safari on iOS and iPadOS 26.0 and later (iOS targets of the same wrapper project); only a wallet on another device, through a public relay | Implemented, checked in the iOS 27.0 Simulator (2026-12-21); device acceptance (M-13) open, see `docs/tasks/TASK-017.md` |
 
 Release: after a `v<version>` tag is pushed and CI tests pass, `dist/chrome` and `dist/firefox` are zipped as `pwc-bridge-chrome-v<version>.zip` and `pwc-bridge-firefox-v<version>.zip` and kept as one artifact of the Buildkite build; the user downloads it and publishes the zips as a GitHub Release by hand. Chrome and Edge load it with "Load unpacked"; the Firefox zip is not signed by Mozilla, so release Firefox can only load it as a temporary add-on. The user builds the Safari version with Xcode on a Mac.
 

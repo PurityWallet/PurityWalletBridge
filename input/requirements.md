@@ -14,7 +14,7 @@ A browser extension, **PWC Bridge**, that lets web pages use PWC wallets such as
 
 - All browsers share one repository and one codebase, packaged per browser into `dist/<browser>`.
 - Phases: 1. Chrome/Edge (Manifest V3); 2. Firefox; 3. Safari (Xcode wrapper, certificates kept out of the repository); 4. Edge; 5. Safari on iOS and iPadOS (iOS targets in the same Xcode wrapper). Phase 1 has passed acceptance; phases 2, 3 and 4 proceed in parallel; phase 5 was added on 2026-12-21.
-- Minimum versions: Chrome / Edge 116, Firefox 153, Safari 18.4 (macOS 13 and later; iOS and iPadOS 18.4 and later). Edge uses the Chrome build directly.
+- Minimum versions: Chrome / Edge 116, Firefox 153, Safari 18.4 (macOS 13 and later), and iOS and iPadOS 26.0 for Safari on iPhone and iPad. Edge uses the Chrome build directly.
 - Do not modify pwc-spec or `pwc-client-js`. If the spec or the library lacks an interface or has a defect, stop and report it; do not work around it in the extension.
 - No features beyond the requirements (own wallet, asset display, transaction-building UI, etc.).
 
@@ -92,4 +92,5 @@ Steps are in `docs/manual-tests.md`.
 | 2026-12-17 | The Safari wrapper app's bundle identifier is `au.com.bitcoininstitute.pwcbridge` (the extension: `au.com.bitcoininstitute.pwcbridge.Extension`), superseding `com.puritywallet.bridge` of 2026-12-11 |
 | 2026-12-17 | The Mac App Store version is not distributed in France or China mainland |
 | 2026-12-17 | CI does not create the GitHub Release: on a tag it only zips the packages as an artifact of the Buildkite build, and the user creates the Release by hand. GitHub declines a `contents: write` token for Buildkite's GitHub App, and CI keeps no personal access token |
-| 2026-12-21 | Safari also ships on iOS and iPadOS 18.4 and later, superseding 2026-12-11 "Safari is macOS only": the same wrapper project gains iOS targets with the same bundle identifiers, listed as the iOS platform of the same App Store Connect app. Only a wallet on another device, through a public relay, is supported there; a wallet on the same iPhone waits for pwc-spec (open item O-9). See `docs/tasks/TASK-017.md` |
+| 2026-12-21 | Safari also ships on iOS and iPadOS, superseding 2026-12-11 "Safari is macOS only": the same wrapper project gains iOS targets with the same bundle identifiers, listed as the iOS platform of the same App Store Connect app. Only a wallet on another device, through a public relay, is supported there; a wallet on the same iPhone waits for pwc-spec (open item O-9). See `docs/tasks/TASK-017.md` |
+| 2026-12-22 | The minimum for Safari on iPhone and iPad is iOS and iPadOS 26.0: Safari on iOS 18.4 did not list the extension in the Simulator, also with a minimal manifest, and Safari on iOS 26.0 did. iOS 18.5 and later 18.x were not tried. The manifest's `strict_min_version` stays 18.4, which macOS uses |
