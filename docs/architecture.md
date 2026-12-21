@@ -90,7 +90,7 @@ The extension requests no `storage` permission and uses no `localStorage` or coo
 |---|---|---|---|
 | Background | `service_worker` (module) | `scripts` (module, event page) | `scripts` (module, non-persistent page): in Safari 27.2, `new WebSocket()` in an extension service worker deadlocks its WebContent process |
 | Minimum version | `minimum_chrome_version: 116` | `gecko.strict_min_version: 153.0` | `safari.strict_min_version: 18.4` |
-| Other | — | Fixed extension ID `pwc-bridge@puritywallet` (IndexedDB is kept per ID); `data_collection_permissions: none`; extension page CSP is `script-src 'self'` without the default `upgrade-insecure-requests`, so the loopback relay at `ws://127.0.0.1` can be reached | Xcode wrapper project `safari/` wraps `dist/safari`; signing certificates stay out of the repository |
+| Other | — | Fixed extension ID `pwc-bridge@puritywallet` (IndexedDB is kept per ID); `data_collection_permissions: none`; extension page CSP is `script-src 'self'` without the default `upgrade-insecure-requests`, so the loopback relay at `ws://127.0.0.1` can be reached | Xcode wrapper project `safari/` wraps `dist/safari`, with targets for macOS and for iOS and iPadOS; on iPhone and iPad the pairing page does not choose the loopback relay (`runtime.getPlatformInfo()` reports `ios`), and `windows.update` is not supported, so returning to the browser only switches tabs; signing certificates stay out of the repository |
 - `pwc-client-js` is referenced from the submodule source via `file:vendor/pwc-spec/pwc-client-js` in `package.json`; its `@noble/*` dependencies are installed at the library's own versions.
 - Browser differences live only in `platform/<browser>/`; `src/` is shared.
 

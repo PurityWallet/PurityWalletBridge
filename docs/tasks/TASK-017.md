@@ -1,6 +1,38 @@
-# TASK-017 Safari on iOS and iPadOS (assessment)
+# TASK-017 Safari on iOS and iPadOS
 
-Status: proposed, not started. This is a written assessment. It does not change the decision of 2026-12-11 that Safari is macOS only (`input/requirements.md`, section 8); the user decides whether to start it after reading it. It does not block TASK-016.
+Status: implemented and checked in the iOS 27.0 Simulator (2026-12-21); not yet run on a device (M-13), not yet loaded by Safari 18.4, not submitted. Decision of 2026-12-21 in `input/requirements.md`, superseding "Safari is macOS only".
+
+## What was done
+
+- **Xcode project.** `safari/PWC Bridge/PWC Bridge.xcodeproj` gains the targets `PWC Bridge (iOS)` and `PWC Bridge Extension (iOS)`, written by hand after the converter's multiplatform output. The macOS targets, their settings and their files are unchanged, except that every target now names its product by id, because two products share each name. `--rebuild-project` was not used: with Xcode 27.3 it does nothing without `--force`, and with `--force` it regenerates the whole project in another layout and resets every edit of TASK-011 and TASK-016 (versions, deployment target, category, icons).
+- **iOS targets.** Bundle identifiers as on macOS (`au.com.bitcoininstitute.pwcbridge`, `….Extension`); `IPHONEOS_DEPLOYMENT_TARGET` 18.4; iPhone and iPad; `MARKETING_VERSION` 0.1.1, `CURRENT_PROJECT_VERSION` 1 (build numbers count per platform). The extension target shares `SafariWebExtensionHandler.swift`, `PWC Bridge Extension/Info.plist` and the files of `dist/safari` with the macOS one. The app's own files are in `safari/PWC Bridge/iOS (App)/`; it shares `Icon.png` and `Style.css` with the macOS app.
+- **App icon.** `node scripts/icons.mjs` renders `store/images/app-icon-ios-1024.png` (opaque, full square, no alpha channel) and copies it into the iOS `AppIcon`.
+- **Container app.** One page that says how to turn the extension on (Settings → Apps → Safari → Extensions, allow on all websites) and that the wallet must be on another device.
+- **Pairing page** (`src/ui/`). Where `runtime.getPlatformInfo()` reports `ios`, as Safari does on iPhone and iPad: the loopback relay is offered but not chosen, the page says to pair a wallet on another device, fields use 16px text so that Safari does not zoom the page, and the loopback option wraps beside its checkbox. Covered by an end-to-end test in `test/e2e/pairing.spec.ts`.
+- No change to the manifest, the background or the protocol code.
+
+## Checked in the Simulator
+
+iPhone 18 Pro, iOS 27.0, Xcode 27.3, with the demo wallet of pwc-spec on the Mac (the Simulator shares the Mac's loopback interface, so the loopback relay stands in for a relay both sides reach):
+
+- the app installs and shows its page; Settings → Apps → Safari → Extensions lists PWC Bridge, with "Allow Extension" and "All Websites: Allow";
+- PWC Bridge appears in Safari's page menu, and tapping it opens the extension page in a tab (`action.onClicked`, `tabs.create`);
+- the pairing page shows the iPhone wording, with the loopback relay not chosen;
+- pairing: the link and QR code appear, "Copy link" fills the clipboard, the six digits match the wallet's, and the wallet is listed after confirming;
+- test page (`http://localhost`): Find Providers announces the wallet (`world: "MAIN"` and the module background work), Request permissions reaches the wallet as a request of the website, List wallets and accounts returns the accounts.
+
+Also: the macOS scheme still builds, with the same bundle identifier, version 0.1.1 (2) and minimum macOS 13.0; type checking, 49 unit tests and the 33 Chromium end-to-end tests pass.
+
+## Not done, and open
+
+- **Safari 18.4 does not list the extension in the Simulator.** On an iOS 18.4 Simulator (22E238) the app runs and the system registers the extension (`pluginkit` lists it), but Settings → Apps → Safari → Extensions says "No extensions installed", also with a manifest reduced to name, version and action. So the cause is not a manifest key; whether it is the Simulator, the Xcode 27.3 build or iOS 18.4 itself is not known. Check on a device with iOS 18.x before listing 18.4 as the minimum; if Safari 18.4 does not load it, raise `IPHONEOS_DEPLOYMENT_TARGET` and the minimum in `input/requirements.md` to the oldest version that does.
+- **No device run.** Everything that depends on iOS suspending Safari (answers 2 and 3 below, M-13 steps 5 to 9) cannot be seen in the Simulator.
+- **No pairing over the public relay from iOS** was run: the Simulator session ended before it.
+- **iPad** was not run in the Simulator; that Safari on iPad reports `ios` rests on WebKit's behaviour, not on a test.
+- **Store**: iPhone and iPad screenshots, the screen recording, and the submission (step 6 below) are left to do. The listing text is in `store/listing.md`.
+- Open item O-9 (a wallet on the same iPhone) is recorded in `docs/requirements/product-spec.md`.
+
+The rest of this file is the assessment of 2026-12-17 that led to the decision.
 
 ## Conclusion
 
@@ -96,27 +128,17 @@ Check the sizes on Apple's "Screenshot specifications" page when uploading, as t
 - App Review notes: how to enable the extension on iOS; that the reviewer needs the demo wallet on a Mac or PC (`store/review-notes.md` should get an iOS section); a screen recording made on an iPhone.
 - The section header "Mac App Store (App Store Connect)" becomes "App Store (App Store Connect): macOS and iOS".
 
-## Proposed open item
+## Open item
 
-To add to section 7 of `docs/requirements/product-spec.md` if this task starts:
+Recorded in section 7 of `docs/requirements/product-spec.md`:
 
 | ID | Problem | Impact | Needed |
 |---|---|---|---|
 | O-9 | Relays do not store PWC events, and an iOS app cannot stay connected in the background; `pwc-client-js` implements none of PWC-TRANSPORT-MOBILE (`wake_url`, `return`), and BROWSER bridge mode does not use it | A wallet on the same iPhone as Safari can neither pair nor answer requests | pwc-spec defines how a browser extension reaches a wallet on the same phone (offline delivery, or wake and return for bridge mode), and the library implements it |
 
-## Manual test to add (M-13 Safari on iOS and iPadOS)
+## Manual test
 
-To add to `docs/manual-tests.md` if this task starts. Run on the oldest supported iOS (18.4) if a device has it, and on the current one.
-
-1. Build the iOS target in Xcode onto an iPhone; in Settings → Apps → Safari → Extensions, turn on PWC Bridge and allow it on all websites.
-2. Pairing with a wallet on a Mac: on the extension page, leave the local option unchecked, keep `wss://relay.bitcoinpurity.org`, Start pairing, Copy link; paste it in the wallet on the Mac (Universal Clipboard), compare digits as in M-1. The wallet must listen on the public relay (see M-8).
-3. Pairing with a wallet on another phone: scan the QR code shown on the iPhone.
-4. Test page: the iPhone cannot open the Mac's `http://localhost`, and over plain http on the Mac's LAN address the extension refuses the page (only https, or http on this device, is served). `examples/test-page/serve.mjs` serves only http on `127.0.0.1`, so put an https reverse proxy or tunnel in front of it (for example `caddy reverse-proxy --from <mac-name>.local --to 127.0.0.1:8080`, with Caddy's local CA trusted on the iPhone under Settings → General → About → Certificate Trust Settings), or copy `index.html` and `page.js` to any https host. Then repeat M-2.
-5. Approval while away: Request permissions, lock the iPhone or switch to another app for more than 60 seconds, approve in the wallet, come back to Safari. Expected: the test page shows the completed Operation. If its log instead shows `operation.get failed` with `PROVIDER_UNAVAILABLE` (the test page stops polling at the first error), click List wallets and accounts: it succeeds without reloading the page, which shows that the permission was granted and the extension recovered. (Clicking Request permissions again would not show it: the test page sends a new `idempotency_key` on every click, so the wallet prompts again.) In both cases the relay connection comes back without restarting Safari. Note the time to the first answer.
-6. Background unloaded: close every tab that used the wallet, leave Safari for several minutes, open the test page again, then repeat the reads of M-2. Expected: no re-pairing.
-7. M-10 on iOS: request permissions, switch to another tab before approving on the other device. Expected: Safari switches back to the requesting tab.
-8. Same iPhone (expected to fail; record what happens): pair with a wallet on the iPhone by copying the link, then send a read and a prompting request.
-9. iPad: repeat 2, 4 and 5; then repeat 8 with Safari and the wallet in Split View.
+M-13 in `docs/manual-tests.md`.
 
 ## Steps and effort
 
