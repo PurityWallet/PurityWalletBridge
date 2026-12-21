@@ -20,6 +20,20 @@ h2 {
 [hidden] {
   display: none !important;
 }
+/* What is said on a phone or tablet instead (ui.ts). */
+body:not(.handheld) .handheld,
+body.handheld .desktop {
+  display: none;
+}
+/* Safari on a phone zooms the page when a field with text smaller than 16px gets the focus. */
+body.handheld input[type="text"],
+body.handheld textarea {
+  font-size: 16px;
+}
+/* On a narrow screen the text of the loopback option wraps beside its checkbox, not below it. */
+body.handheld label.row span {
+  flex: 1 1 12rem;
+}
 .lead,
 .hint {
   color: GrayText;

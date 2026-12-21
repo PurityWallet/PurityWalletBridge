@@ -47,8 +47,20 @@
                 },
               ],
             },
-            { "path": "Icon.png", "target-membership": [ "PWC Bridge/resources" ] },
-            { "path": "Style.css", "target-membership": [ "PWC Bridge/resources" ] },
+            {
+              "path": "Icon.png",
+              "target-membership": [
+                "PWC Bridge (iOS)/resources",
+                "PWC Bridge/resources",
+              ],
+            },
+            {
+              "path": "Style.css",
+              "target-membership": [
+                "PWC Bridge (iOS)/resources",
+                "PWC Bridge/resources",
+              ],
+            },
             { "path": "Script.js", "target-membership": [ "PWC Bridge/resources" ] },
           ],
         },
@@ -62,26 +74,139 @@
           "path": "<PROJECT>/PWC Bridge Extension",
           "name": "Resources",
           "children": [
-            { "path": "../../../dist/safari/ui.js", "target-membership": [ "PWC Bridge Extension/resources" ] },
-            { "path": "../../../dist/safari/background.js", "target-membership": [ "PWC Bridge Extension/resources" ] },
-            { "path": "../../../dist/safari/THIRD_PARTY_LICENSES.txt", "target-membership": [ "PWC Bridge Extension/resources" ] },
-            { "path": "../../../dist/safari/ui.html", "target-membership": [ "PWC Bridge Extension/resources" ] },
-            { "path": "../../../dist/safari/inpage.js", "target-membership": [ "PWC Bridge Extension/resources" ] },
-            { "path": "../../../dist/safari/ui.css", "target-membership": [ "PWC Bridge Extension/resources" ] },
-            { "path": "../../../dist/safari/icons", "target-membership": [ "PWC Bridge Extension/resources" ] },
-            { "path": "../../../dist/safari/manifest.json", "target-membership": [ "PWC Bridge Extension/resources" ] },
-            { "path": "../../../dist/safari/content.js", "target-membership": [ "PWC Bridge Extension/resources" ] },
+            {
+              "path": "../../../dist/safari/ui.js",
+              "target-membership": [
+                "PWC Bridge Extension (iOS)/resources",
+                "PWC Bridge Extension/resources",
+              ],
+            },
+            {
+              "path": "../../../dist/safari/background.js",
+              "target-membership": [
+                "PWC Bridge Extension (iOS)/resources",
+                "PWC Bridge Extension/resources",
+              ],
+            },
+            {
+              "path": "../../../dist/safari/THIRD_PARTY_LICENSES.txt",
+              "target-membership": [
+                "PWC Bridge Extension (iOS)/resources",
+                "PWC Bridge Extension/resources",
+              ],
+            },
+            {
+              "path": "../../../dist/safari/ui.html",
+              "target-membership": [
+                "PWC Bridge Extension (iOS)/resources",
+                "PWC Bridge Extension/resources",
+              ],
+            },
+            {
+              "path": "../../../dist/safari/inpage.js",
+              "target-membership": [
+                "PWC Bridge Extension (iOS)/resources",
+                "PWC Bridge Extension/resources",
+              ],
+            },
+            {
+              "path": "../../../dist/safari/ui.css",
+              "target-membership": [
+                "PWC Bridge Extension (iOS)/resources",
+                "PWC Bridge Extension/resources",
+              ],
+            },
+            {
+              "path": "../../../dist/safari/icons",
+              "target-membership": [
+                "PWC Bridge Extension (iOS)/resources",
+                "PWC Bridge Extension/resources",
+              ],
+            },
+            {
+              "path": "../../../dist/safari/manifest.json",
+              "target-membership": [
+                "PWC Bridge Extension (iOS)/resources",
+                "PWC Bridge Extension/resources",
+              ],
+            },
+            {
+              "path": "../../../dist/safari/content.js",
+              "target-membership": [
+                "PWC Bridge Extension (iOS)/resources",
+                "PWC Bridge Extension/resources",
+              ],
+            },
           ],
         },
-        { "path": "SafariWebExtensionHandler.swift", "target-membership": [ "PWC Bridge Extension/compile-sources" ] },
+        {
+          "path": "SafariWebExtensionHandler.swift",
+          "target-membership": [
+            "PWC Bridge Extension (iOS)/compile-sources",
+            "PWC Bridge Extension/compile-sources",
+          ],
+        },
         { "path": "Info.plist" },
+      ],
+    }, {
+      "kind": "group",
+      "path": "iOS (App)",
+      "children": [
+        { "path": "AppDelegate.swift", "target-membership": [ "PWC Bridge (iOS)/compile-sources" ] },
+        { "path": "SceneDelegate.swift", "target-membership": [ "PWC Bridge (iOS)/compile-sources" ] },
+        { "path": "ViewController.swift", "target-membership": [ "PWC Bridge (iOS)/compile-sources" ] },
+        {
+          "kind": "variant-group",
+          "name": "LaunchScreen.storyboard",
+          "target-membership": [
+            "PWC Bridge (iOS)/resources",
+          ],
+          "children": [
+            {
+              "path": "Base.lproj/LaunchScreen.storyboard",
+            },
+          ],
+        }, {
+          "kind": "variant-group",
+          "name": "Main.storyboard",
+          "target-membership": [
+            "PWC Bridge (iOS)/resources",
+          ],
+          "children": [
+            {
+              "path": "Base.lproj/Main.storyboard",
+            },
+          ],
+        },
+        { "path": "Assets.xcassets", "target-membership": [ "PWC Bridge (iOS)/resources" ] },
+        { "path": "Info.plist" },
+        {
+          "kind": "group",
+          "path": "Resources",
+          "children": [
+            {
+              "kind": "variant-group",
+              "name": "Main.html",
+              "target-membership": [
+                "PWC Bridge (iOS)/resources",
+              ],
+              "children": [
+                {
+                  "path": "Base.lproj/Main.html",
+                },
+              ],
+            },
+          ],
+        },
       ],
     }, {
       "kind": "group",
       "name": "Products",
       "children": [
         { "path": "<PRODUCTS>/PWC Bridge.app", "id": "71ED91E430D3A2B700542AE6", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/PWC Bridge.app", "id": "71B2157030D8A4DD00956EE0", "type": "wrapper.application", "index": false },
         { "path": "<PRODUCTS>/PWC Bridge Extension.appex", "id": "71ED91FF30D3A2B800542AE6", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "PWC Bridge/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" } ] },
+        { "path": "<PRODUCTS>/PWC Bridge Extension.appex", "id": "71B2158E30D8A4DD00956EE0", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "PWC Bridge (iOS)/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" } ] },
       ],
     },
   ],
@@ -89,7 +214,7 @@
     {
       "name": "PWC Bridge",
       "id": "71ED91E330D3A2B700542AE6",
-      "product": "Products/PWC Bridge.app",
+      "product": "id:71ED91E430D3A2B700542AE6",
       "product-type": "application",
       "dependencies": [
         "PWC Bridge Extension",
@@ -146,7 +271,7 @@
     }, {
       "name": "PWC Bridge Extension",
       "id": "71ED91FE30D3A2B800542AE6",
-      "product": "Products/PWC Bridge Extension.appex",
+      "product": "id:71ED91FF30D3A2B800542AE6",
       "product-type": "app-extension",
       "build-phases": [
         "compile-sources",
@@ -181,6 +306,101 @@
         "SWIFT_EMIT_LOC_STRINGS": "YES",
         "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
         "SWIFT_VERSION": "5.0",
+      },
+    }, {
+      "name": "PWC Bridge (iOS)",
+      "id": "71B2156F30D8A4DD00956EE0",
+      "product": "id:71B2157030D8A4DD00956EE0",
+      "product-type": "application",
+      "dependencies": [
+        "PWC Bridge Extension (iOS)",
+      ],
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+        {
+          "kind": "copy",
+          "name": "Embed Foundation Extensions",
+          "bundle-base-path": "plugins-directory",
+        },
+      ],
+      "build-settings": {
+        "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
+        "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
+        "CODE_SIGN_STYLE": "Automatic",
+        "CURRENT_PROJECT_VERSION": "1",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "iOS (App)/Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName": "PWC Bridge",
+        "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
+        "INFOPLIST_KEY_UILaunchStoryboardName": "LaunchScreen",
+        "INFOPLIST_KEY_UIMainStoryboardFile": "Main",
+        "INFOPLIST_KEY_UISupportedInterfaceOrientations": "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
+        "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad": "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
+        "IPHONEOS_DEPLOYMENT_TARGET": "18.4",
+        "LD_RUNPATH_SEARCH_PATHS": [
+          "$(inherited)",
+          "@executable_path/Frameworks",
+        ],
+        "MARKETING_VERSION": "0.1.1",
+        "OTHER_LDFLAGS": [
+          "-framework",
+          "SafariServices",
+          "-framework",
+          "WebKit",
+        ],
+        "PRODUCT_BUNDLE_IDENTIFIER": "au.com.bitcoininstitute.pwcbridge",
+        "PRODUCT_NAME": "PWC Bridge",
+        "SDKROOT": "iphoneos",
+        "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
+        "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
+        "SWIFT_DEFAULT_ACTOR_ISOLATION": "MainActor",
+        "SWIFT_EMIT_LOC_STRINGS": "YES",
+        "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
+        "SWIFT_VERSION": "5.0",
+        "TARGETED_DEVICE_FAMILY": "1,2",
+        "VALIDATE_PRODUCT[config=Release]": "YES",
+      },
+    }, {
+      "name": "PWC Bridge Extension (iOS)",
+      "id": "71B2158D30D8A4DD00956EE0",
+      "product": "id:71B2158E30D8A4DD00956EE0",
+      "product-type": "app-extension",
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+      "build-settings": {
+        "CODE_SIGN_STYLE": "Automatic",
+        "CURRENT_PROJECT_VERSION": "1",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "PWC Bridge Extension/Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName": "PWC Bridge Extension",
+        "INFOPLIST_KEY_NSHumanReadableCopyright": "",
+        "IPHONEOS_DEPLOYMENT_TARGET": "18.4",
+        "LD_RUNPATH_SEARCH_PATHS": [
+          "$(inherited)",
+          "@executable_path/Frameworks",
+          "@executable_path/../../Frameworks",
+        ],
+        "MARKETING_VERSION": "0.1.1",
+        "OTHER_LDFLAGS": [
+          "-framework",
+          "SafariServices",
+        ],
+        "PRODUCT_BUNDLE_IDENTIFIER": "au.com.bitcoininstitute.pwcbridge.Extension",
+        "PRODUCT_NAME": "PWC Bridge Extension",
+        "SDKROOT": "iphoneos",
+        "SKIP_INSTALL": "YES",
+        "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
+        "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
+        "SWIFT_EMIT_LOC_STRINGS": "YES",
+        "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
+        "SWIFT_VERSION": "5.0",
+        "TARGETED_DEVICE_FAMILY": "1,2",
+        "VALIDATE_PRODUCT[config=Release]": "YES",
       },
     },
   ],
