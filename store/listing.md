@@ -161,6 +161,28 @@ Keywords (100 characters at most, comma separated):
 
 **Export compliance** (encryption): the app uses encryption, with standard algorithms only (secp256k1 key agreement, ChaCha20, SHA-256 and HMAC, from the `@noble` packages), to encrypt its messages to the user's wallet. It is not proprietary encryption. App Store Connect then asks about distribution in France: see the open decisions in `docs/tasks/TASK-016.md`.
 
+**iOS and iPadOS** (the iOS platform of the same app record; steps in `docs/tasks/TASK-017.md`). The fields above carry over, except:
+
+Promotional text:
+
+> Lets websites in Safari use the PWC wallet you pair on another device, such as PurityWallet on your computer. Every request is approved in your wallet.
+
+Description: as above, with "HOW IT WORKS" replaced by:
+
+> 1. Open the PWC Bridge app, then turn on the extension in Settings > Apps > Safari > Extensions and allow it on all websites.
+> 2. In Safari, open the page menu, tap PWC Bridge and pair a wallet. The wallet must be on another device, such as your computer or another phone, and connects through a public relay: a wallet app on the same iPhone or iPad cannot answer while Safari is in front. To pair, scan the QR code with the wallet, or copy the link and paste it into the wallet. Then check that the extension and the wallet show the same six digits.
+> 3. Websites that support PWC (Purity Wallet Connect) can now find your wallet. A website asks for permission first, for example to read balances or to sign a transaction, and every request appears in your wallet, which names the website that sent it.
+
+and "(or http on this Mac)" replaced by "(or http on this device)".
+
+| Field | Value |
+|---|---|
+| App icon | `store/images/app-icon-ios-1024.png` (already in the iOS `AppIcon`) |
+| Screenshots, iPhone 6.9" | 1320×2868 or 1290×2796, to be taken on a device or in the Simulator |
+| Screenshots, iPad 13" | 2064×2752 or 2048×2732, to be taken on a device or in the Simulator |
+
+App Review notes for iOS: as below, with the way to enable it replaced by "open the app, then Settings > Apps > Safari > Extensions > PWC Bridge, and allow it on all websites", and add: "On iPhone and iPad the wallet must run on another device; to test, run the demo wallet on a Mac with a public relay, as the testing instructions describe."
+
 **App Review information**
 
 - Sign-in required: No.

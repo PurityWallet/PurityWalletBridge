@@ -18,5 +18,6 @@
 | [TASK-012](TASK-012.md) | Edge | 4 | Passed |
 | [TASK-015](TASK-015.md) | List on the Chrome Web Store, Edge Add-ons, AMO | — | Chrome Web Store: 0.1.1 listed (recorded 2026-12-19); AMO: 0.1.1 listed (recorded 2026-12-21); Edge Add-ons not submitted |
 | [TASK-016](TASK-016.md) | List Safari on the Mac App Store | — | Submitted for App Review (0.1.0, 2026-12-17); waiting for the result |
+| [TASK-017](TASK-017.md) | Safari on iOS and iPadOS (a wallet on another device only) | 5 | Implemented, checked in the iOS 27.0 Simulator; device acceptance (M-13) and App Store submission open |
 
 Open items (needing pwc-spec or wallet cooperation) are in section 7 of `docs/requirements/product-spec.md`.

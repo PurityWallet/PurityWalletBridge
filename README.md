@@ -2,7 +2,7 @@
 
 A PWC browser extension working in the **bridge mode** of PWC-TRANSPORT-BROWSER v0.2.0: the extension holds no wallet itself; instead it pairs with the wallet as a REMOTE Client acting as a delegator, and forwards each website's requests to the wallet as delegated requests. All approvals happen in the wallet.
 
-- Browsers: Chrome / Edge 116 and later (accepted), Firefox 153 and later (awaiting manual acceptance), Safari 18.4 and later on macOS (accepted, see [TASK-011](docs/tasks/TASK-011.md)).
+- Browsers: Chrome / Edge 116 and later (accepted), Firefox 153 and later (awaiting manual acceptance), Safari 18.4 and later on macOS (accepted, see [TASK-011](docs/tasks/TASK-011.md)), Safari on iOS and iPadOS 26.0 and later (checked in the Simulator only, and only with a wallet on another device, see [TASK-017](docs/tasks/TASK-017.md)).
 - Wallets: PurityWallet Desktop ([PurityWalletPC](https://github.com/PurityWallet/PurityWalletPC)) 1.2.2 and later, which added Allow browser extensions; PurityWallet mobile ([PurityWallet](https://github.com/PurityWallet/PurityWallet)) 1.2.1 and later, which added delegator pairings and connects through a public relay only.
 - Protocol library: `pwc-client-js` from [pwc-spec](https://github.com/BitcoinPurity/pwc-spec), included as the submodule `vendor/pwc-spec`, pinned at commit `015a81eae7f5eceaa33ff14b133d5ce16f65d5b2`, unmodified.
 
@@ -33,7 +33,7 @@ Chrome / Edge:
 
 Firefox: open `about:debugging#/runtime/this-firefox`, click "Load Temporary Add-on…", and select `dist/firefox/manifest.json`. The extension is not signed by Mozilla, so it must be loaded again after Firefox restarts.
 
-Safari: run `npm run build`, then open `safari/PWC Bridge/PWC Bridge.xcodeproj` in Xcode on a Mac and run the `PWC Bridge` scheme; the wrapper project references `dist/safari`. See [TASK-011](docs/tasks/TASK-011.md).
+Safari: run `npm run build`, then open `safari/PWC Bridge/PWC Bridge.xcodeproj` in Xcode on a Mac and run the `PWC Bridge` scheme; the wrapper project references `dist/safari`. See [TASK-011](docs/tasks/TASK-011.md). For iPhone and iPad, run the `PWC Bridge (iOS)` scheme on a simulator or a device, then turn the extension on in Settings → Apps → Safari → Extensions and allow it on all websites.
 
 ## Pairing
 

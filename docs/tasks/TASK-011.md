@@ -2,7 +2,7 @@
 
 Status: done. Wrapper project `safari/` committed; M-12 passed on 2026-12-17 (macOS 27.2.1, Safari 27.2, Xcode 27.3)
 
-- `platform/safari/manifest.json`, output `dist/safari`; minimum Safari 18.4 (`MessageSender.documentId`), macOS only.
+- `platform/safari/manifest.json`, output `dist/safari`; minimum Safari 18.4 (`MessageSender.documentId`). This task covers macOS; the iOS targets of the same project are TASK-017.
 - The wrapper project lives in `safari/PWC Bridge/` and references `dist/safari` without copying the extension files, so run `npm run build` before building in Xcode. Signing certificates and team IDs stay out of the repository. It was generated from the repository root with:
 
 ```bash
