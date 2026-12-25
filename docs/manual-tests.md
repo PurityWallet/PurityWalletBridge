@@ -43,8 +43,6 @@ npm run test:e2e         # Build the extension and run end-to-end tests
 
 ## 3. Manual tests (integration with PurityWallet)
 
-Use only testnet or regtest test wallets; do not sign or broadcast any real transaction.
-
 Preparation:
 
 1. `npm ci && npm run build`; in `chrome://extensions`, turn on Developer mode, then "Load unpacked" and select `dist/chrome`.
@@ -139,4 +137,20 @@ Expected: same as Chrome.
 2. Safari Settings → Extensions: enable PWC Bridge and allow it to access all websites.
 3. Repeat M-1, M-2, M-10.
 
-Expected: same as Chrome. In particular, confirm that the extension can reach the loopback relay at `ws://127.0.0.1` (M-1), and that Safari comes back to the front after a wallet prompt is handled (M-10).
+Expected: same as Chrome. In particular, confirm that the extension can reach the loopback relay at `ws://127.0.0.1` (M-1), and that Safari comes back to the front after a wallet prompt is handled (M-10). (Passed on 2026-12-17 on macOS 27.2.1 with Safari 27.2 and a wallet on the same Mac through the loopback relay.)
+
+### M-13 Safari on iOS and iPadOS
+
+Run on a device: the Simulator does not suspend Safari, and it reaches the Mac's loopback relay, which a device cannot. Run on iOS 26.0 if a device has it, and on the current iOS. Only a wallet on another device is supported (open item O-9).
+
+1. `npm run build`, then in Xcode run the `PWC Bridge (iOS)` scheme on an iPhone (select your team for both iOS targets, and do not commit it); in Settings → Apps → Safari → Extensions, turn on PWC Bridge and allow it on all websites.
+2. Pairing with a wallet on a Mac: on the extension page, leave the local option unchecked, keep `wss://relay.bitcoinpurity.org`, Start pairing, Copy link; paste it in the wallet on the Mac (Universal Clipboard), compare digits as in M-1. The wallet must listen on the public relay (see M-8).
+3. Pairing with a wallet on another phone: scan the QR code shown on the iPhone.
+4. Test page: the iPhone cannot open the Mac's `http://localhost`, and over plain http on the Mac's LAN address the extension refuses the page (only https, or http on this device, is served). `examples/test-page/serve.mjs` serves only http on `127.0.0.1`, so put an https reverse proxy or tunnel in front of it (for example `caddy reverse-proxy --from <mac-name>.local --to 127.0.0.1:8080`, with Caddy's local CA trusted on the iPhone under Settings → General → About → Certificate Trust Settings), or copy `index.html` and `page.js` to any https host. Then repeat M-2.
+5. Approval while away: Request permissions, lock the iPhone or switch to another app for more than 60 seconds, approve in the wallet, come back to Safari. Expected: the test page shows the completed Operation. If its log instead shows `operation.get failed` with `PROVIDER_UNAVAILABLE` (the test page stops polling at the first error), click List wallets and accounts: it succeeds without reloading the page, which shows that the permission was granted and the extension recovered. (Clicking Request permissions again would not show it: the test page sends a new `idempotency_key` on every click, so the wallet prompts again.) In both cases the relay connection comes back without restarting Safari. Note the time to the first answer.
+6. Background unloaded: close every tab that used the wallet, leave Safari for several minutes, open the test page again, then repeat the reads of M-2. Expected: no re-pairing.
+7. M-10 on iOS: request permissions, switch to another tab before approving on the other device. Expected: Safari switches back to the requesting tab.
+8. Same iPhone (expected to fail; record what happens): pair with a wallet on the iPhone by copying the link, then send a read and a prompting request.
+9. iPad: repeat 2, 4 and 5; then repeat 8 with Safari and the wallet in Split View.
+
+Expected: steps 2 to 7 pass; step 8 fails as described in `docs/tasks/TASK-017.md`. (Not yet run on a device. In the iOS 27.0 Simulator on 2026-12-21, step 1 passed, a pairing with the demo wallet on the Mac passed over the Mac's loopback relay with the public relay cleared, and the Find Providers, Request permissions and List wallets and accounts parts of step 4 passed on `http://localhost`. Step 2 itself, pairing over the public relay, has not been run. Safari in an iOS 26.0 Simulator listed the extension on 2026-12-22; in an iOS 18.4 Simulator it did not, so the minimum is iOS 26.0: see TASK-017.)
