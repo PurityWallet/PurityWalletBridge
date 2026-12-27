@@ -53,3 +53,13 @@ pwc-spec includes a demo wallet that approves every request. Building it needs R
    Use "Find Providers", "Request permissions" and "List wallets and accounts".
 
 The automated end-to-end tests (`npm run test:e2e`) do the same in Chromium and in Firefox ESR 153.
+
+### Safari on iPhone and iPad
+
+The wallet must be on another device, so run the demo wallet on a Mac with a public relay instead of the loopback relay:
+
+```bash
+vendor/pwc-spec/pwc-provider/target/debug/pwc-provider --dir /tmp/pwc-demo --approve auto --delegation --relay wss://relay.bitcoinpurity.org
+```
+
+On the iPhone or iPad: open the PWC Bridge app, turn the extension on in Settings > Apps > Safari > Extensions and allow it on all websites; in Safari, open the page menu, tap PWC Bridge, keep the public relay and tap "Start pairing"; copy the link, paste it into the demo wallet's standard input on the Mac, and confirm the six-digit code. A website then needs https to use the wallet from the device.

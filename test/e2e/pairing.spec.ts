@@ -35,3 +35,17 @@ test("B-19: pairing starts in the extension's page, shows the link and the code,
   expect((await request(page, "wallet.list")).value.wallets.length).toBeGreaterThan(0);
   expect(wallet.log()).toMatch(/the website "https:\/\/shop\.example" \(reported by the application;/);
 });
+
+test("on iPhone and iPad the loopback relay is offered but not chosen, and the page asks for a wallet on another device", async ({ ui }) => {
+  const page = await ui.context().newPage();
+  // Safari reports iPhone and iPad as "ios"; Chromium has no such platform.
+  await page.addInitScript(() => {
+    chrome.runtime.getPlatformInfo = (async () => ({ os: "ios" })) as unknown as typeof chrome.runtime.getPlatformInfo;
+  });
+  await page.goto(ui.url());
+  await expect(page.locator("#loopback")).not.toBeChecked();
+  await expect(page.locator("#idle .hint")).toContainText("pair a wallet on another device");
+  await expect(page.locator("#idle .desktop")).toBeHidden();
+  expect(await page.inputValue("#relays")).toBe("wss://relay.bitcoinpurity.org");
+  await expect(ui.locator("#idle .handheld").first(), "not on a computer").toBeHidden();
+});

@@ -110,6 +110,14 @@ function render(state: UiState) {
 
 $<HTMLInputElement>("port").value = DEFAULT_LOOPBACK_PORT;
 $<HTMLTextAreaElement>("relays").value = DEFAULT_PUBLIC_RELAY;
+// iOS suspends a wallet app that is not in front, so on iPhone and iPad only a wallet on another device
+// answers: the loopback relay is offered, but not chosen. Safari reports both as "ios".
+void chrome.runtime.getPlatformInfo().then(({ os }) => {
+  if ((os as string) === "ios") {
+    document.body.classList.add("handheld");
+    $<HTMLInputElement>("loopback").checked = false;
+  }
+});
 
 $("idle").addEventListener("submit", (e) => {
   e.preventDefault();
@@ -126,7 +134,7 @@ $("idle").addEventListener("submit", (e) => {
     return;
   }
   if (relays.length === 0) {
-    note("error", "Choose the wallet on this computer, or enter a public relay.");
+    note("error", "Choose the loopback relay, or enter a public relay.");
     return;
   }
   send({ type: "start", relays });

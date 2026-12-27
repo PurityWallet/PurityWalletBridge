@@ -61,7 +61,10 @@ const test = base.extend<Fixtures>({
     const ui = await firefox.newPage();
     // Puppeteer does not see the navigation finish in the extension's process; the page loads all the same.
     ui.goto(`moz-extension://${UUID}/ui.html`).catch(() => undefined);
-    await ui.waitForFunction(() => location.protocol === "moz-extension:" && document.readyState === "complete");
+    // An evaluation fails while Firefox moves the page to the extension's process, so ask again.
+    await expect
+      .poll(() => ui.evaluate(() => location.protocol === "moz-extension:" && document.readyState === "complete").catch(() => false), { timeout: 30_000 })
+      .toBe(true);
     await use(ui);
   },
   open: async ({ firefox }, use) => {

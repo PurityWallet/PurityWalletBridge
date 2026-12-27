@@ -27,9 +27,14 @@
         <form id="idle">
           <label class="row">
             <input type="checkbox" id="loopback" checked />
-            <span>A wallet on this computer, through its loopback relay on port</span>
+            <span class="desktop">A wallet on this computer, through its loopback relay on port</span>
+            <span class="handheld">A wallet on this device, through its loopback relay on port</span>
             <input type="text" id="port" inputmode="numeric" size="6" aria-label="Port of the loopback relay" />
           </label>
+          <p class="hint handheld">
+            On iPhone and iPad, pair a wallet on another device. A wallet app on this device stops answering as
+            soon as Safari is in front.
+          </p>
           <label for="relays">Public relays, for a wallet on another device: one <code>wss://</code> URL per line</label>
           <textarea id="relays" rows="2" spellcheck="false" placeholder="wss://relay.example"></textarea>
           <button type="submit">Start pairing</button>
@@ -38,9 +43,13 @@
         <p id="connecting" hidden>Connecting to the relays…</p>
 
         <div id="waiting" hidden>
-          <p>
+          <p class="desktop">
             Open the wallet and pair a remote application with this link: paste it on this computer, or scan the
             code with a wallet on another device. The link is valid for 10 minutes.
+          </p>
+          <p class="handheld">
+            Open the wallet on the other device and pair a remote application with this link: scan the code, or
+            copy the link and paste it there. The link is valid for 10 minutes.
           </p>
           <canvas id="qr" role="img" aria-label="Pairing link as a QR code"></canvas>
           <div class="row">

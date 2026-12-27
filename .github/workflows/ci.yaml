@@ -40,10 +40,12 @@ jobs:
       - run: npm test
       - run: npm run build:wallet
       # The agents' downloads from cdn.playwright.dev often stall for longer than the default 30 seconds.
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install chromium
         env:
           PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: "300000"
-      - run: npx playwright install-deps firefox
+      # install-deps always calls sudo, and would wait for a password until the job times out.
+      # An agent without passwordless sudo needs the libraries of Chromium and Firefox installed beforehand.
+      - run: if sudo -n true; then npx playwright install-deps chromium firefox; fi
       - run: npm run test:e2e
       # On a tag, the packages for Chrome (also Edge) and Firefox become one artifact of this build.
       # Safari takes the extension only inside its app, built in Xcode on a Mac.
