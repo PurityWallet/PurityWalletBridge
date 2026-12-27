@@ -43,6 +43,9 @@ jobs:
       - run: npx playwright install chromium
         env:
           PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: "300000"
+          # Until a connection opens, only the 5-second timeout of Node's default agent counts. Playwright gives IPv6
+          # the same 5 seconds before it tries IPv4, so an agent whose IPv6 hangs would never get to IPv4.
+          NODE_OPTIONS: "--import=data:text/javascript,import{globalAgent}from'node:https';globalAgent.options.timeout=300000"
       # install-deps always calls sudo, and would wait for a password until the job times out.
       # An agent without passwordless sudo needs the libraries of Chromium and Firefox installed beforehand.
       - run: if sudo -n true; then npx playwright install-deps chromium firefox; fi
