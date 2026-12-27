@@ -1,6 +1,6 @@
 # TASK-017 Safari on iOS and iPadOS
 
-Status: implemented and checked in the iOS 27.0 Simulator (2026-12-21); minimum iOS 26.0 (2026-12-22); not yet run on a device (M-13), not submitted. Decision of 2026-12-21 in `input/requirements.md`, superseding "Safari is macOS only".
+Status: implemented and checked in the iOS 27.0 Simulator on iPhone and iPad, with a pairing over the public relay (2026-12-27); minimum iOS 26.0 (2026-12-22); store screenshots taken; M-13 steps 1, 2, 5 and 6 passed on an iPhone and the screen recording is made (2026-12-27); not run on an iPad device; version 0.1.1 (build 1) submitted for App Review on 2026-12-27. Decision of 2026-12-21 in `input/requirements.md`, superseding "Safari is macOS only".
 
 ## What was done
 
@@ -21,15 +21,28 @@ iPhone 18 Pro, iOS 27.0, Xcode 27.3, with the demo wallet of pwc-spec on the Mac
 - pairing: the link and QR code appear, "Copy link" fills the clipboard, the six digits match the wallet's, and the wallet is listed after confirming;
 - test page (`http://localhost`): Find Providers announces the wallet (`world: "MAIN"` and the module background work), Request permissions reaches the wallet as a request of the website, List wallets and accounts returns the accounts.
 
+iPhone 18 Pro Max and iPad Pro 13-inch (M5), iOS 27.0, on 2026-12-27, with a Release build and the demo wallet listening only on `wss://relay.bitcoinpurity.org`:
+
+- pairing over the public relay completes on both, with the loopback relay left unchecked and the same six digits on both sides;
+- the test page finds the wallet, gets its permissions and lists the accounts through the public relay;
+- Safari on iPad reports `ios`: the page shows the wording for iPhone and iPad;
+- on the iPad the pairing is still there after Safari restarts and after the app is installed over itself. One extension page that Safari restored after the Simulator had restarted and the app had been installed again did not react to "Start pairing"; opening the page again from the toolbar helped. In a second try Safari closed that page by itself.
+
+iPhone 16 Pro, iOS 27.3.1, on 2026-12-27, run by the user with PurityWallet 1.2.2 on a Mac, the public relay and the test page behind an https tunnel (M-13):
+
+- the app installs from Xcode, the extension turns on, and pairing completes;
+- a permission request approved in the wallet while the iPhone was locked for more than 60 seconds reaches the page after the return (step 5);
+- after every tab was closed and Safari left for several minutes, the wallet answers again without a new pairing (step 6).
+
+So the two steps that could have stopped this task pass. The time to the first answer was not noted.
+
 Also: the macOS scheme still builds, with the same bundle identifier, version 0.1.1 (2) and minimum macOS 13.0; type checking, 49 unit tests and the 33 Chromium end-to-end tests pass.
 
 ## Not done, and open
 
 - **Safari on iOS 18.4 does not list the extension, so the minimum is iOS 26.0.** On an iOS 18.4 Simulator (22E238) the app runs and the system registers the extension (`pluginkit` lists it), but Settings → Apps → Safari → Extensions says "No extensions installed", also with a manifest reduced to name, version and action. So the cause is not a manifest key; whether it is the Simulator, the Xcode 27.3 build or iOS 18.4 itself is not known. On an iOS 26.0 Simulator (23A343) the same build is listed (only that was checked there; the whole flow ran on 27.0). `IPHONEOS_DEPLOYMENT_TARGET` is therefore 26.0. iOS 18.5 and later 18.x were not tried; lowering the minimum needs a device or simulator of that version that lists the extension.
-- **No device run.** Everything that depends on iOS suspending Safari (answers 2 and 3 below, M-13 steps 5 to 9) cannot be seen in the Simulator.
-- **No pairing over the public relay from iOS** was run: the Simulator session ended before it.
-- **iPad** was not run in the Simulator; that Safari on iPad reports `ios` rests on WebKit's behaviour, not on a test.
-- **Store**: iPhone and iPad screenshots, the screen recording, and the submission (step 6 below) are left to do. The listing text is in `store/listing.md`.
+- **Rest of M-13 on a device**: a wallet on another phone (step 3), returning to the requesting tab (step 7), a wallet on the same iPhone (step 8, expected to fail) and iPad (step 9) have not been run on a device. iPad ran in the Simulator only.
+- **Store**: on 2026-12-27 the iOS platform was added in App Store Connect and version 0.1.1 filled in with the texts and screenshots; build 1 was uploaded and selected the same day, with export compliance answered as for the Mac (standard algorithms, not distributed in France); submitted for App Review the same day, with manual release. The iOS app is not offered on Apple silicon Macs or on Apple Vision Pro, where it has not been tested (Pricing and Availability; both can be turned on later). The screen recording made on 2026-12-27 is attached for App Review, shortened and compressed, and is not in the repository. The screenshots are in `store/images` and the listing text is in `store/listing.md`. An unsigned iOS archive of `main` built on 2026-12-27 (0.1.1, build 1).
 - Open item O-9 (a wallet on the same iPhone) is recorded in `docs/requirements/product-spec.md`.
 
 The rest of this file is the assessment of 2026-12-17 that led to the decision.
@@ -116,7 +129,8 @@ The extension needs no new manifest. To check on a device: the `action.onClicked
 
 | Set | Size, portrait |
 |---|---|
-| iPhone 6.9" (required) | 1320×2868, also accepted 1290×2796 |
+| iPhone 6.1" or 6.3" (required, seen in App Store Connect on 2026-12-27) | 1206×2622, also accepted 1179×2556 |
+| iPhone 6.9" (optional) | 1320×2868, also accepted 1290×2796 |
 | iPad 13" (required because the app runs on iPad) | 2064×2752, also accepted 2048×2732 |
 
 Check the sizes on Apple's "Screenshot specifications" page when uploading, as they change with new devices. `scripts/store-images.mjs` renders 1280×800 Chromium shots; iPhone and iPad shots should come from the Simulator or a device, showing the extension page in Safari, a website using the wallet, and the wallet on another device.
