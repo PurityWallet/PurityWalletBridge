@@ -59,6 +59,9 @@ Chrome "Summary" (132 characters at most), Edge "Short description", AMO "Summar
 | `logo-300x300.png` | Edge "Store logo" |
 | `platform/icons/128.png` | Chrome "Store icon" |
 | `app-icon-1024.png` | Safari app icon (Xcode `AppIcon`), rendered by `node scripts/icons.mjs` |
+| `screenshot-ios-iphone-1-pairing-link.png` … `screenshot-ios-iphone-4-website.png` | App Store screenshots, iPhone 6.9", taken by hand in the Simulator |
+| `screenshot-ios-iphone-medium-1-pairing-link.png` … `screenshot-ios-iphone-medium-4-website.png` | App Store screenshots, iPhone 6.3": the 6.9" ones scaled to 1206×2622 |
+| `screenshot-ios-ipad-1-pairing-link.png` … `screenshot-ios-ipad-4-website.png` | App Store screenshots, iPad 13", taken by hand in the Simulator |
 
 The screenshots show the demo wallet of pwc-spec ("PWC Provider") and the test page of this repository.
 
@@ -112,7 +115,7 @@ The Safari version. Steps are in `docs/tasks/TASK-016.md`.
 | Content rights | Does not contain, show or access third-party content |
 | Age rating | Answer "None" or "No" to every question (4+) |
 | Price | Free |
-| Availability | All countries and regions except France and China mainland |
+| Availability | All countries and regions except France and China mainland; the iOS app is not offered on Apple silicon Macs or on Apple Vision Pro |
 | Copyright | `2026 Bitcoin Purity contributors` |
 
 **Version information**
@@ -178,8 +181,9 @@ and "(or http on this Mac)" replaced by "(or http on this device)".
 | Field | Value |
 |---|---|
 | App icon | `store/images/app-icon-ios-1024.png` (already in the iOS `AppIcon`) |
-| Screenshots, iPhone 6.9" | 1320×2868 or 1290×2796, to be taken on a device or in the Simulator |
-| Screenshots, iPad 13" | 2064×2752 or 2048×2732, to be taken on a device or in the Simulator |
+| Screenshots, iPhone 6.1" or 6.3" (required) | `screenshot-ios-iphone-medium-1-pairing-link.png` … `screenshot-ios-iphone-medium-4-website.png` (1206×2622, no alpha channel) |
+| Screenshots, iPhone 6.9" (optional, in Media Manager) | `screenshot-ios-iphone-1-pairing-link.png` … `screenshot-ios-iphone-4-website.png` (1320×2868, no alpha channel) |
+| Screenshots, iPad 13" (required) | `screenshot-ios-ipad-1-pairing-link.png` … `screenshot-ios-ipad-4-website.png` (2064×2752, no alpha channel) |
 
 App Review notes for iOS: as below, with the way to enable it replaced by "open the app, then Settings > Apps > Safari > Extensions > PWC Bridge, and allow it on all websites", and add: "On iPhone and iPad the wallet must run on another device; to test, run the demo wallet on a Mac with a public relay, as the testing instructions describe."
 

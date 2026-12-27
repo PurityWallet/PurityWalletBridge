@@ -1,6 +1,6 @@
 # TASK-016 List Safari on the Mac App Store
 
-Status: version 0.1.0 (build 1) submitted for App Review on 2026-12-17; waiting for the review result
+Status: version 0.1.0 (build 1) submitted for App Review on 2026-12-17; still in review on 2026-12-27. 0.1.1 (build 2) is ready to archive and follows once 0.1.0 is through
 
 The Safari version is the wrapper app of TASK-011, distributed through the Mac App Store under the user's individual Apple Developer account. CI does not build or submit it.
 
@@ -17,11 +17,11 @@ The Safari version is the wrapper app of TASK-011, distributed through the Mac A
 
 1. Generate the wrapper project and pass M-12 in `docs/manual-tests.md` first (TASK-011). In particular, the loopback relay `ws://127.0.0.1` must work from Safari; if it does not, stop and do not submit. (Done 2026-12-17.)
 2. In Xcode, put `store/images/app-icon-1024.png` into the app target's `AppIcon`. (Done: `AppIcon` holds all ten macOS sizes rendered from it.)
-3. Set the version: the app's and the extension's `MARKETING_VERSION` equal the manifest's `version`; `CURRENT_PROJECT_VERSION` (build number) grows with every upload. (Done for the first upload: `0.1.0`, build 1. The project now carries `0.1.1`, build 2, for the next upload: in App Store Connect add a macOS version `0.1.1` before uploading it.)
+3. Set the version: the app's and the extension's `MARKETING_VERSION` equal the manifest's `version`; `CURRENT_PROJECT_VERSION` (build number) grows with every upload. (Done for the first upload: `0.1.0`, build 1. The project now carries `0.1.1`, build 2, for the next upload: in App Store Connect add a macOS version `0.1.1` before uploading it. On 2026-12-27 an unsigned archive of `main` built, with the extension files of `dist/safari`. On a Mac, 0.1.1 changes only one error text of the pairing page and stops the native message handler from logging, so 0.1.0 stays in review instead of being withdrawn for 0.1.1.)
 4. Commit `safari/` without the signing team: select the team in Xcode for archiving, but do not commit the `DEVELOPMENT_TEAM` lines it writes into `PWC Bridge.xcodeproj/project.xcproj`. (Done.)
 5. In App Store Connect: Apps → "+" → New App, platform macOS, name `PWC Bridge`, bundle ID `au.com.bitcoininstitute.pwcbridge` (register it under Certificates, Identifiers & Profiles if it is not listed), SKU `pwc-bridge-safari`. (Done 2026-12-17.)
 6. Fill in the fields from `store/listing.md`, upload the screenshots, and attach a screen recording that shows pairing with a wallet and a website using it (App Review information → Attachment). Change the version App Store Connect creates (`1.0`) to the manifest's `version`. (Done: version `0.1.0`.)
-7. `npm run build`, then in Xcode: Product → Archive → Distribute App → App Store Connect → Upload. Archive locally: Xcode Cloud clones the repository, which has no `dist/safari`. (Done: build 1 uploaded.)
+7. `npm run build`, then in Xcode: Product → Archive → Distribute App → App Store Connect → Upload. Archive locally: Xcode Cloud clones the repository, which has no `dist/safari`. Open Xcode from the Dock or Spotlight, not with `open` in a terminal: Xcode then inherits the shell's `PATH`, and with Homebrew's `rsync` in front the export stops with "Copy failed" (seen on 2026-12-27). (Done: build 1 uploaded.)
 8. Select the uploaded build in the version, answer export compliance as in `store/listing.md`, and Submit for Review. (Done 2026-12-17.)
 
 ## Open decisions and risks

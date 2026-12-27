@@ -1,6 +1,6 @@
 # TASK-015 List on the Chrome Web Store, Edge Add-ons, AMO
 
-Status: Chrome Web Store: 0.1.1 approved and listed (recorded 2026-12-19). AMO: 0.1.1 approved and listed (recorded 2026-12-21). Edge Add-ons: not submitted yet
+Status: Chrome Web Store: 0.1.1 approved and listed (recorded 2026-12-19). AMO: 0.1.1 approved and listed (recorded 2026-12-21). Edge Add-ons: not submitted; Microsoft blocked the developer registration, support case opened 2026-12-27
 
 ## Materials (`store/`)
 
@@ -55,6 +55,12 @@ tar -czf "pwc-bridge-source-$V.tar.gz" -C /tmp pwc-bridge-source
 | Chrome Web Store (Developer Dashboard) | One-time US$5, email verification required | chrome zip | Store listing, images, "Privacy practices" (`store/listing.md`), privacy policy URL |
 | Edge Add-ons (Partner Center) | Free | The same chrome zip | Store listing, images, certification notes |
 | AMO (addons.mozilla.org, publicly listed) | Free | firefox zip | Source package, `store/review-notes.md` into "Notes to reviewer", license MIT, privacy policy URL |
+
+## Edge: developer registration blocked
+
+On 2026-12-27 Partner Center refused the registration for the Edge program with "Microsoft runs on trust … your request was blocked", reference number 715-123225 (`SessionValidationFailed`). Without it no extension can be created there, so nothing has been uploaded. Many developers report the same block in [microsoft/MicrosoftEdge-Extensions](https://github.com/microsoft/MicrosoftEdge-Extensions/issues?q=715-123225); the Edge team sends them to a support case: [Windows Developer Support](https://developer.microsoft.com/en-us/windows/support), "Create support case (MSA)". The user opened one the same day. Once the account is unblocked, go on with step 3 above.
+
+Until then Edge users can install the extension from the Chrome Web Store.
 
 ## Notes
 
