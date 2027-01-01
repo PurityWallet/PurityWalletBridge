@@ -52,7 +52,7 @@ The extension displays nothing inside web pages; approval happens only in the wa
 |---|---|---|
 | 1 | Chrome / Edge (Manifest V3, Chromium 116 and later) | Accepted |
 | 2 | Firefox 153 and later (`dist/firefox`) | Implemented, automated tests pass, awaiting manual acceptance |
-| 3 | Safari 18.4 and later, macOS (`dist/safari`, Xcode wrapper project `safari/`) | Accepted (2026-12-17, macOS, M-12); submitted to the Mac App Store for review on 2026-12-17 (TASK-016) |
+| 3 | Safari 18.4 and later, macOS (`dist/safari`, Xcode wrapper project `safari/`) | Accepted (2026-12-17, macOS, M-12); 0.1.0 listed on the Mac App Store (recorded 2027-01-01, TASK-016) |
 | 4 | Edge (uses `dist/chrome`) | Accepted (2026-12-11, Windows, through a public relay with a wallet on another computer) |
 | 5 | Safari on iOS and iPadOS 26.0 and later (iOS targets of the same wrapper project); only a wallet on another device, through a public relay | Implemented; M-13 steps 1, 2, 5 and 6 passed on an iPhone (2026-12-27), the rest of M-13 and an iPad device are open; 0.1.1 listed on the App Store (recorded 2027-01-01), see `docs/tasks/TASK-017.md` |
 
