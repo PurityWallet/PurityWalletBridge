@@ -1,6 +1,6 @@
 # TASK-016 List Safari on the Mac App Store
 
-Status: version 0.1.0 (build 1) submitted for App Review on 2026-12-17; still in review on 2026-12-27. 0.1.1 (build 2) is ready to archive and follows once 0.1.0 is through
+Status: version 0.1.0 (build 1) submitted for App Review on 2026-12-17, approved and listed on the Mac App Store (recorded 2027-01-01). 0.1.1 (build 2) is ready to archive and is the next upload
 
 The Safari version is the wrapper app of TASK-011, distributed through the Mac App Store under the user's individual Apple Developer account. CI does not build or submit it.
 

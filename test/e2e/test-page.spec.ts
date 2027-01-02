@@ -29,6 +29,12 @@ async function selectAccount(page: Page): Promise<void> {
   await page.locator("#accounts label", { hasText: "regtest, p2wpkh" }).first().click();
 }
 
+/** Fills in the wallet's own address, and waits for it: the page asks the wallet for it. */
+async function useOwnAddress(page: Page): Promise<void> {
+  await page.click("#use-own-address");
+  await expect(page.locator("#to")).not.toHaveValue("");
+}
+
 test("the test page finds the wallet, gets permissions, reads the account and signs a message", async ({ ui, wallet, context }) => {
   await pair(ui, wallet);
   const page = await testPage(context);
@@ -68,7 +74,7 @@ test("the test page creates, signs and broadcasts a transaction, after the User 
   await expect(page.locator("#providers label")).toHaveCount(1);
   await page.fill("#amount", "10000");
   await page.fill("#fee-rate", "2000");
-  await page.click("#use-own-address");
+  await useOwnAddress(page);
   await page.click("#create");
   await expect(tx).toContainText("Network: regtest");
   const log = (await page.locator("#log").textContent())!;
@@ -100,7 +106,7 @@ test("a signed transaction is not broadcast when the User declines on the page, 
     await page.check(`#scopes input[value="${scope}"]`);
   }
   await selectAccount(page);
-  await page.click("#use-own-address");
+  await useOwnAddress(page);
   await page.fill("#amount", "10000");
   await page.click("#create");
   await page.click("#sign-psbt");
@@ -122,7 +128,7 @@ test("a step that does not complete shows its error in the transaction box", asy
   const tx = page.locator("#tx");
   await page.check('#scopes input[value="psbt:create"]');
   await selectAccount(page);
-  await page.click("#use-own-address");
+  await useOwnAddress(page);
   await page.fill("#amount", "2100000000000000");
   await page.click("#create");
   await expect(tx).toContainText("Create failed");
@@ -145,7 +151,7 @@ test("declining the broadcast on the page shows in the transaction box", async (
     await page.check(`#scopes input[value="${scope}"]`);
   }
   await selectAccount(page);
-  await page.click("#use-own-address");
+  await useOwnAddress(page);
   await page.fill("#amount", "10000");
   await page.click("#create");
   await page.click("#sign-psbt");
